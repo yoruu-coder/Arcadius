@@ -1,7 +1,7 @@
 {
   "name": "Arcadius",
   "short_name": "Arcadius",
-  "description": "13 offline brain games: logic, memory, perception, maths, patterns and music.",
+  "description": "14 offline brain games: logic, memory, perception, maths, patterns and music.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
