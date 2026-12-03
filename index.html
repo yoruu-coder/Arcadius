@@ -299,6 +299,9 @@ small { color: var(--mute); }
 .rh { display: flex; justify-content: space-between; gap: 8px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--mute); font-size: .9rem; }
 .rh b { color: var(--fg); font-variant-numeric: tabular-nums; }
 .rh.hit { border-color: var(--mint); color: var(--mint); }
+
+.reel.drop { border-color: var(--warn); color: var(--warn); box-shadow: 0 0 36px rgba(255, 193, 90, .5); animation: reeldrop .12s linear infinite alternate; }
+@keyframes reeldrop { 0% { transform: translateY(-5px); } 100% { transform: translateY(7px); } }
 </style></head>
 <body><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script>
@@ -1627,10 +1630,10 @@ register({
   rules: {
     easy: '5 rolls. Type a guess; within 10 of the roll is a hit. The reel likes to tease you.',
     difficult: '5 rolls. Within 3 is a hit, but the RNG dodges half of your hits.',
-    brutal: '5 rolls. Exact number only. The RNG dodges 4 of 5 hits and always fakes you out.'
+    brutal: '5 rolls. Exact number only. The reel sometimes fakes you out, and a roll within 10 of your guess can DROP by 10.'
   },
   start(ctx, diff) {
-    const cfg = { easy: { tol: 10, dodge: 0, fake: 0.4 }, difficult: { tol: 3, dodge: 0.5, fake: 0.75 }, brutal: { tol: 0, dodge: 0.8, fake: 1 } }[diff];
+    const cfg = { easy: { tol: 10, dodge: 0, fake: 0.4, drop: 0 }, difficult: { tol: 3, dodge: 0.5, fake: 0.75, drop: 0 }, brutal: { tol: 0, dodge: 0, fake: 0.3, drop: 0.6 } }[diff];
     const total = 5; let r = 0, score = 0, hits = 0, closest = 100, busy = false, goal = 'Type a number from 1 to 100';
     const reel = h('div', { class: 'reel' }, '?'), tag = h('div', { class: 'reeltag' }, goal);
     const input = h('input', { class: 'rinput', id: 'rng-guess', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '3', placeholder: '1-100', autocomplete: 'off', 'aria-label': 'Your guess from 1 to 100' });
@@ -1652,11 +1655,14 @@ register({
       r++; rEl.textContent = r;
       let real = rnd(1, 100), dodged = false;
       if (Math.abs(real - g) <= cfg.tol && Math.random() < cfg.dodge) { dodged = true; do { real = rnd(1, 100); } while (Math.abs(real - g) <= cfg.tol); }
-      const lure = dodged || (Math.abs(real - g) > cfg.tol && Math.random() < cfg.fake);
-      spin(g, real, lure, dodged);
+      /* Brutal's catch: a roll close to your guess can DROP by 10 right after it lands. */
+      let dropTo = 0;
+      if (cfg.drop && !dodged && Math.abs(real - g) <= 10 && Math.random() < cfg.drop) dropTo = Math.max(1, real - 10);
+      const lure = dodged || (!dropTo && Math.abs(real - g) > cfg.tol && Math.random() < cfg.fake);
+      spin(g, real, lure, dodged, dropTo);
     }
     /* The catch: the reel slows down around YOUR number, may land on it and flash a fake HIT, then glitches to the real roll. */
-    function spin(g, real, lure, dodged) {
+    function spin(g, real, lure, dodged, dropTo) {
       const target = lure ? g : real, N = 16, ticks = [];
       for (let i = 0; i < N; i++) {
         const v = i === N - 1 ? target : i < 6 ? rnd(1, 100) : Math.min(100, Math.max(1, target + rnd(-1, 1) * Math.round(40 * (1 - (i - 6) / (N - 7)))));
@@ -1670,21 +1676,30 @@ register({
         if (i < N) ctx.later(step, d); else ctx.later(land, d);
       })();
       function land() {
-        if (!lure) { settle(); return; }
+        if (dropTo) {
+          reel.className = 'reel tease'; tag.textContent = 'ALMOST…';
+          ctx.later(() => {
+            reel.className = 'reel drop'; tag.textContent = 'DROP!'; sfx.bad();
+            let v = real;
+            (function down() { v--; reel.textContent = v; beep(520 - (real - v) * 28, 0.05, 'sawtooth', 0.07); if (v > dropTo) ctx.later(down, 75); else ctx.later(() => settle(dropTo), 250); })();
+          }, 800);
+          return;
+        }
+        if (!lure) { settle(real); return; }
         reel.className = 'reel tease'; tag.textContent = 'HIT?!'; sfx.ok();
         ctx.later(() => {
           reel.className = 'reel glitch'; tag.textContent = 'RECALIBRATING…'; sfx.bad();
           let k = 0;
-          (function flick() { reel.textContent = k % 2 ? real : g; k++; if (k < 7) ctx.later(flick, 90); else settle(); })();
+          (function flick() { reel.textContent = k % 2 ? real : g; k++; if (k < 7) ctx.later(flick, 90); else settle(real); })();
         }, 950);
       }
-      function settle() {
-        reel.textContent = real;
-        const dist = Math.abs(real - g), hit = dist <= cfg.tol, pts = Math.max(0, 100 - dist) + (hit ? 500 : 0);
+      function settle(final) {
+        reel.textContent = final;
+        const dist = Math.abs(final - g), hit = dist <= cfg.tol, pts = Math.max(0, 100 - dist) + (hit ? 500 : 0);
         score += pts; ctx.setScore(score); closest = Math.min(closest, dist);
         if (hit) { hits++; reel.className = 'reel hit'; tag.textContent = 'HIT'; msg.textContent = 'You actually hit it! +' + pts; sfx.win(); }
-        else { reel.className = 'reel miss'; tag.textContent = 'MISS'; msg.textContent = (dodged ? pick(RNG_TAUNTS) + ' ' : '') + 'Off by ' + dist + '. +' + pts; sfx.bad(); }
-        hist.insertBefore(h('div', { class: 'rh' + (hit ? ' hit' : '') }, h('span', null, '#' + r), h('span', null, 'Guess ' + g), h('span', null, 'Roll ' + real), h('b', null, '+' + pts)), hist.firstChild);
+        else { reel.className = 'reel miss'; tag.textContent = 'MISS'; msg.textContent = (dodged ? pick(RNG_TAUNTS) + ' ' : '') + (dropTo ? 'It dropped by ' + (real - dropTo) + '. ' : '') + 'Off by ' + dist + '. +' + pts; sfx.bad(); }
+        hist.insertBefore(h('div', { class: 'rh' + (hit ? ' hit' : '') }, h('span', null, '#' + r), h('span', null, 'Guess ' + g), h('span', null, 'Roll ' + final + (dropTo ? ' (dropped)' : '')), h('b', null, '+' + pts)), hist.firstChild);
         if (r >= total) {
           ctx.later(() => ctx.end({ win: hits > 0, score, title: hits ? 'You beat the RNG' : 'The RNG wins', detail: hits + ' hit' + (hits === 1 ? '' : 's') + ' in ' + total + ' rolls. Closest miss: ' + closest + '.' }), 1500);
         } else {
