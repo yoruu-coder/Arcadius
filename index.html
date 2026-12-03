@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Arcadius</title><meta name="description" content="Arcadius: 13 offline brain games with Easy, Difficult and Brutal levels."><meta name="theme-color" content="#07100c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arcadius"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+/* Arcadius: dark arcade, mint accent. Layout: one centred column, cards grouped by category, games open full-screen. */
+:root {
+  --bg: #07100c; --bg2: #0d1813; --bg3: #14231c; --line: #1f352a; --fg: #e8f4ee; --mute: #8aa497;
+  --mint: #3df2b0; --mint2: #1cc48c; --ink: #032a1c; --bad: #ff6178; --warn: #ffcb5c;
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--font);
+  background-image: radial-gradient(900px 420px at 50% -120px, rgba(61, 242, 176, .12), transparent 70%);
+  background-repeat: no-repeat;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 40px; overflow-x: hidden;
+}
+#app { max-width: 640px; margin: 0 auto; min-width: 0; }
+button { font: inherit; color: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+button:disabled { cursor: default; }
+h1, h2, h3, p { margin: 0; }
+b, strong { font-weight: 800; }
+small { color: var(--mute); }
+[hidden] { display: none !important; }
+
+/* ---------- shared bits ---------- */
+.icon-btn { width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); font-size: 1.3rem; line-height: 1; display: grid; place-items: center; flex: none; }
+.icon-btn:active { transform: scale(.94); }
+.btn { border: 1px solid var(--line); background: var(--bg3); border-radius: 14px; padding: 12px 18px; font-weight: 700; min-height: 46px; transition: transform .12s, background .15s; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: linear-gradient(160deg, var(--mint), var(--mint2)); color: var(--ink); border-color: transparent; }
+.btn.ghost { background: transparent; }
+.btn.danger { background: var(--bad); color: #2b0008; border-color: transparent; }
+.btn.small { padding: 6px 12px; min-height: 36px; font-size: .9rem; border-radius: 12px; }
+.btn.wide { width: 100%; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.row.center { justify-content: center; }
+.dim { color: var(--mute); }
+.dim b { color: var(--fg); }
+.msg { text-align: center; color: var(--mute); min-height: 1.5em; }
+.msg.big { font-size: 1.1rem; color: var(--fg); font-weight: 700; }
+.cap { text-align: center; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.rule { color: var(--mute); font-size: .88rem; margin: 2px 2px 14px; }
+.bar { height: 8px; border-radius: 99px; background: var(--bg3); overflow: hidden; }
+.bar i { display: block; height: 100%; width: calc(var(--p, 1) * 100%); background: var(--mint); border-radius: 99px; }
+.bar.low i { background: var(--bad); }
+.pips { display: inline-flex; gap: 5px; }
+.pips i { width: 14px; height: 14px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--line); }
+.pips i.on { background: var(--mint); border-color: var(--mint); box-shadow: 0 0 10px rgba(61, 242, 176, .5); }
+.pill { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: var(--bg3); }
+.pill.d-easy, .d-easy.got { color: #7be8b8; } .pill.d-difficult, .d-difficult.got { color: var(--warn); } .pill.d-brutal, .d-brutal.got { color: var(--bad); }
+
+/* ---------- home ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 16px; }
+.brand h1 { font-size: 1.9rem; letter-spacing: .16em; font-weight: 900; color: var(--mint); text-shadow: 0 0 22px rgba(61, 242, 176, .4); }
+.brand p { color: var(--mute); font-size: .85rem; }
+.tools { display: flex; align-items: center; gap: 8px; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.summary div { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.summary b { font-size: 1.35rem; color: var(--mint); font-variant-numeric: tabular-nums; }
+.summary span { font-size: .72rem; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.cat { margin-top: 22px; }
+.cathead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 10px; }
+.cathead h2 { font-size: 1.05rem; letter-spacing: .02em; }
+.cathead span { color: var(--mute); font-size: .8rem; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 14px; align-items: center; text-align: left; background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: 14px; transition: transform .15s, border-color .15s, background .15s; }
+.card:hover { border-color: var(--mint2); background: var(--bg3); }
+.card:active { transform: scale(.98); }
+.ico { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: rgba(61, 242, 176, .1); color: var(--mint); }
+.ico svg { width: 26px; height: 26px; }
+.ico.big { width: 54px; height: 54px; }
+.cbody { display: flex; flex-direction: column; min-width: 0; }
+.cbody strong { font-size: 1.05rem; }
+.cbody small { line-height: 1.3; }
+.cbest { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 8px; }
+.cbest i { flex: 1; font-style: normal; font-size: .72rem; font-weight: 700; text-align: center; padding: 4px 0; border-radius: 9px; background: var(--bg); color: #5d7a6c; font-variant-numeric: tabular-nums; }
+.foot { margin: 28px 0 0; text-align: center; color: var(--mute); font-size: .8rem; }
+
+/* ---------- difficulty sheet ---------- */
+#sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+#sheet .backdrop { position: absolute; inset: 0; background: rgba(2, 8, 5, .72); backdrop-filter: blur(3px); animation: fade .2s both; }
+#sheet .panel { position: relative; width: min(100%, 560px); max-height: 92vh; overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 26px 26px 0 0; padding: 18px 16px max(20px, env(safe-area-inset-bottom, 0px)); animation: rise .25s cubic-bezier(.2, .9, .3, 1) both; }
+@media (min-width: 640px) { #sheet { align-items: center; } #sheet .panel { border-radius: 26px; } }
+.phead { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.phead > div { flex: 1; min-width: 0; }
+.phead h2 { font-size: 1.3rem; }
+.phead p { color: var(--mute); font-size: .88rem; }
+.dlist { display: flex; flex-direction: column; gap: 10px; }
+.drow { text-align: left; display: flex; flex-direction: column; gap: 4px; background: var(--bg3); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.drow:hover { border-color: var(--mint2); }
+.drow:active { transform: scale(.985); }
+.dtop { display: flex; justify-content: space-between; align-items: baseline; }
+.dtop strong { font-size: 1.05rem; }
+.dtop em { font-style: normal; font-size: .8rem; color: var(--mute); }
+.drow.d-easy strong { color: #7be8b8; } .drow.d-difficult strong { color: var(--warn); } .drow.d-brutal strong { color: var(--bad); }
+.dtxt { color: var(--mute); font-size: .88rem; }
+
+/* ---------- game shell ---------- */
+.ghud { display: flex; align-items: center; gap: 12px; padding: 6px 0 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; }
+.gtitle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gtitle strong { font-size: 1.2rem; }
+.gscore { text-align: right; line-height: 1.1; }
+.gscore small { display: block; font-size: .64rem; letter-spacing: .12em; }
+.score { font-size: 1.5rem; color: var(--mint); font-variant-numeric: tabular-nums; }
+.arena { position: relative; min-width: 0; }
+.result { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(3, 9, 6, .82); backdrop-filter: blur(4px); animation: fade .25s both; }
+.rcard { width: min(100%, 400px); background: var(--bg2); border: 1px solid var(--line); border-radius: 28px; padding: 26px 20px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; animation: pop .35s cubic-bezier(.2, .9, .3, 1.3) both; }
+.rtitle { font-size: 1.3rem; font-weight: 800; } .rtitle.win { color: var(--mint); } .rtitle.lose { color: var(--warn); }
+.rscore { font-size: 3.4rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.badge { align-self: center; background: var(--mint); color: var(--ink); font-weight: 800; font-size: .8rem; padding: 4px 12px; border-radius: 99px; }
+.rbest { color: var(--mute); font-size: .9rem; }
+.rdetail { color: var(--mute); font-size: .92rem; }
+.rbtns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+/* ---------- wordle / keyboards ---------- */
+.wboard { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 6px; width: min(100%, calc(var(--cols) * 58px)); margin: 0 auto; }
+.wtile { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: clamp(1.2rem, 6vw, 1.6rem); }
+.wtile.filled { border-color: #3c5c4d; animation: pop .12s both; }
+.wtile.rev { animation: flip .45s both; }
+.wtile[data-s="g"] { background: #1f9d6c; border-color: #1f9d6c; } .wtile[data-s="y"] { background: #a8841c; border-color: #a8841c; } .wtile[data-s="x"] { background: #26332d; border-color: #26332d; color: var(--mute); }
+.shake { animation: shake .4s both; }
+.kb { display: flex; flex-direction: column; gap: 6px; }
+.krow { display: flex; gap: 5px; justify-content: center; }
+.key { flex: 1; min-width: 0; height: 46px; border-radius: 10px; border: 0; background: var(--bg3); font-weight: 700; font-size: .95rem; padding: 0; }
+.key.wide { flex: 1.6; font-size: .78rem; }
+.key:active { transform: scale(.94); }
+.key[data-s="g"] { background: #1f9d6c; } .key[data-s="y"] { background: #a8841c; } .key[data-s="x"] { background: #1b2822; color: #5d7a6c; }
+.key.used { box-shadow: inset 0 0 0 2px #3c5c4d; }
+
+/* ---------- colorblind ---------- */
+.cgrid { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); grid-auto-rows: 1fr; gap: 6px; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; }
+.csq { border: 0; border-radius: 12px; min-width: 0; min-height: 0; padding: 0; }
+.csq.miss { outline: 3px solid var(--bad); }
+
+/* ---------- sequence ---------- */
+.padgrid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 10px; width: min(100%, 420px); margin: 0 auto; }
+.pad { aspect-ratio: 1; border: 0; border-radius: 20px; background: hsl(var(--hue) 50% 24%); transition: background .08s, box-shadow .08s, transform .08s; }
+.pad.lit { background: hsl(var(--hue) 90% 60%); box-shadow: 0 0 30px hsl(var(--hue) 90% 60% / .75); transform: scale(1.04); }
+.pad.wrong { background: var(--bad); }
+
+/* ---------- perceptle ---------- */
+.shape { width: 100%; height: 100%; fill: var(--mint); display: block; }
+.ptarget { width: min(46vw, 180px); aspect-ratio: 1; margin: 0 auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 10px; }
+.popts { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 10px; width: min(100%, 420px); margin: 0 auto; }
+.popt { aspect-ratio: 1; min-width: 0; background: var(--bg2); border: 2px solid var(--line); border-radius: 16px; padding: 10px; }
+.popt .shape { fill: #cfe9dd; }
+.popt:active { transform: scale(.96); }
+.popt.good { border-color: var(--mint); background: rgba(61, 242, 176, .12); } .popt.bad { border-color: var(--bad); background: rgba(255, 97, 120, .12); }
+
+/* ---------- numberlock ---------- */
+.lockrows { display: flex; flex-direction: column; gap: 6px; min-height: 40px; max-height: 38vh; overflow: auto; }
+.lockrow { display: flex; align-items: center; justify-content: space-between; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 6px 10px; animation: pop .2s both; }
+.digs { display: flex; gap: 6px; }
+.dg { width: 38px; height: 38px; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; border-radius: 10px; background: var(--bg3); }
+.dg[data-s="g"] { background: #1f9d6c; } .dg[data-s="y"] { background: #a8841c; } .dg[data-s="x"] { background: #26332d; color: var(--mute); }
+.fb { display: flex; gap: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.f1 { color: var(--mint); } .f2 { color: var(--warn); }
+.slots { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; width: min(100%, calc(var(--cols) * 64px)); margin: 0 auto; }
+.slot { aspect-ratio: 1; border-radius: 14px; border: 2px dashed #3c5c4d; display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; }
+.slot.filled { border-style: solid; border-color: var(--mint2); }
+.numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 320px); margin: 0 auto; }
+.nkey { height: 54px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg3); font-size: 1.25rem; font-weight: 700; }
+.nkey:active { transform: scale(.95); }
+.nkey.go { background: linear-gradient(160deg, var(--mint), var(--mint2)); color: var(--ink); border-color: transparent; }
+
+/* ---------- odd one out ---------- */
+.oogrid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 10px; width: min(100%, 420px); margin: 0 auto; }
+.oo { aspect-ratio: 1; min-width: 0; background: var(--bg2); border: 2px solid var(--line); border-radius: 20px; font-size: clamp(2rem, 11vw, 3.2rem); line-height: 1; padding: 0; transition: transform .12s; }
+.oo:active { transform: scale(.94); }
+.oo.good, .mcb.good, .tans.good, .pfo.good { border-color: var(--mint); background: rgba(61, 242, 176, .14); }
+.oo.bad, .mcb.bad, .tans.bad, .pfo.bad { border-color: var(--bad); background: rgba(255, 97, 120, .14); }
+
+/* ---------- gridlock ---------- */
+.glboard { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; background-color: var(--bg2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; touch-action: none; user-select: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: calc(100% / 6) calc(100% / 6); }
+.glboard::after { content: ""; position: absolute; right: 0; top: calc(100% / 3); width: 5px; height: calc(100% / 6); background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+.car { position: absolute; left: 0; top: 0; border-radius: 11px; touch-action: none; cursor: grab; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25); }
+.car.anim { transition: transform .18s ease-out; }
+.car.drag { cursor: grabbing; filter: brightness(1.15); z-index: 3; }
+.car.red { background: linear-gradient(160deg, var(--mint), var(--mint2)); z-index: 2; }
+.car.v0 { background: #3f78b5; } .car.v1 { background: #b0793a; } .car.v2 { background: #8a5bb5; } .car.v3 { background: #b5544f; } .car.v4 { background: #6b7d8a; }
+
+/* ---------- memory ---------- */
+.mgrid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; }
+.mcard { aspect-ratio: 3 / 4; min-width: 0; border: 0; border-radius: 14px; padding: 0; background: var(--bg3); background-image: radial-gradient(circle at 50% 50%, rgba(61, 242, 176, .18) 0 3px, transparent 4px); background-size: 14px 14px; font-size: clamp(1.4rem, 7vw, 2.3rem); transition: transform .15s, background .15s; }
+.mface { display: block; opacity: 0; transform: scale(.5); transition: opacity .15s, transform .2s; }
+.mcard.up { background: var(--bg2); box-shadow: inset 0 0 0 2px var(--mint2); }
+.mcard.up .mface { opacity: 1; transform: none; }
+.mcard.done { opacity: .4; box-shadow: none; }
+.mcard.swap { animation: wobble .5s both; }
+
+/* ---------- equation ---------- */
+.eq { text-align: center; font-size: clamp(1.5rem, 7vw, 2.2rem); font-weight: 800; padding: 22px 10px; background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.eqans { text-align: center; font-size: 2rem; font-weight: 800; min-height: 60px; line-height: 60px; border-radius: 16px; border: 2px dashed #3c5c4d; width: min(100%, 320px); margin: 0 auto; }
+.eqans.good { border: 2px solid var(--mint); } .eqans.bad { border: 2px solid var(--bad); }
+.mc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mcb { height: 64px; border-radius: 18px; border: 2px solid var(--line); background: var(--bg2); font-size: 1.4rem; font-weight: 800; }
+.mcb:active { transform: scale(.96); }
+
+/* ---------- patternfall ---------- */
+.pfline { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 64px; }
+.pft { min-width: 52px; height: 52px; padding: 0 8px; display: grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pft.q { border: 2px dashed var(--mint2); color: var(--mint); }
+.pft.q.good { border-style: solid; background: rgba(61, 242, 176, .14); } .pft.q.bad { border-style: solid; border-color: var(--bad); color: var(--bad); }
+.drop { animation: drop .55s cubic-bezier(.2, .8, .3, 1.15) both; animation-delay: calc(var(--i) * 70ms); }
+.pfopts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pfo { height: 58px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg2); font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pfo:active { transform: scale(.96); }
+
+/* ---------- cipher ---------- */
+.cicipher, .cidecoded { text-align: center; font-size: clamp(1.15rem, 5.4vw, 1.6rem); font-weight: 800; letter-spacing: .12em; padding: 16px 12px; border-radius: 18px; overflow-wrap: anywhere; }
+.cicipher { background: var(--bg2); border: 1px solid var(--line); color: var(--mute); }
+.cidecoded { background: rgba(61, 242, 176, .08); border: 1px solid var(--mint2); color: var(--mint); }
+.dial { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.dial > div { text-align: center; min-width: 70px; } .dial b { font-size: 2rem; display: block; line-height: 1; }
+.dial .btn { width: 56px; font-size: 1.4rem; padding: 0; }
+.cipher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; padding: 10px 0; }
+.cword { display: flex; gap: 3px; }
+.ccell { width: 30px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border-radius: 9px; }
+.cg { font-size: 1.1rem; line-height: 1.2; color: var(--mute); }
+.cl { width: 100%; text-align: center; border-bottom: 2px solid #3c5c4d; font-weight: 800; font-size: 1.15rem; color: var(--mint); min-height: 1.5em; }
+.ccell.sel { background: rgba(61, 242, 176, .14); } .ccell.sel .cl { border-color: var(--mint); }
+.ccell.lock .cl { color: var(--warn); } .ccell.dup .cl { color: var(--bad); border-color: var(--bad); }
+
+/* ---------- lights out ---------- */
+.lgrid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; width: min(100%, 420px); margin: 0 auto; }
+.lamp { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 15px; background: #16241d; transition: background .15s, box-shadow .15s, transform .1s; }
+.lamp:active { transform: scale(.92); }
+.lamp.on { background: var(--mint); box-shadow: 0 0 22px rgba(61, 242, 176, .55); }
+.lamp.hint { outline: 3px solid var(--warn); animation: pulse .6s infinite alternate; }
+
+/* ---------- tune ---------- */
+.tkeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 8px; }
+.tkey { height: 70px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg3); font-weight: 800; font-size: 1.1rem; }
+.tkey.sharp { background: #0c1511; }
+.tkey:active { background: var(--mint); color: var(--ink); }
+.tplay { width: 100%; min-height: 124px; border-radius: 26px; border: 0; background: linear-gradient(160deg, var(--mint), var(--mint2)); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 10px 30px rgba(61, 242, 176, .2); }
+.tplay span { font-size: 1.5rem; font-weight: 900; } .tplay small { color: rgba(3, 42, 28, .7); font-weight: 700; }
+.tplay:disabled { background: var(--bg3); color: var(--mute); box-shadow: none; } .tplay:disabled small { color: var(--mute); }
+.tdots { display: flex; gap: 6px; justify-content: center; }
+.tdots i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--line); }
+.tdots i.ok { background: var(--mint); border-color: var(--mint); } .tdots i.no { background: var(--bad); border-color: var(--bad); } .tdots i.now { border-color: var(--fg); }
+.tans-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; }
+.tans { height: 56px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg2); font-weight: 800; font-size: 1.15rem; }
+.tans:disabled { opacity: .45; } .tans.good:disabled, .tans.bad:disabled { opacity: 1; }
+.tans:not(:disabled):active { transform: scale(.95); }
+
+/* ---------- stats ---------- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
+.stats { width: 100%; border-collapse: collapse; min-width: 420px; }
+.stats th { text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 12px; color: var(--mute); }
+.stats th.d-easy { color: #7be8b8; } .stats th.d-difficult { color: var(--warn); } .stats th.d-brutal { color: var(--bad); }
+.stats td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.stats td b { display: block; font-variant-numeric: tabular-nums; } .stats td small { font-size: .72rem; }
+.resetrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; justify-content: center; color: var(--mute); }
+
+/* ---------- motion ---------- */
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes pop { from { transform: scale(.88); opacity: .4; } }
+@keyframes drop { from { transform: translateY(-46px); opacity: 0; } }
+@keyframes flip { 50% { transform: rotateX(90deg); } }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes wobble { 25% { transform: rotate(-6deg) scale(1.05); } 75% { transform: rotate(6deg) scale(1.05); } }
+@keyframes pulse { to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
+</style></head>
+<body><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
+<script>
+'use strict';
+/* ARCADIUS core: helpers, storage, audio, shell UI */
+const DIFFS = ['easy', 'difficult', 'brutal'];
+const DNAME = { easy: 'Easy', difficult: 'Difficult', brutal: 'Brutal' };
+const CATS = [
+  { id: 'words', name: 'Words & Codes', note: 'Letters, digits, secrets' },
+  { id: 'sight', name: 'Perception', note: 'Trust your eyes' },
+  { id: 'mind', name: 'Memory & Music', note: 'Remember, repeat, listen' },
+  { id: 'math', name: 'Numbers & Patterns', note: 'Count, solve, predict' },
+  { id: 'space', name: 'Spatial Logic', note: 'Slide, flip, plan' }
+];
+const GAMES = [];
+function register(g) { GAMES.push(g); }
+
+/* ---------- helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'style' && v && typeof v === 'object') Object.assign(e.style, v);
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(2)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const nice = n => String(n).replace('#', '♯');
+
+/* ---------- storage ---------- */
+const KEY = 'arcadius.v1';
+let mem = null;
+function load() {
+  if (mem) return mem;
+  try { mem = JSON.parse(localStorage.getItem(KEY)); } catch (e) { mem = null; }
+  if (!mem || typeof mem !== 'object') mem = {};
+  mem.stats = mem.stats || {};
+  mem.settings = mem.settings || { sound: true };
+  return mem;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* storage blocked: stay in memory */ } }
+const peek = (g, d) => ((load().stats[g] || {})[d]) || { plays: 0, wins: 0, best: 0, total: 0, last: 0 };
+function record(g, d, score, win) {
+  const s = load().stats;
+  s[g] = s[g] || {};
+  const r = s[g][d] = s[g][d] || { plays: 0, wins: 0, best: 0, total: 0, last: 0 };
+  r.plays++; if (win) r.wins++; r.total += score; r.last = score;
+  const isBest = score > r.best && score > 0;
+  if (isBest) r.best = score;
+  save();
+  return { isBest, rec: r };
+}
+
+/* ---------- audio (all synthesised locally, no files) ---------- */
+let AC = null;
+function audio() {
+  try {
+    if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); }
+    if (AC && AC.state === 'suspended') AC.resume();
+  } catch (e) { /* no audio */ }
+  return AC;
+}
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const noteFreq = (name, oct) => 440 * Math.pow(2, ((12 * (oct + 1) + NOTE_NAMES.indexOf(name)) - 69) / 12);
+function piano(freq, dur, vol) {
+  const a = audio(); if (!a) return;
+  dur = dur || 1.2; vol = vol || 0.5;
+  const t = a.currentTime + 0.03;
+  const master = a.createGain(); master.connect(a.destination);
+  master.gain.setValueAtTime(0.0001, t);
+  master.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  master.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  [[1, 1, 1], [2, 0.45, 0.8], [3, 0.22, 0.6], [4, 0.12, 0.45], [5, 0.07, 0.35], [6, 0.04, 0.3]].forEach(p => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = freq * p[0] * (1 + 0.0003 * p[0] * p[0]);
+    g.gain.setValueAtTime(p[1], t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * p[2]);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  });
+}
+function beep(freq, dur, type, vol, delay) {
+  if (!load().settings.sound) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + (delay || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.16, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.12));
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + (dur || 0.12) + 0.02);
+}
+const sfx = {
+  ok() { beep(660, 0.1); beep(880, 0.14, 'sine', 0.16, 0.09); },
+  bad() { beep(180, 0.28, 'sawtooth', 0.1); },
+  tap() { beep(520, 0.05, 'triangle', 0.09); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.2, 'triangle', 0.14, i * 0.1)); },
+  lose() { [392, 330, 262].forEach((f, i) => beep(f, 0.24, 'triangle', 0.12, i * 0.14)); }
+};
+
+/* ---------- icons ---------- */
+const ICONS = {
+  wordle: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5l2.5 2.5 4.5-5"/>',
+  colorblind: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+  sequence: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  perceptle: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  numberlock: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/>',
+  oddone: '<circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><rect x="15" y="14" width="6" height="6" rx="1.2"/>',
+  gridlock: '<rect x="3" y="3" width="18" height="18" rx="3"/><rect x="6" y="9.5" width="7" height="3" rx="1" fill="currentColor"/><path d="M16.5 6v7M7.5 16v2.5"/>',
+  memory: '<rect x="2.5" y="6" width="9" height="12" rx="2"/><rect x="12.5" y="6" width="9" height="12" rx="2"/><path d="M17 10v4M15 12h4"/>',
+  equation: '<path d="M5 12h14M5 18h14"/><path d="M12 3v6M9 6h6"/>',
+  patternfall: '<circle cx="6" cy="5" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="18" cy="15" r="2"/><path d="M4 20.5h16"/>',
+  cipher: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/>',
+  lights: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  tune: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
+};
+const icon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+
+/* ---------- game shell ---------- */
+let cur = null;
+let deferredInstall = null;
+
+function showView(name) {
+  ['home', 'game', 'stats'].forEach(v => { const e = $('#view-' + v); if (e) e.hidden = v !== name; });
+  window.scrollTo(0, 0);
+}
+
+function pipsEl(max, n) {
+  const el = h('span', { class: 'pips' }, Array.from({ length: max }, () => h('i')));
+  const set = k => [...el.children].forEach((c, i) => c.classList.toggle('on', i < k));
+  set(n === undefined ? max : n);
+  return { el, set };
+}
+const barEl = () => h('div', { class: 'bar' }, h('i'));
+
+function stopGame() {
+  if (!cur) return;
+  cur.dead = true;
+  cur.t.forEach(id => { clearTimeout(id); clearInterval(id); });
+  cur.off.forEach(f => f());
+  cur.raf.forEach(id => cancelAnimationFrame(id));
+  cur = null;
+}
+
+function leaveGame() {
+  stopGame();
+  closeSheet();
+  showView('home');
+  buildHome();
+  try { if (location.hash === '#play') history.back(); } catch (e) { /* ignore */ }
+}
+
+function play(g, diff) {
+  stopGame();
+  closeSheet();
+  const arena = h('div', { class: 'arena' });
+  const scoreEl = h('b', { class: 'score' }, '0');
+  const overlay = h('div', { class: 'result', hidden: true });
+  const hud = h('header', { class: 'ghud' },
+    h('button', { class: 'icon-btn', 'aria-label': 'Back to menu', onclick: leaveGame }, '‹'),
+    h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, DNAME[diff])),
+    h('div', { class: 'gscore' }, h('small', null, 'SCORE'), scoreEl));
+  const view = $('#view-game');
+  view.replaceChildren(hud, h('p', { class: 'rule' }, g.rules[diff]), arena, overlay);
+
+  const ctx = {
+    game: g, diff, root: arena, score: 0, over: false, dead: false,
+    t: new Set(), off: [], raf: [],
+    setScore(n) { ctx.score = n; scoreEl.textContent = Math.round(n); },
+    later(fn, ms) {
+      const id = setTimeout(() => { ctx.t.delete(id); if (!ctx.dead) fn(); }, ms);
+      ctx.t.add(id); return id;
+    },
+    on(tg, ev, fn, o) { tg.addEventListener(ev, fn, o); ctx.off.push(() => tg.removeEventListener(ev, fn, o)); },
+    timer(sec, bar, onEnd) {
+      let start = performance.now(), stopped = false, id = 0;
+      const api = {
+        stop() { stopped = true; cancelAnimationFrame(id); },
+        left() { return Math.max(0, sec - (performance.now() - start) / 1000); },
+        penalize(s) { start -= s * 1000; }
+      };
+      const tick = () => {
+        if (stopped || ctx.dead) return;
+        const left = api.left();
+        if (bar) bar.style.setProperty('--p', left / sec);
+        if (bar) bar.classList.toggle('low', left / sec < 0.25);
+        if (left <= 0) { stopped = true; if (!ctx.over) onEnd(); return; }
+        id = requestAnimationFrame(tick); ctx.raf.push(id);
+      };
+      id = requestAnimationFrame(tick); ctx.raf.push(id);
+      return api;
+    },
+    end(r) {
+      if (ctx.over || ctx.dead) return;
+      ctx.over = true;
+      const score = Math.max(0, Math.round(r.score != null ? r.score : ctx.score));
+      ctx.setScore(score);
+      const res = record(g.id, diff, score, !!r.win);
+      if (r.win) sfx.win(); else sfx.lose();
+      ctx.later(() => {
+        overlay.replaceChildren(h('div', { class: 'rcard' },
+          h('div', { class: 'rtitle ' + (r.win ? 'win' : 'lose') }, r.title || (r.win ? 'Well played' : 'Game over')),
+          h('div', { class: 'rscore' }, String(score)),
+          res.isBest ? h('div', { class: 'badge' }, 'New best') : h('div', { class: 'rbest' }, 'Best ' + res.rec.best),
+          r.detail ? h('p', { class: 'rdetail' }, r.detail) : null,
+          h('div', { class: 'rbtns' },
+            h('button', { class: 'btn primary', onclick: () => play(g, diff) }, 'Play again'),
+            h('button', { class: 'btn', onclick: () => openSheet(g) }, 'Difficulty'),
+            h('button', { class: 'btn ghost', onclick: leaveGame }, 'Menu'))));
+        overlay.hidden = false;
+      }, r.delay === undefined ? 800 : r.delay);
+    }
+  };
+  cur = ctx;
+  showView('game');
+  try { if (location.hash !== '#play') location.hash = 'play'; } catch (e) { /* ignore */ }
+  g.start(ctx, diff);
+}
+
+/* ---------- difficulty sheet ---------- */
+function closeSheet() { const s = $('#sheet'); if (s) { s.hidden = true; s.replaceChildren(); } }
+function openSheet(g) {
+  const s = $('#sheet');
+  const rows = DIFFS.map(d => {
+    const r = peek(g.id, d);
+    return h('button', { class: 'drow d-' + d, onclick: () => play(g, d) },
+      h('span', { class: 'dtop' }, h('strong', null, DNAME[d]), h('em', null, r.best ? 'Best ' + r.best : 'Not played')),
+      h('span', { class: 'dtxt' }, g.rules[d]));
+  });
+  s.replaceChildren(
+    h('div', { class: 'backdrop', onclick: closeSheet }),
+    h('div', { class: 'panel', role: 'dialog', 'aria-label': g.name },
+      h('div', { class: 'phead' },
+        h('span', { class: 'ico big', html: icon(g.icon || g.id) }),
+        h('div', null, h('h2', null, g.name), h('p', null, g.blurb)),
+        h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: closeSheet }, '×')),
+      h('div', { class: 'dlist' }, rows)));
+  s.hidden = false;
+}
+
+/* ---------- home ---------- */
+function buildHome() {
+  const st = load().stats;
+  let plays = 0, wins = 0, bests = 0;
+  GAMES.forEach(g => DIFFS.forEach(d => {
+    const r = st[g.id] && st[g.id][d];
+    if (r) { plays += r.plays; wins += r.wins; if (r.best > 0) bests++; }
+  }));
+  const sound = load().settings.sound;
+  const v = $('#view-home');
+  v.replaceChildren(
+    h('header', { class: 'top' },
+      h('div', { class: 'brand' }, h('h1', null, 'ARCADIUS'), h('p', null, GAMES.length + ' games · plays offline')),
+      h('div', { class: 'tools' },
+        deferredInstall ? h('button', { class: 'btn small primary', onclick: doInstall }, 'Install') : null,
+        h('button', { class: 'icon-btn', 'aria-label': sound ? 'Mute effects' : 'Unmute effects', onclick: () => { load().settings.sound = !sound; save(); buildHome(); } }, sound ? '♪' : '∅'),
+        h('button', { class: 'icon-btn', 'aria-label': 'Statistics', onclick: () => { buildStats(); showView('stats'); try { location.hash = 'stats'; } catch (e) { /* ignore */ } } }, '☰'))),
+    h('div', { class: 'summary' },
+      h('div', null, h('b', null, plays), h('span', null, 'Games played')),
+      h('div', null, h('b', null, wins), h('span', null, 'Wins')),
+      h('div', null, h('b', null, bests + '/' + GAMES.length * 3), h('span', null, 'Records set'))),
+    ...CATS.map(c => {
+      const list = GAMES.filter(g => g.cat === c.id);
+      if (!list.length) return null;
+      return h('section', { class: 'cat' },
+        h('div', { class: 'cathead' }, h('h2', null, c.name), h('span', null, c.note)),
+        h('div', { class: 'cards' }, list.map(g =>
+          h('button', { class: 'card', onclick: () => openSheet(g) },
+            h('span', { class: 'ico', html: icon(g.icon || g.id) }),
+            h('span', { class: 'cbody' }, h('strong', null, g.name), h('small', null, g.blurb)),
+            h('span', { class: 'cbest' }, DIFFS.map(d => {
+              const b = peek(g.id, d).best;
+              return h('i', { class: 'd-' + d + (b ? ' got' : '') }, DNAME[d][0] + ' ' + (b || '–'));
+            }))))));
+    }),
+    h('footer', { class: 'foot' }, 'Everything runs on this device. Scores and statistics are saved locally.'));
+}
+
+function doInstall() {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.finally(() => { deferredInstall = null; buildHome(); });
+}
+
+/* ---------- stats ---------- */
+let confirmReset = false;
+function buildStats() {
+  const v = $('#view-stats');
+  let plays = 0, wins = 0;
+  GAMES.forEach(g => DIFFS.forEach(d => { const r = peek(g.id, d); plays += r.plays; wins += r.wins; }));
+  v.replaceChildren(
+    h('header', { class: 'ghud' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => { showView('home'); buildHome(); try { if (location.hash === '#stats') history.back(); } catch (e) { /* ignore */ } } }, '‹'),
+      h('div', { class: 'gtitle' }, h('strong', null, 'Statistics')),
+      h('div', { class: 'gscore' }, h('small', null, 'WIN RATE'), h('b', { class: 'score' }, plays ? Math.round(100 * wins / plays) + '%' : '–'))),
+    h('div', { class: 'tablewrap' }, h('table', { class: 'stats' },
+      h('thead', null, h('tr', null, h('th', null, 'Game'), DIFFS.map(d => h('th', { class: 'd-' + d }, DNAME[d])))),
+      h('tbody', null, GAMES.map(g => h('tr', null,
+        h('td', null, h('strong', null, g.name)),
+        DIFFS.map(d => {
+          const r = peek(g.id, d);
+          return h('td', null, h('b', null, r.best || '–'), h('small', null, r.plays ? r.wins + '/' + r.plays + ' won' : 'no plays'));
+        })))))),
+    h('div', { class: 'resetrow' },
+      confirmReset
+        ? [h('span', null, 'Erase every score and statistic?'), h('button', { class: 'btn danger', onclick: () => { mem.stats = {}; save(); confirmReset = false; buildStats(); } }, 'Yes, erase'), h('button', { class: 'btn ghost', onclick: () => { confirmReset = false; buildStats(); } }, 'Cancel')]
+        : h('button', { class: 'btn ghost', onclick: () => { confirmReset = true; buildStats(); } }, 'Reset all statistics')));
+}
+
+/* ---------- routing / boot ---------- */
+function route() {
+  let hash = '';
+  try { hash = location.hash.replace('#', ''); } catch (e) { /* ignore */ }
+  if (hash === 'stats') { buildStats(); showView('stats'); return; }
+  if (hash === 'play' && cur) return;
+  stopGame(); closeSheet(); buildHome(); showView('home');
+}
+
+function boot() {
+  if (GAMES.length !== 13) console.warn('Expected 13 games, found ' + GAMES.length);
+  window.addEventListener('hashchange', route);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!cur) buildHome(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  route();
+  try {
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  } catch (e) { /* offline caching unavailable here */ }
+}
+
+'use strict';
+/* ===================== 1. WORDLE ===================== */
+const W5 = ('about above actor adult after again agent alarm album alert alike alive allow alone along alter among angel anger angle angry apple apply arena argue arise armor aside asset avoid awake award aware badge basic beach beard begin below bench birth black blade blame blank blast blaze blend bless blind block blood board boost booth brain brake brand brave bread break brick bride brief bring broad brown brush build bunch burst cabin cable candy carry catch cause chain chair chalk charm chart chase cheap check cheek cheer chess chest chief child chill civil claim class clean clear clerk click cliff climb clock close cloth cloud coach coast count court cover crack craft crane crash crazy cream crime cross crowd crown curve daily dance death delay depth dirty doubt dozen draft drain drama dream dress drift drink drive eager early earth eight elbow empty enemy enjoy enter equal error event every exact exist extra faith false fancy fault feast fence fever field fight final flame flash fleet flesh float flood floor flour focus force forth frame fresh front frost fruit giant glass globe glory grace grade grain grand grape grass great green greet grief group guard guess guest guide habit happy harsh heart heavy hello honey horse hotel house human humor ideal image index inner input issue ivory jelly joint judge juice knife knock label labor large laser later laugh layer learn least leave legal lemon level light limit linen liver local logic loose lucky lunch magic major maple march match mayor medal media mercy metal meter might minor mixed model money month moral motor mount mouse mouth movie music naked nerve never night noble noise north novel nurse ocean offer often olive onion opera orbit order other outer owner paint panel paper party pasta patch pause peace pearl phase phone photo piano piece pilot pitch place plain plane plant plate point polar pound power press price pride prime print prize proof proud queen quick quiet quote radio raise range rapid ratio reach ready realm refer relax reply rider ridge right rival river roast robot rocky rough round route royal rural salad sauce scale scene scope score sense serve seven shade shake shape share sharp sheep sheet shelf shell shift shine shirt shock shoot short shown sight silly since skill sleep slice slide small smart smile smoke snake solar solid solve sound south space spare speak speed spell spend spice spike spoon sport spray squad stack staff stage stair stamp stand start state steam steel steep stick stiff still stock stone store storm story strip study stuff style sugar suite sunny super sweet swift swing sword table taste teach thank theme thick thing think third three throw thumb tiger tight timer title toast today tooth topic total touch tough tower trace track trade trail train treat trend trial tribe trick truck truly trust truth twice uncle under union unity until upper urban usual valid value video virus visit vital vivid voice waste watch water wheel where which while white whole whose woman world worry worth would wound write wrong yield young youth zebra').split(/\s+/).filter(w => /^[a-z]{5}$/.test(w));
+const W6 = ('planet bridge castle garden pocket flower silver window yellow orange purple summer winter spring autumn animal friend family school market mirror rocket jungle island desert forest ground nature silent simple travel wonder dragon button candle cheese dinner finger guitar hammer insect jacket kitten ladder magnet napkin oxygen pepper rabbit shadow ticket tunnel violin wallet anchor bamboo basket cactus carpet coffee custom damage empire fabric gentle handle legend memory number object palace reason second theory unique vanish wisdom puzzle melody breeze cloudy bottle branch bubble camera canyon carbon cattle center circle clever cobweb comedy cookie corner cotton create danger decade defend design detail doctor dollar dragon driver editor energy engine escape expert factor farmer fiction filter flavor flight follow formal fossil future galaxy gallery genius glitter golden grocery growth guitar harbor health hidden honest horizon hunter impact income injury inside jungle kernel kingdom lantern launch lesson letter liquid listen little lively lumber manner marble master matter meadow member method mineral minute modern moment monkey mother motion museum mutual narrow nation nickel normal notice orchard origin outfit packet parade parent passage pencil people period permit picnic pillow plenty poetry policy powder prefer pretty prince prison profit proper public purple rabbit random rather record reform region repair report rescue result return reward rhythm ribbon rocket sacred safety salmon sample school scream screen season secret select senior series settle shield signal simple single sketch smooth soccer social sodium spirit spread stable statue steady stream street strike strong studio sudden summit supply surface survey symbol tablet talent target temple tennis thread throne thrill thumb tomato travel tribe turtle twelve unfold valley velvet vessel victim vision volume walnut wealth weapon whisper wooden worker yogurt zipper').split(/\s+/).filter((w, i, a) => /^[a-z]{6}$/.test(w) && a.indexOf(w) === i);
+
+function wordleEval(g, a) {
+  const n = g.length, res = Array(n).fill('x'), cnt = {};
+  for (let i = 0; i < n; i++) { if (g[i] === a[i]) res[i] = 'g'; else cnt[a[i]] = (cnt[a[i]] || 0) + 1; }
+  for (let i = 0; i < n; i++) { if (res[i] === 'g') continue; if (cnt[g[i]] > 0) { res[i] = 'y'; cnt[g[i]]--; } }
+  return res;
+}
+function hardCheck(g, prev) {
+  for (const p of prev) {
+    for (let i = 0; i < p.word.length; i++) if (p.res[i] === 'g' && g[i] !== p.word[i]) return 'Letter ' + (i + 1) + ' must be ' + p.word[i].toUpperCase();
+    const need = {};
+    p.res.forEach((r, i) => { if (r !== 'x') need[p.word[i]] = (need[p.word[i]] || 0) + 1; });
+    for (const l in need) {
+      const have = [...g].filter(c => c === l).length;
+      if (have < need[l]) return 'Guess must contain ' + l.toUpperCase();
+    }
+  }
+  return null;
+}
+
+register({
+  id: 'wordle', name: 'Wordle', cat: 'words', blurb: 'Guess the hidden word from colour clues.',
+  rules: {
+    easy: '5 letters, 7 guesses, the first letter is revealed.',
+    difficult: '5 letters, 6 guesses. Hard Mode: every clue you find must be reused.',
+    brutal: '6 letters, 5 guesses. Hard Mode, no hints.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { len: 5, tries: 7, hard: false, hint: true }, difficult: { len: 5, tries: 6, hard: true }, brutal: { len: 6, tries: 5, hard: true } }[diff];
+    const answer = pick(cfg.len === 5 ? W5 : W6);
+    let row = 0, cur = '', busy = false; const prev = []; const kst = {};
+    const board = h('div', { class: 'wboard', style: { '--cols': cfg.len } });
+    const tiles = [];
+    for (let r = 0; r < cfg.tries; r++) { const line = []; for (let c = 0; c < cfg.len; c++) { const t = h('div', { class: 'wtile' }); board.append(t); line.push(t); } tiles.push(line); }
+    const msg = h('div', { class: 'msg' }, cfg.hint ? 'Starts with ' + answer[0].toUpperCase() : cfg.hard ? 'Hard Mode: reuse every clue' : ' ');
+    const keys = {};
+    const kb = h('div', { class: 'kb' }, ['qwertyuiop', 'asdfghjkl', '⏎zxcvbnm⌫'].map(r =>
+      h('div', { class: 'krow' }, [...r].map(ch => {
+        const k = h('button', { class: 'key' + (ch === '⏎' || ch === '⌫' ? ' wide' : ''), onclick: () => press(ch) }, ch === '⏎' ? 'Enter' : ch === '⌫' ? '⌫' : ch.toUpperCase());
+        keys[ch] = k; return k;
+      }))));
+    ctx.root.append(h('div', { class: 'stack' }, board, msg, kb));
+    const say = t => { msg.textContent = t; };
+    const draw = () => tiles[row].forEach((t, i) => { t.textContent = (cur[i] || '').toUpperCase(); t.classList.toggle('filled', !!cur[i]); });
+    function press(ch) {
+      if (busy || ctx.over) return;
+      if (ch === '⌫') { cur = cur.slice(0, -1); draw(); return; }
+      if (ch === '⏎') return submit();
+      if (cur.length < cfg.len) { cur += ch; sfx.tap(); draw(); }
+    }
+    function submit() {
+      if (cur.length < cfg.len) { say('Not enough letters'); tiles[row].forEach(t => { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }); return; }
+      if (cfg.hard) { const e = hardCheck(cur, prev); if (e) { say(e); tiles[row].forEach(t => { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }); return; } }
+      const res = wordleEval(cur, answer); const guess = cur; prev.push({ word: guess, res });
+      busy = true; const myRow = row;
+      res.forEach((r, i) => {
+        ctx.later(() => tiles[myRow][i].classList.add('rev'), i * 230);
+        ctx.later(() => { tiles[myRow][i].dataset.s = r; }, i * 230 + 200);
+      });
+      ctx.later(() => {
+        const rank = { x: 1, y: 2, g: 3 };
+        [...guess].forEach((ch, i) => { if (!kst[ch] || rank[res[i]] > rank[kst[ch]]) { kst[ch] = res[i]; keys[ch].dataset.s = res[i]; } });
+        busy = false;
+        if (guess === answer) {
+          ctx.end({ win: true, score: (cfg.tries - myRow + 1) * 100, title: 'Solved', detail: answer.toUpperCase() + ' in ' + (myRow + 1) + (myRow ? ' guesses' : ' guess') });
+        } else if (myRow === cfg.tries - 1) {
+          const greens = Math.max(...prev.map(p => p.res.filter(x => x === 'g').length));
+          ctx.end({ win: false, score: greens * 10, title: 'Out of guesses', detail: 'The word was ' + answer.toUpperCase() });
+        } else { row++; cur = ''; say(cfg.hard ? 'Hard Mode: reuse every clue' : ' '); }
+      }, cfg.len * 230 + 250);
+    }
+    ctx.on(document, 'keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Enter') press('⏎'); else if (e.key === 'Backspace') press('⌫'); else if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
+    });
+  }
+});
+
+/* ===================== 2. COLORBLIND ===================== */
+register({
+  id: 'colorblind', name: 'Colorblind', cat: 'sight', blurb: 'Find the square with a slightly different colour.',
+  rules: {
+    easy: '60 seconds. A wrong tap costs 3 seconds. Big colour gaps and small grids.',
+    difficult: '45 seconds. A wrong tap costs 5 seconds. Colours get close fast.',
+    brutal: '30 seconds. One wrong tap ends the run. The gap shrinks to almost nothing.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { time: 60, d0: 28, dmin: 8, pen: 3, max: 6, goal: 8 }, difficult: { time: 45, d0: 20, dmin: 4, pen: 5, max: 7, goal: 10 }, brutal: { time: 30, d0: 14, dmin: 2, pen: 0, max: 8, goal: 12 } }[diff];
+    let level = 1;
+    const bar = barEl(), lvl = h('b', null, '1'), grid = h('div', { class: 'cgrid' });
+    const msg = h('div', { class: 'msg' }, 'Tap the odd one out');
+    ctx.root.append(h('div', { class: 'stack' },
+      h('div', { class: 'row between dim' }, h('span', null, 'Level ', lvl), h('span', null, cfg.pen ? 'Wrong tap: −' + cfg.pen + 's' : 'One mistake ends the run')),
+      bar, grid, msg));
+    const tm = ctx.timer(cfg.time, bar, () => finish('Time is up'));
+    function finish(why) {
+      tm.stop();
+      ctx.end({ win: level - 1 >= cfg.goal, score: (level - 1) * 10, title: why, detail: 'You cleared ' + (level - 1) + ' levels (goal ' + cfg.goal + ').' });
+    }
+    function next() {
+      const n = Math.min(cfg.max, 2 + Math.floor((level + 1) / 2));
+      const delta = Math.max(cfg.dmin, cfg.d0 * Math.pow(0.9, level - 1));
+      const hue = rnd(0, 359), sat = rnd(45, 75), li = rnd(42, 58), sign = Math.random() < 0.5 ? -1 : 1, odd = rnd(0, n * n - 1);
+      grid.style.setProperty('--n', n);
+      grid.replaceChildren(...Array.from({ length: n * n }, (_, i) =>
+        h('button', { class: 'csq', 'aria-label': 'square', style: { background: 'hsl(' + hue + ' ' + sat + '% ' + (i === odd ? li + sign * delta : li) + '%)' }, onclick: e => tap(i === odd, e.currentTarget) })));
+    }
+    function tap(ok, el) {
+      if (ctx.over) return;
+      if (ok) { sfx.tap(); level++; lvl.textContent = level; ctx.setScore((level - 1) * 10); next(); }
+      else {
+        sfx.bad();
+        if (!cfg.pen) { finish('Wrong square'); return; }
+        tm.penalize(cfg.pen); el.classList.add('miss'); msg.textContent = 'Not that one, −' + cfg.pen + ' seconds';
+        ctx.later(() => el.classList.remove('miss'), 400);
+      }
+    }
+    next();
+  }
+});
+
+/* ===================== 3. SEQUENCE ===================== */
+register({
+  id: 'sequence', name: 'Sequence', cat: 'mind', blurb: 'Watch the pattern, then repeat it from memory.',
+  rules: {
+    easy: '4 pads, slow playback, 3 lives. A mistake replays the same sequence.',
+    difficult: '6 pads, fast playback, 2 lives.',
+    brutal: '9 pads, very fast, 1 life, and you must repeat the sequence BACKWARDS.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { pads: 4, cols: 2, step: 700, gap: 220, lives: 3, rev: false, goal: 8 }, difficult: { pads: 6, cols: 3, step: 460, gap: 150, lives: 2, rev: false, goal: 10 }, brutal: { pads: 9, cols: 3, step: 330, gap: 100, lives: 1, rev: true, goal: 7 } }[diff];
+    const freqs = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99];
+    const seq = []; let pos = 0, accepting = false, lives = cfg.lives;
+    const status = h('div', { class: 'msg big' }, 'Get ready');
+    const round = h('b', null, '0');
+    const lv = pipsEl(cfg.lives, lives);
+    const pads = Array.from({ length: cfg.pads }, (_, i) => h('button', { class: 'pad', 'aria-label': 'pad ' + (i + 1), style: { '--hue': Math.round(i * 360 / cfg.pads) }, onclick: () => press(i) }));
+    ctx.root.append(h('div', { class: 'stack' },
+      h('div', { class: 'row between dim' }, h('span', null, 'Round ', round), lv.el),
+      status, h('div', { class: 'padgrid', style: { '--cols': cfg.cols } }, pads)));
+    const flash = (i, ms) => { pads[i].classList.add('lit'); beep(freqs[i], ms / 1000 + 0.1, 'triangle', 0.2); ctx.later(() => pads[i].classList.remove('lit'), ms); };
+    function playback() {
+      accepting = false; status.textContent = 'Watch…'; let t = 650;
+      seq.forEach(p => { ctx.later(() => flash(p, cfg.step * 0.8), t); t += cfg.step + cfg.gap; });
+      ctx.later(() => { pos = 0; accepting = true; status.textContent = cfg.rev ? 'Now repeat it BACKWARDS' : 'Your turn'; }, t);
+    }
+    function addStep() { seq.push(rnd(0, cfg.pads - 1)); round.textContent = seq.length; playback(); }
+    function press(i) {
+      if (!accepting || ctx.over) return;
+      flash(i, 160);
+      const exp = cfg.rev ? seq[seq.length - 1 - pos] : seq[pos];
+      if (i === exp) {
+        pos++;
+        if (pos === seq.length) { accepting = false; ctx.setScore(seq.length * 10); status.textContent = 'Nice!'; ctx.later(() => sfx.ok(), 200); ctx.later(addStep, 900); }
+      } else {
+        accepting = false; sfx.bad(); lives--; lv.set(lives); pads[i].classList.add('wrong');
+        ctx.later(() => pads[i].classList.remove('wrong'), 500);
+        if (lives <= 0) ctx.end({ win: seq.length - 1 >= cfg.goal, score: (seq.length - 1) * 10, title: 'Sequence broken', detail: 'You held ' + (seq.length - 1) + ' steps in memory (goal ' + cfg.goal + ').' });
+        else { status.textContent = 'Wrong. Watch again'; ctx.later(playback, 1100); }
+      }
+    }
+    ctx.later(addStep, 700);
+  }
+});
+
+/* ===================== 4. PERCEPTLE (mental rotation) ===================== */
+function ptNorm(cells) {
+  const mx = Math.min(...cells.map(c => c[0])), my = Math.min(...cells.map(c => c[1]));
+  return cells.map(c => [c[0] - mx, c[1] - my]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+const ptKey = cells => ptNorm(cells).map(c => c.join(',')).join(';');
+const ptRot = cells => ptNorm(cells.map(c => [-c[1], c[0]]));
+const ptMirror = cells => ptNorm(cells.map(c => [-c[0], c[1]]));
+function ptRotations(cells) { const out = []; let c = ptNorm(cells); for (let i = 0; i < 4; i++) { out.push(c); c = ptRot(c); } return out; }
+function ptConnected(cells) {
+  const set = new Set(cells.map(c => c.join(','))), seen = new Set([cells[0].join(',')]), q = [cells[0]];
+  while (q.length) {
+    const c = q.pop();
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => { const k = (c[0] + d[0]) + ',' + (c[1] + d[1]); if (set.has(k) && !seen.has(k)) { seen.add(k); q.push([c[0] + d[0], c[1] + d[1]]); } });
+  }
+  return seen.size === cells.length;
+}
+function ptGen(n) {
+  const cells = [[0, 0]], set = new Set(['0,0']);
+  while (cells.length < n) {
+    const c = pick(cells), d = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]), k = (c[0] + d[0]) + ',' + (c[1] + d[1]);
+    if (!set.has(k)) { set.add(k); cells.push([c[0] + d[0], c[1] + d[1]]); }
+  }
+  return ptNorm(cells);
+}
+function ptMutate(cells) {
+  for (let g = 0; g < 60; g++) {
+    const i = rnd(0, cells.length - 1), rest = cells.filter((_, j) => j !== i), s = new Set(rest.map(c => c.join(','))), cand = [];
+    rest.forEach(c => [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => { const k = (c[0] + d[0]) + ',' + (c[1] + d[1]); if (!s.has(k)) cand.push([c[0] + d[0], c[1] + d[1]]); }));
+    const out = ptNorm(rest.concat([pick(cand)]));
+    if (ptConnected(out) && ptKey(out) !== ptKey(cells)) return out;
+  }
+  return ptMirror(cells);
+}
+function ptRound(n, k) {
+  for (let guard = 0; guard < 500; guard++) {
+    const base = ptGen(n);
+    if (Math.max(Math.max(...base.map(c => c[0])), Math.max(...base.map(c => c[1]))) + 1 > 5) continue;
+    const used = new Set(ptRotations(base).map(ptKey));
+    const opts = [{ cells: ptRotations(base)[rnd(1, 3)], ok: true }];
+    let g2 = 0;
+    while (opts.length < k && g2++ < 300) {
+      let d = Math.random() < 0.5 ? ptMirror(base) : ptMutate(base);
+      d = ptRotations(d)[rnd(0, 3)];
+      const rots = ptRotations(d);
+      if (rots.some(r => used.has(ptKey(r)))) continue;
+      rots.forEach(r => used.add(ptKey(r)));
+      opts.push({ cells: d, ok: false });
+    }
+    if (opts.length === k) return { target: base, opts: shuffle(opts) };
+  }
+  return null;
+}
+function shapeSVG(cells) {
+  const w = Math.max(...cells.map(c => c[0])) + 1, hh = Math.max(...cells.map(c => c[1])) + 1, S = Math.max(w, hh, 3), ox = (S - w) / 2, oy = (S - hh) / 2;
+  return '<svg viewBox="-0.3 -0.3 ' + (S + 0.6) + ' ' + (S + 0.6) + '" class="shape">' + cells.map(c => '<rect x="' + (c[0] + ox + 0.05) + '" y="' + (c[1] + oy + 0.05) + '" width="0.9" height="0.9" rx="0.18"/>').join('') + '</svg>';
+}
+
+register({
+  id: 'perceptle', name: 'Perceptle', cat: 'sight', blurb: 'Which shape is the same one, just turned?',
+  rules: {
+    easy: '8 puzzles. 5-block shapes, 3 choices, no timer, 3 lives.',
+    difficult: '10 puzzles. 7-block shapes, 4 choices, 15 seconds each, 3 lives. Mirror images are traps.',
+    brutal: '12 puzzles. 9-block shapes, 6 choices, 10 seconds each, 2 lives.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { n: 5, k: 3, rounds: 8, time: 0, lives: 3 }, difficult: { n: 7, k: 4, rounds: 10, time: 15, lives: 3 }, brutal: { n: 9, k: 6, rounds: 12, time: 10, lives: 2 } }[diff];
+    let r = 0, lives = cfg.lives, score = 0, tm = null, locked = false;
+    const lv = pipsEl(cfg.lives, lives), rEl = h('b', null, '1'), bar = barEl(), msg = h('div', { class: 'msg' }, 'Pick the shape that is only rotated');
+    const target = h('div', { class: 'ptarget' }), opts = h('div', { class: 'popts', style: { '--cols': cfg.k <= 4 ? Math.min(cfg.k, 2) : 3 } });
+    ctx.root.append(h('div', { class: 'stack' },
+      h('div', { class: 'row between dim' }, h('span', null, 'Puzzle ', rEl, '/' + cfg.rounds), lv.el),
+      cfg.time ? bar : null, h('div', { class: 'cap' }, 'Original'), target, h('div', { class: 'cap' }, 'Which one matches?'), opts, msg));
+    function next() {
+      r++; if (r > cfg.rounds) { ctx.end({ win: true, score, title: 'Sharp eyes', detail: 'All ' + cfg.rounds + ' puzzles done with ' + lives + ' lives left.' }); return; }
+      rEl.textContent = r; locked = false; msg.textContent = 'Pick the shape that is only rotated';
+      const p = ptRound(cfg.n, cfg.k);
+      target.innerHTML = shapeSVG(p.target);
+      opts.replaceChildren(...p.opts.map(o => h('button', { class: 'popt', 'data-ok': o.ok ? '1' : false, html: shapeSVG(o.cells), onclick: e => answer(o.ok, e.currentTarget) })));
+      if (cfg.time) { if (tm) tm.stop(); tm = ctx.timer(cfg.time, bar, () => answer(false, null)); }
+    }
+    function answer(ok, el) {
+      if (locked || ctx.over) return; locked = true; if (tm) tm.stop();
+      const left = tm ? tm.left() : 0;
+      if (ok) { sfx.ok(); score += 100 + Math.floor(left) * 5; ctx.setScore(score); el.classList.add('good'); msg.textContent = 'Correct'; }
+      else {
+        sfx.bad(); lives--; lv.set(lives); if (el) el.classList.add('bad'); msg.textContent = el ? 'That one is a different shape' : 'Time is up';
+        const all = [...opts.children]; all.forEach(b => { if (b.dataset.ok) b.classList.add('good'); });
+        if (lives <= 0) { ctx.end({ win: false, score, title: 'Out of lives', detail: 'You solved ' + (r - 1) + ' of ' + cfg.rounds + ' puzzles.' }); return; }
+      }
+      ctx.later(next, ok ? 650 : 1100);
+    }
+    next();
+  }
+});
+
+/* ===================== 5. NUMBERLOCK ===================== */
+function lockScore(g, s) {
+  let exact = 0; const gc = {}, sc = {};
+  for (let i = 0; i < s.length; i++) { if (g[i] === s[i]) exact++; else { gc[g[i]] = (gc[g[i]] || 0) + 1; sc[s[i]] = (sc[s[i]] || 0) + 1; } }
+  let close = 0; for (const d in gc) close += Math.min(gc[d], sc[d] || 0);
+  return { exact, close };
+}
+register({
+  id: 'numberlock', name: 'Numberlock', cat: 'words', blurb: 'Crack the hidden combination from clues.',
+  rules: {
+    easy: '3 digits, no repeats, 10 tries. Every digit is coloured: green is right place, yellow is wrong place.',
+    difficult: '4 digits, no repeats, 10 tries. You only get counts, not which digit.',
+    brutal: '4 digits that CAN repeat, only 8 tries, counts only.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { len: 3, tries: 10, uniq: true, pos: true }, difficult: { len: 4, tries: 10, uniq: true, pos: false }, brutal: { len: 4, tries: 8, uniq: false, pos: false } }[diff];
+    const secret = cfg.uniq ? shuffle([...'0123456789']).slice(0, cfg.len).join('') : Array.from({ length: cfg.len }, () => rnd(0, 9)).join('');
+    let cur = '', used = 0, best = 0;
+    const log = h('div', { class: 'lockrows' });
+    const slots = h('div', { class: 'slots', style: { '--cols': cfg.len } }, Array.from({ length: cfg.len }, () => h('div', { class: 'slot' })));
+    const msg = h('div', { class: 'msg' }, cfg.uniq ? 'Digits never repeat' : 'Digits can repeat');
+    const left = h('b', null, cfg.tries);
+    const pad = h('div', { class: 'numpad' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].map(k =>
+      h('button', { class: 'nkey' + (k === 'OK' ? ' go' : ''), onclick: () => press(String(k)) }, k)));
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Tries left ', left), h('span', null, cfg.pos ? 'Coloured clues' : 'Counts only')), log, slots, msg, pad));
+    const draw = () => [...slots.children].forEach((s, i) => { s.textContent = cur[i] || ''; s.classList.toggle('filled', !!cur[i]); });
+    function press(k) {
+      if (ctx.over) return;
+      if (k === '⌫') { cur = cur.slice(0, -1); draw(); return; }
+      if (k === 'OK') return submit();
+      if (cur.length >= cfg.len) return;
+      if (cfg.uniq && cur.includes(k)) { msg.textContent = 'No repeated digits in this mode'; return; }
+      msg.textContent = ' '; cur += k; sfx.tap(); draw();
+    }
+    function submit() {
+      if (cur.length < cfg.len) { msg.textContent = 'Enter ' + cfg.len + ' digits'; return; }
+      used++; left.textContent = cfg.tries - used;
+      const sc = lockScore(cur, secret); best = Math.max(best, sc.exact);
+      const row = h('div', { class: 'lockrow' }, h('div', { class: 'digs' }, [...cur].map((d, i) => {
+        const t = h('span', { class: 'dg' }, d);
+        if (cfg.pos) t.dataset.s = wordleEval(cur, secret)[i];
+        return t;
+      })), h('div', { class: 'fb' }, h('span', { class: 'f1' }, '● ' + sc.exact), h('span', { class: 'f2' }, '○ ' + sc.close)));
+      log.prepend(row);
+      const g = cur; cur = ''; draw();
+      if (sc.exact === cfg.len) { ctx.end({ win: true, score: (cfg.tries - used + 1) * 100, title: 'Unlocked', detail: 'Code ' + secret + ' cracked in ' + used + (used === 1 ? ' try.' : ' tries.') }); }
+      else if (used >= cfg.tries) { ctx.end({ win: false, score: best * 20, title: 'Locked out', detail: 'The code was ' + secret + '.' }); }
+      else { sfx.tap(); msg.textContent = '● in the right place, ○ right digit wrong place'; }
+      void g;
+    }
+    ctx.on(document, 'keydown', e => {
+      if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === 'Enter') press('OK');
+    });
+  }
+});
+
+'use strict';
+/* ===================== 6. ODD ONE OUT ===================== */
+const OO = {
+  fruit: ['🍎', '🍌', '🍇', '🍓', '🍉', '🍊', '🍍', '🥭', '🍑', '🍒'],
+  veg: ['🥕', '🌽', '🥦', '🥔', '🧅', '🥬', '🌶️', '🥒'],
+  mammal: ['🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷'],
+  bird: ['🐔', '🐧', '🐦', '🦆', '🦉', '🦅', '🦜', '🦢'],
+  bug: ['🐝', '🐞', '🦋', '🐛', '🐜', '🦗'],
+  sea: ['🐟', '🐠', '🐡', '🦈', '🐙', '🦀', '🦑', '🦞'],
+  road: ['🚗', '🚕', '🚌', '🚎', '🚓', '🚑', '🚒', '🚜'],
+  sky: ['✈️', '🚁', '🚀', '🛸', '⛵', '🚤', '🚢'],
+  music: ['🎸', '🎹', '🎺', '🎻', '🥁', '🎷'],
+  tool: ['🔨', '🔧', '🪛', '🪚', '✂️', '🗜️'],
+  ball: ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐'],
+  sweet: ['🍰', '🍩', '🍪', '🍫', '🍦', '🍬'],
+  plant: ['🌲', '🌴', '🌵', '🌻', '🌷', '🌹']
+};
+const OO_NEAR = [['fruit', 'veg'], ['mammal', 'bird'], ['bird', 'bug'], ['mammal', 'sea'], ['road', 'sky'], ['music', 'tool'], ['fruit', 'sweet'], ['bug', 'sea'], ['plant', 'veg'], ['ball', 'sweet']];
+function ooRound(n, near) {
+  const keys = Object.keys(OO).filter(k => OO[k].length >= n - 1);
+  const nearOf = k => OO_NEAR.filter(p => p.indexOf(k) >= 0).map(p => p[0] === k ? p[1] : p[0]);
+  let a, b;
+  if (near) { a = pick(keys.filter(k => nearOf(k).length)); b = pick(nearOf(a)); }
+  else { a = pick(keys); b = pick(Object.keys(OO).filter(k => k !== a && nearOf(a).indexOf(k) < 0)); }
+  const major = shuffle(OO[a]).slice(0, n - 1), odd = pick(OO[b]), oi = rnd(0, n - 1);
+  const items = major.slice(); items.splice(oi, 0, odd);
+  return { items, odd: oi, a, b };
+}
+
+register({
+  id: 'oddone', name: 'Odd One Out', cat: 'sight', blurb: 'Spot the object that does not belong.',
+  rules: {
+    easy: '10 rounds, 4 objects from very different groups, no timer, 3 lives.',
+    difficult: '12 rounds, 6 objects, look-alike groups, 8 seconds each, 2 lives.',
+    brutal: '15 rounds, 9 objects, look-alike groups, 5 seconds each, 1 life.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { n: 4, cols: 2, rounds: 10, time: 0, lives: 3, near: false }, difficult: { n: 6, cols: 3, rounds: 12, time: 8, lives: 2, near: true }, brutal: { n: 9, cols: 3, rounds: 15, time: 5, lives: 1, near: true } }[diff];
+    let r = 0, lives = cfg.lives, score = 0, locked = false, tm = null, round = null;
+    const lv = pipsEl(cfg.lives, lives), rEl = h('b', null, '1'), bar = barEl(), msg = h('div', { class: 'msg' }, 'Which one does not belong?');
+    const grid = h('div', { class: 'oogrid', style: { '--cols': cfg.cols } });
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Round ', rEl, '/' + cfg.rounds), lv.el), cfg.time ? bar : null, grid, msg));
+    function next() {
+      r++; if (r > cfg.rounds) { ctx.end({ win: true, score, title: 'Clear eyes', detail: 'Every round finished.' }); return; }
+      rEl.textContent = r; locked = false; msg.textContent = 'Which one does not belong?';
+      round = ooRound(cfg.n, cfg.near);
+      grid.replaceChildren(...round.items.map((it, i) => h('button', { class: 'oo', onclick: e => answer(i, e.currentTarget) }, it)));
+      if (tm) tm.stop();
+      if (cfg.time) tm = ctx.timer(cfg.time, bar, () => answer(-1, null));
+    }
+    function answer(i, el) {
+      if (locked || ctx.over) return; locked = true; if (tm) tm.stop();
+      const left = tm ? tm.left() : 0;
+      if (i === round.odd) { sfx.ok(); score += 100 + Math.floor(left) * 10; ctx.setScore(score); el.classList.add('good'); msg.textContent = 'Correct'; ctx.later(next, 600); }
+      else {
+        sfx.bad(); lives--; lv.set(lives); if (el) el.classList.add('bad'); grid.children[round.odd].classList.add('good');
+        msg.textContent = el ? 'Not that one' : 'Time is up';
+        if (lives <= 0) { ctx.end({ win: false, score, title: 'Out of lives', detail: 'You got through ' + (r - 1) + ' of ' + cfg.rounds + ' rounds.' }); return; }
+        ctx.later(next, 1100);
+      }
+    }
+    next();
+  }
+});
+
+/* ===================== 7. GRIDLOCK (sliding block escape) ===================== */
+function glSolve(cars, N, limit) {
+  limit = limit || 40000;
+  const n = cars.length, start = cars.map(c => c.h ? c.c : c.r);
+  const seen = new Map([[start.join(','), 0]]), q = [start]; let head = 0;
+  while (head < q.length) {
+    const s = q[head++], d = seen.get(s.join(','));
+    if (s[0] === N - 2) return d;
+    if (seen.size > limit) return -1;
+    const occ = new Array(N * N).fill(-1);
+    for (let i = 0; i < n; i++) { const c = cars[i]; for (let k = 0; k < c.len; k++) occ[(c.h ? c.r : s[i] + k) * N + (c.h ? s[i] + k : c.c)] = i; }
+    for (let i = 0; i < n; i++) {
+      const c = cars[i];
+      for (let dir = -1; dir <= 1; dir += 2) {
+        let np = s[i];
+        for (;;) {
+          np += dir;
+          const lead = dir < 0 ? np : np + c.len - 1;
+          if (lead < 0 || lead >= N) break;
+          if (occ[(c.h ? c.r : lead) * N + (c.h ? lead : c.c)] !== -1) break;
+          const ns = s.slice(); ns[i] = np; const k = ns.join(',');
+          if (!seen.has(k)) { seen.set(k, d + 1); q.push(ns); }
+        }
+      }
+    }
+  }
+  return -1;
+}
+function glLayout(N, count) {
+  const occ = new Array(N * N).fill(false), cars = [{ r: 2, c: rnd(0, 1), len: 2, h: true }];
+  occ[2 * N + cars[0].c] = true; occ[2 * N + cars[0].c + 1] = true;
+  for (let g = 0; cars.length < count + 1 && g < 300; g++) {
+    const hz = Math.random() < 0.5, len = Math.random() < 0.7 ? 2 : 3, r = rnd(0, hz ? N - 1 : N - len), c = rnd(0, hz ? N - len : N - 1);
+    if (hz && r === 2) continue;
+    let ok = true; for (let k = 0; k < len; k++) if (occ[(hz ? r : r + k) * N + (hz ? c + k : c)]) ok = false;
+    if (!ok) continue;
+    for (let k = 0; k < len; k++) occ[(hz ? r : r + k) * N + (hz ? c + k : c)] = true;
+    cars.push({ r, c, len, h: hz });
+  }
+  return cars;
+}
+function glMutate(cars, j, N) {
+  const others = cars.filter((_, i) => i !== j), occ = new Array(N * N).fill(false);
+  others.forEach(c => { for (let k = 0; k < c.len; k++) occ[(c.h ? c.r : c.r + k) * N + (c.h ? c.c + k : c.c)] = true; });
+  const o = cars[j];
+  for (let g = 0; g < 25; g++) {
+    const hz = Math.random() < 0.5, len = Math.random() < 0.7 ? 2 : 3, r = rnd(0, hz ? N - 1 : N - len), c = rnd(0, hz ? N - len : N - 1);
+    if (hz && r === 2) continue;
+    let ok = true; for (let k = 0; k < len; k++) if (occ[(hz ? r : r + k) * N + (hz ? c + k : c)]) ok = false;
+    if (!ok) continue;
+    const out = cars.slice(); out[j] = { r, c, len, h: hz }; return out;
+  }
+  void o; return null;
+}
+function glGenerate(diff, budget) {
+  const N = 6, T = { easy: { n: [5, 7], min: 3, max: 7 }, difficult: { n: [7, 9], min: 8, max: 13 }, brutal: { n: [9, 11], min: 12, max: 99 } }[diff];
+  const t0 = Date.now(); budget = budget || { easy: 400, difficult: 800, brutal: 1800 }[diff];
+  let best = null;
+  while (Date.now() - t0 < budget) {
+    let cars = glLayout(N, rnd(T.n[0], T.n[1])), d = glSolve(cars, N, 30000);
+    if (d < 0) continue;
+    for (let s = 0; s < 60 && (d < T.min || d > T.max) && Date.now() - t0 < budget; s++) {
+      const alt = glMutate(cars, rnd(1, cars.length - 1), N); if (!alt) continue;
+      const d2 = glSolve(alt, N, 30000);
+      if (d2 < 0) continue;
+      const better = d < T.min ? d2 >= d : d2 <= d;
+      if (better) { cars = alt; d = d2; }
+    }
+    if (!best || (d >= T.min && d <= T.max) || (best.par < T.min && d > best.par && d <= T.max)) best = { cars, par: d };
+    if (d >= T.min && d <= T.max) break;
+  }
+  if (!best) { best = { cars: [{ r: 2, c: 0, len: 2, h: true }, { r: 0, c: 3, len: 3, h: false }, { r: 3, c: 4, len: 2, h: false }], par: 0 }; best.par = glSolve(best.cars, N); }
+  return best;
+}
+
+register({
+  id: 'gridlock', name: 'Gridlock', cat: 'space', blurb: 'Slide the blocks to free the mint car.',
+  rules: {
+    easy: 'Drag blocks to clear a path for the mint car. Short puzzle, the best possible move count is shown.',
+    difficult: 'A tighter jam that needs 8 or more moves. The best possible count is hidden.',
+    brutal: 'A deep jam that needs 12 or more moves, and you only get the best count plus 50%.'
+  },
+  start(ctx, diff) {
+    const N = 6;
+    const board = h('div', { class: 'glboard' }), msg = h('div', { class: 'msg' }, 'Building puzzle…');
+    const mv = h('b', null, '0'), cap = h('span', null);
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Moves ', mv, cap), h('button', { class: 'btn small ghost', onclick: () => play(ctx.game, ctx.diff) }, 'New puzzle')), board, msg));
+    ctx.later(() => {
+      const puz = glGenerate(diff), cars = puz.cars, par = puz.par, pos = cars.map(c => c.h ? c.c : c.r);
+      const limit = diff === 'brutal' ? par + Math.ceil(par / 2) : 0;
+      let moves = 0, cell = 60, solved = false;
+      cap.textContent = limit ? ' / ' + limit : diff === 'easy' ? '  (best possible ' + par + ')' : '';
+      msg.textContent = 'Drag a block along its lane. Get the mint car to the right edge.';
+      const els = cars.map((c, i) => {
+        const e = h('div', { class: 'car' + (i === 0 ? ' red' : ' v' + (i % 5)) });
+        board.append(e); attach(e, i); return e;
+      });
+      function layout() {
+        cell = board.clientWidth / N;
+        els.forEach((e, i) => {
+          const c = cars[i]; e.style.width = (c.h ? c.len : 1) * cell - 6 + 'px'; e.style.height = (c.h ? 1 : c.len) * cell - 6 + 'px'; place(i, pos[i]);
+        });
+      }
+      function place(i, p, anim) {
+        const c = cars[i], e = els[i]; e.classList.toggle('anim', !!anim);
+        e.style.transform = 'translate(' + ((c.h ? p : c.c) * cell + 3) + 'px,' + ((c.h ? c.r : p) * cell + 3) + 'px)';
+      }
+      function occupancy(skip) {
+        const o = new Array(N * N).fill(-1);
+        cars.forEach((c, j) => { if (j === skip) return; for (let k = 0; k < c.len; k++) o[(c.h ? c.r : pos[j] + k) * N + (c.h ? pos[j] + k : c.c)] = j; });
+        return o;
+      }
+      function range(i) {
+        const c = cars[i], o = occupancy(i); let lo = pos[i], hi = pos[i];
+        const free = p => { for (let k = 0; k < c.len; k++) if (o[(c.h ? c.r : p + k) * N + (c.h ? p + k : c.c)] !== -1) return false; return true; };
+        while (lo > 0 && free(lo - 1)) lo--;
+        while (hi + c.len < N && free(hi + 1)) hi++;
+        return [lo, hi];
+      }
+      function attach(e, i) {
+        e.addEventListener('pointerdown', ev => {
+          if (ctx.over || solved) return; ev.preventDefault();
+          try { e.setPointerCapture(ev.pointerId); } catch (x) { /* ignore */ }
+          const c = cars[i], p0 = c.h ? ev.clientX : ev.clientY, s0 = pos[i], rg = range(i); let curp = s0;
+          e.classList.add('drag'); e.classList.remove('anim');
+          const move = m => { curp = Math.min(rg[1], Math.max(rg[0], s0 + ((c.h ? m.clientX : m.clientY) - p0) / cell)); place(i, curp); };
+          const up = () => {
+            e.removeEventListener('pointermove', move); e.removeEventListener('pointerup', up); e.removeEventListener('pointercancel', up);
+            e.classList.remove('drag'); const snap = Math.round(curp); pos[i] = snap; place(i, snap, true);
+            if (snap !== s0) {
+              moves++; mv.textContent = moves; sfx.tap();
+              if (pos[0] === N - 2) win(); else if (limit && moves >= limit) { ctx.end({ win: false, score: 0, title: 'Out of moves', detail: 'The best possible solution was ' + par + ' moves.' }); }
+            }
+          };
+          e.addEventListener('pointermove', move); e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
+        });
+      }
+      function win() {
+        solved = true; msg.textContent = 'Free!';
+        els[0].classList.add('anim'); els[0].style.transform = 'translate(' + (N * cell + 10) + 'px,' + (2 * cell + 3) + 'px)';
+        const extra = Math.max(0, moves - par);
+        ctx.end({ win: true, score: Math.max(100, 1000 - extra * 40), title: extra ? 'Escaped' : 'Perfect escape', detail: moves + ' moves (best possible ' + par + ').', delay: 700 });
+      }
+      layout();
+      ctx.on(window, 'resize', layout);
+    }, 60);
+  }
+});
+
+/* ===================== 8. MEMORY ===================== */
+register({
+  id: 'memory', name: 'Memory', cat: 'mind', blurb: 'Flip cards and match every pair.',
+  rules: {
+    easy: '6 pairs. All cards are shown for 3 seconds first. Unlimited misses.',
+    difficult: '8 pairs, no preview, a maximum of 14 misses.',
+    brutal: '10 pairs, maximum 16 misses, and every miss swaps two hidden cards.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { pairs: 6, cols: 4, preview: 3000, cap: 0, swap: false, back: 900 }, difficult: { pairs: 8, cols: 4, preview: 0, cap: 14, swap: false, back: 800 }, brutal: { pairs: 10, cols: 5, preview: 0, cap: 16, swap: true, back: 650 } }[diff];
+    const sym = ['🍎', '🚀', '🎲', '🌙', '🔥', '🐙', '🎈', '🍄', '⚡', '🎧', '🌵', '🧩'];
+    const deck = shuffle(shuffle(sym).slice(0, cfg.pairs).flatMap(s => [s, s]));
+    let open = [], matched = 0, misses = 0, busy = cfg.preview > 0, flips = 0; const t0 = performance.now();
+    const missEl = h('b', null, '0'), pairEl = h('b', null, '0'), msg = h('div', { class: 'msg' }, cfg.preview ? 'Memorise the cards…' : 'Find the pairs');
+    const cards = deck.map((s, i) => h('button', { class: 'mcard' + (cfg.preview ? ' up' : ''), 'aria-label': 'card', onclick: () => flip(i) }, h('span', { class: 'mface' }, s)));
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Pairs ', pairEl, '/' + cfg.pairs), h('span', null, 'Misses ', missEl, cfg.cap ? '/' + cfg.cap : '')), h('div', { class: 'mgrid', style: { '--cols': cfg.cols } }, cards), msg));
+    if (cfg.preview) ctx.later(() => { cards.forEach(c => c.classList.remove('up')); busy = false; msg.textContent = 'Find the pairs'; }, cfg.preview);
+    function flip(i) {
+      if (busy || ctx.over || open.includes(i) || cards[i].classList.contains('done')) return;
+      sfx.tap(); flips++; cards[i].classList.add('up'); open.push(i);
+      if (open.length < 2) return;
+      busy = true; const [a, b] = open; open = [];
+      if (deck[a] === deck[b]) {
+        ctx.later(() => {
+          cards[a].classList.add('done'); cards[b].classList.add('done'); matched++; pairEl.textContent = matched; busy = false; sfx.ok();
+          if (matched === cfg.pairs) {
+            const sec = Math.round((performance.now() - t0) / 1000);
+            ctx.end({ win: true, score: Math.max(50, cfg.pairs * 100 + 200 - misses * 25 - sec), title: 'All pairs found', detail: misses + ' misses in ' + sec + ' seconds.' });
+          }
+        }, 350);
+      } else {
+        misses++; missEl.textContent = misses; sfx.bad();
+        ctx.later(() => {
+          cards[a].classList.remove('up'); cards[b].classList.remove('up');
+          if (cfg.swap) {
+            const free = deck.map((_, k) => k).filter(k => !cards[k].classList.contains('done'));
+            if (free.length >= 2) {
+              const p = shuffle(free).slice(0, 2); const t = deck[p[0]]; deck[p[0]] = deck[p[1]]; deck[p[1]] = t;
+              p.forEach(k => { cards[k].firstChild.textContent = deck[k]; cards[k].classList.remove('swap'); void cards[k].offsetWidth; cards[k].classList.add('swap'); });
+            }
+          }
+          busy = false;
+          if (cfg.cap && misses >= cfg.cap) ctx.end({ win: false, score: matched * 50, title: 'Too many misses', detail: 'You matched ' + matched + ' of ' + cfg.pairs + ' pairs.' });
+        }, cfg.back);
+      }
+    }
+  }
+});
+
+/* ===================== 9. EQUATION ===================== */
+function eqQuestion(diff, i) {
+  const big = 1 + i / 9; // grows through the round
+  const R = (a, b) => rnd(a, Math.round(b * big));
+  if (diff === 'easy') {
+    const t = rnd(0, 2), a = R(3, 20), b = R(2, 15);
+    if (t === 0) return { q: a + ' + ' + b, a: a + b };
+    if (t === 1) { const x = a + b; return { q: x + ' − ' + b, a: a }; }
+    const m = rnd(2, 6), n = rnd(2, Math.min(9, 5 + i)); return { q: m + ' × ' + n, a: m * n };
+  }
+  if (diff === 'difficult') {
+    const t = rnd(0, 4), a = R(3, 12), b = R(2, 12), c = R(2, 25), d = rnd(2, 9);
+    if (t === 0) return { q: a + ' + ' + b + ' × ' + d, a: a + b * d };
+    if (t === 1) return { q: a + ' × ' + b + ' − ' + c, a: a * b - c };
+    if (t === 2) return { q: (a * d) + ' ÷ ' + d + ' + ' + c, a: a + c };
+    if (t === 3) { const x = rnd(2, 12); return { q: a + ' × □ + ' + c + ' = ' + (a * x + c), a: x, solve: true }; }
+    return { q: a + ' × ' + d + ' + ' + b + ' × ' + rnd(2, 6), a: null, redo: true };
+  }
+  const t = rnd(0, 5), a = R(3, 14), b = R(2, 12), c = R(2, 12), d = rnd(2, 9);
+  if (t === 0) return { q: '(' + a + ' + ' + b + ') × ' + d + ' − ' + c, a: (a + b) * d - c };
+  if (t === 1) return { q: a + ' × (' + b + ' − ' + c + ') + ' + d, a: a * (b - c) + d };
+  if (t === 2) return { q: '(' + (a * d) + ' ÷ ' + d + ') × (' + b + ' + ' + c + ')', a: a * (b + c) };
+  if (t === 3) return { q: a + ' × ' + b + ' − ' + c + ' × ' + d, a: a * b - c * d };
+  if (t === 4) return { q: '(' + a + ' − ' + b + ') × (' + c + ' + ' + d + ')', a: (a - b) * (c + d) };
+  const x = rnd(-9, 12); return { q: '(□ + ' + b + ') × ' + d + ' = ' + ((x + b) * d), a: x, solve: true };
+}
+function eqMake(diff, i) { let q; do { q = eqQuestion(diff, i); } while (q.redo || q.a === null); return q; }
+function eqOptions(ans) {
+  const s = new Set([ans]); const offs = shuffle([1, -1, 2, -2, 10, -10, 3, -3, 5, -5]);
+  for (const o of offs) { if (s.size >= 4) break; s.add(ans + o); }
+  return shuffle([...s]);
+}
+
+register({
+  id: 'equation', name: 'Equation', cat: 'math', blurb: 'Solve quick-fire arithmetic and puzzles.',
+  rules: {
+    easy: '10 questions with addition, subtraction and easy times tables. 4 choices, no timer, 3 lives.',
+    difficult: '10 questions, order of operations and missing numbers. Type the answer, 14 seconds each, 3 lives.',
+    brutal: '10 questions with brackets, negatives and hidden unknowns. Type the answer, 16 seconds each, 2 lives.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { time: 0, lives: 3, mc: true }, difficult: { time: 14, lives: 3, mc: false }, brutal: { time: 16, lives: 2, mc: false } }[diff];
+    let i = 0, lives = cfg.lives, score = 0, locked = false, tm = null, q = null, typed = '';
+    const lv = pipsEl(cfg.lives, lives), bar = barEl(), qn = h('b', null, '1'), eq = h('div', { class: 'eq' }), ans = h('div', { class: 'eqans' }, '?'), msg = h('div', { class: 'msg' }, ' ');
+    const mcBox = h('div', { class: 'mc' });
+    const pad = h('div', { class: 'numpad' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, '−', 0, '⌫'].map(k => h('button', { class: 'nkey', onclick: () => key(String(k)) }, k)));
+    const ok = h('button', { class: 'btn primary wide', onclick: () => submit() }, 'Answer');
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Question ', qn, '/10'), lv.el), cfg.time ? bar : null, eq, cfg.mc ? mcBox : [ans, pad, ok], msg));
+    function key(k) {
+      if (locked || ctx.over) return;
+      if (k === '⌫') typed = typed.slice(0, -1);
+      else if (k === '−') typed = typed.startsWith('-') ? typed.slice(1) : '-' + typed;
+      else if (typed.replace('-', '').length < 5) typed += k;
+      ans.textContent = typed || '?';
+    }
+    function next() {
+      i++; if (i > 10) { ctx.end({ win: true, score, title: 'Flawless maths', detail: lives + ' lives left.' }); return; }
+      qn.textContent = i; locked = false; typed = ''; ans.textContent = '?'; ans.className = 'eqans'; msg.textContent = ' ';
+      q = eqMake(diff, i - 1); eq.textContent = q.q.indexOf('=') < 0 ? q.q + ' = ?' : q.q;
+      if (cfg.mc) mcBox.replaceChildren(...eqOptions(q.a).map(o => h('button', { class: 'mcb', onclick: e => check(o, e.currentTarget) }, o)));
+      if (tm) tm.stop();
+      if (cfg.time) tm = ctx.timer(cfg.time, bar, () => check(null, null));
+    }
+    function submit() { if (typed === '' || typed === '-') return; check(parseInt(typed, 10), null); }
+    function check(v, el) {
+      if (locked || ctx.over) return; locked = true; if (tm) tm.stop();
+      const left = tm ? tm.left() : 0;
+      if (v === q.a) { sfx.ok(); score += 100 + Math.floor(left) * 4; ctx.setScore(score); if (el) el.classList.add('good'); ans.classList.add('good'); msg.textContent = 'Correct'; ctx.later(next, 600); }
+      else {
+        sfx.bad(); lives--; lv.set(lives); if (el) el.classList.add('bad'); ans.classList.add('bad');
+        msg.textContent = (v === null ? 'Time is up. ' : 'Not quite. ') + 'Answer: ' + q.a;
+        if (cfg.mc) [...mcBox.children].forEach(b => { if (Number(b.textContent) === q.a) b.classList.add('good'); });
+        if (lives <= 0) { ctx.end({ win: false, score, title: 'Out of lives', detail: 'You answered ' + (i - 1) + ' of 10 correctly.' }); return; }
+        ctx.later(next, 1500);
+      }
+    }
+    ctx.on(document, 'keydown', e => {
+      if (cfg.mc) return;
+      if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); else if (e.key === '-') key('−'); else if (e.key === 'Enter') submit();
+    });
+    next();
+  }
+});
+
+'use strict';
+/* ===================== 10. PATTERNFALL ===================== */
+const PF_SYM = ['🔴', '🟢', '🔵', '🟡', '🟣', '🟠'];
+const pfSeq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const PF_NUM = {
+  easy: [
+    () => { const s = rnd(1, 30), d = rnd(2, 9); return pfSeq(9, i => s + d * i); },
+    () => { const s = rnd(40, 90), d = rnd(2, 8); return pfSeq(9, i => s - d * i); },
+    () => { const s = rnd(1, 20), a = rnd(2, 5), b = rnd(6, 9), o = [s]; for (let i = 0; i < 8; i++) o.push(o[i] + (i % 2 ? b : a)); return o; },
+    () => { const s = rnd(1, 4); return pfSeq(9, i => s * Math.pow(2, i)); },
+    () => { const o = rnd(1, 4); return pfSeq(9, i => (i + o) * (i + o)); }
+  ],
+  difficult: [
+    () => { const o = [rnd(1, 5), rnd(1, 6)]; for (let i = 2; i < 9; i++) o.push(o[i - 1] + o[i - 2]); return o; },
+    () => { const s = rnd(1, 9), o = [s]; for (let i = 0; i < 8; i++) o.push(o[i] + i + 1); return o; },
+    () => { const s = rnd(1, 2); return pfSeq(8, i => s * Math.pow(3, i)); },
+    () => { const k = rnd(1, 9); return pfSeq(9, i => (i + 1) * (i + 1) + k); },
+    () => { const o = [rnd(1, 4)]; for (let i = 0; i < 8; i++) o.push(2 * o[i] + 1); return o; },
+    () => pfSeq(8, i => (i + 1) * (i + 1) * (i + 1)),
+    () => { const s = rnd(200, 400), d = rnd(11, 29); return pfSeq(9, i => s - d * i); }
+  ],
+  brutal: [
+    () => { const a = rnd(1, 9), b = rnd(20, 40), d1 = rnd(2, 5), d2 = rnd(3, 9); return pfSeq(10, i => i % 2 ? b + d2 * (i - 1) / 2 : a + d1 * i / 2); },
+    () => { const o = [rnd(2, 5)]; for (let i = 0; i < 8; i++) o.push(3 * o[i] - 2); return o; },
+    () => { const p = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37], s = rnd(0, 3); return p.slice(s, s + 9); },
+    () => { const o = [rnd(1, 4)]; for (let i = 0; i < 8; i++) o.push(i % 2 ? o[i] + 3 : o[i] * 2); return o; },
+    () => { const s = rnd(1, 9), o = [s]; for (let i = 0; i < 8; i++) o.push(o[i] + (i + 1) * (i + 1)); return o; },
+    () => { const s = rnd(10, 20), a = rnd(6, 9), b = rnd(2, 4), o = [s]; for (let i = 0; i < 8; i++) o.push(o[i] + (i % 2 ? -b : a)); return o; },
+    () => { const o = [rnd(1, 3), rnd(2, 4), rnd(3, 5)]; for (let i = 3; i < 9; i++) o.push(o[i - 1] + o[i - 2] + o[i - 3]); return o; }
+  ]
+};
+function pfSymbols(diff) {
+  const set = shuffle(PF_SYM), out = [];
+  if (diff === 'easy') { const u = set.slice(0, rnd(2, 3)); for (let i = 0; i < 12; i++) out.push(u[i % u.length]); return out; }
+  if (diff === 'difficult') {
+    if (Math.random() < 0.5) { const u = set.slice(0, rnd(3, 4)); for (let i = 0; i < 12; i++) out.push(u[i % u.length]); return out; }
+    const a = set[0], b = set[1], c = set[2]; const u = [a, b, b, c]; for (let i = 0; i < 12; i++) out.push(u[i % u.length]); return out;
+  }
+  const a = set[0], b = set[1]; let k = 1;
+  while (out.length < 20) { out.push(a); for (let j = 0; j < k; j++) out.push(b); k++; }
+  return out;
+}
+function pfRound(diff) {
+  const symbolic = Math.random() < (diff === 'easy' ? 0.25 : 0.4), k = { easy: 4, difficult: 5, brutal: 6 }[diff];
+  if (symbolic) {
+    const full = pfSymbols(diff), shown = diff === 'brutal' ? rnd(9, 11) : diff === 'easy' ? 6 : 7;
+    const ans = full[shown], opts = shuffle([ans].concat(PF_SYM.filter(s => s !== ans))).slice(0, k);
+    if (!opts.includes(ans)) opts[0] = ans;
+    return { kind: 'sym', shown: full.slice(0, shown), ans, opts: shuffle(opts) };
+  }
+  for (let g = 0; g < 100; g++) {
+    const seq = pick(PF_NUM[diff])(), n = diff === 'easy' ? 6 : 5, ans = seq[n];
+    if (seq.some(x => Math.abs(x) > 5000)) continue;
+    const dl = Math.abs(seq[n - 1] - seq[n - 2]) || 1, s = new Set([ans]);
+    [ans + 1, ans - 1, ans + dl, ans - dl, ans + 2, ans - 2, ans * 2, ans + 10].sort(() => Math.random() - 0.5).forEach(x => { if (s.size < k && x !== ans) s.add(x); });
+    let guard = 0; while (s.size < k && guard++ < 50) s.add(ans + rnd(-15, 15));
+    if (s.size < k) continue;
+    return { kind: 'num', shown: seq.slice(0, n), ans, opts: shuffle([...s]) };
+  }
+  return { kind: 'num', shown: [2, 4, 6, 8, 10], ans: 12, opts: [12, 11, 14, 16].slice(0, k) };
+}
+
+register({
+  id: 'patternfall', name: 'Patternfall', cat: 'math', blurb: 'Patterns drop in. Complete the next piece.',
+  rules: {
+    easy: '10 patterns: simple steps, doubling, squares and colour cycles. 4 choices, no timer, 3 lives.',
+    difficult: '10 patterns: Fibonacci, growing steps, powers and tricky colour loops. 5 choices, 15 seconds, 3 lives.',
+    brutal: '10 patterns: interleaved, primes, tribonacci and growing colour runs. 6 choices, 10 seconds, 2 lives.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { time: 0, lives: 3 }, difficult: { time: 15, lives: 3 }, brutal: { time: 10, lives: 2 } }[diff];
+    let i = 0, lives = cfg.lives, score = 0, locked = false, tm = null, p = null;
+    const lv = pipsEl(cfg.lives, lives), bar = barEl(), qn = h('b', null, '1'), line = h('div', { class: 'pfline' }), opts = h('div', { class: 'pfopts' }), msg = h('div', { class: 'msg' }, ' ');
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Pattern ', qn, '/10'), lv.el), cfg.time ? bar : null, line, h('div', { class: 'cap' }, 'What comes next?'), opts, msg));
+    function next() {
+      i++; if (i > 10) { ctx.end({ win: true, score, title: 'Pattern master', detail: lives + ' lives left.' }); return; }
+      qn.textContent = i; locked = false; msg.textContent = ' '; p = pfRound(diff);
+      line.replaceChildren(...p.shown.map((s, k) => h('span', { class: 'pft drop', style: { '--i': k } }, s)), h('span', { class: 'pft q drop', style: { '--i': p.shown.length } }, '?'));
+      opts.replaceChildren(...p.opts.map(o => h('button', { class: 'pfo', onclick: e => check(o, e.currentTarget) }, o)));
+      if (tm) tm.stop();
+      if (cfg.time) tm = ctx.timer(cfg.time, bar, () => check(null, null));
+    }
+    function check(v, el) {
+      if (locked || ctx.over) return; locked = true; if (tm) tm.stop();
+      const left = tm ? tm.left() : 0, q = line.lastChild;
+      if (v === p.ans) { sfx.ok(); score += 100 + Math.floor(left) * 5; ctx.setScore(score); if (el) el.classList.add('good'); q.textContent = p.ans; q.classList.add('good'); msg.textContent = 'Correct'; ctx.later(next, 700); }
+      else {
+        sfx.bad(); lives--; lv.set(lives); if (el) el.classList.add('bad'); q.textContent = p.ans; q.classList.add('bad');
+        [...opts.children].forEach(b => { if (b.textContent === String(p.ans)) b.classList.add('good'); });
+        msg.textContent = v === null ? 'Time is up' : 'Not quite, this is the answer';
+        if (lives <= 0) { ctx.end({ win: false, score, title: 'Out of lives', detail: 'You completed ' + (i - 1) + ' of 10 patterns.' }); return; }
+        ctx.later(next, 1500);
+      }
+    }
+    next();
+  }
+});
+
+/* ===================== 11. CIPHER ===================== */
+const CI_EASY = ['BETTER LATE THAN NEVER', 'ACTIONS SPEAK LOUDER', 'FORTUNE FAVORS THE BOLD', 'SMALL STEPS BIG DREAMS', 'THE EARLY BIRD WINS', 'SLOW AND STEADY WINS', 'KNOWLEDGE IS POWER', 'LOOK BEFORE YOU LEAP', 'HOME SWEET HOME', 'FRESH AIR AND SUNSHINE', 'KEEP CALM AND CARRY ON'];
+const CI_MID = ['A JOURNEY BEGINS WITH A SINGLE STEP', 'PATIENCE IS A BITTER PLANT', 'CURIOSITY LEADS TO DISCOVERY', 'EVERY MOUNTAIN STARTS AS A PEBBLE', 'THE QUIET RIVER RUNS DEEP', 'LIGHT TRAVELS FASTER THAN SOUND', 'BRAVE HEARTS NEVER SURRENDER', 'MUSIC SPEAKS WHEN WORDS FAIL', 'A WISE FOX CHANGES ITS TRAIL', 'STARS SHINE BRIGHTEST IN DARKNESS'];
+const CI_HARD = ['THE MIDNIGHT TRAIN CROSSES THE SILENT VALLEY', 'A CLEVER PUZZLE REWARDS PATIENT MINDS', 'THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG', 'SECRETS HIDE BEHIND EVERY LOCKED DOOR', 'THE DETECTIVE FOLLOWED THE FADING FOOTPRINTS', 'EVERY CODE HAS A KEY WAITING TO BE FOUND'];
+const CI_SYMS = ['▲', '△', '▼', '▽', '◆', '◇', '○', '●', '■', '□', '★', '☆', '♠', '♣', '♥', '♦', '♪', '♫', '☀', '☂', '✂', '✈', '✉', '✎', '✿', '❖'];
+const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function ciDerange() {
+  const A = [...ALPHA]; let p;
+  do { p = shuffle(A); } while (p.some((c, i) => c === A[i]));
+  const m = {}; A.forEach((c, i) => { m[c] = p[i]; }); return m;
+}
+const ciShift = (s, n) => [...s].map(c => ALPHA.includes(c) ? ALPHA[(ALPHA.indexOf(c) + n + 26) % 26] : c).join('');
+
+register({
+  id: 'cipher', name: 'Cipher', cat: 'words', blurb: 'Decode secret messages and symbols.',
+  rules: {
+    easy: 'A Caesar cipher: every letter is shifted by the same amount. Turn the dial until the message reads clearly.',
+    difficult: 'A substitution cipher. Each letter stands for another. Three letters are pre-solved, hints cost 150.',
+    brutal: 'Alien symbols instead of letters. No free letters, hints cost 250, and you have 5 minutes.'
+  },
+  start(ctx, diff) {
+    const t0 = performance.now(); const secs = () => Math.round((performance.now() - t0) / 1000);
+    if (diff === 'easy') {
+      const phrase = pick(CI_EASY), sh = rnd(3, 23), cipher = ciShift(phrase, sh); let dial = 0, wrong = 0;
+      const out = h('div', { class: 'cidecoded' }), dialEl = h('b', null, '0'), msg = h('div', { class: 'msg' }, 'Turn the dial. Lock it in when the text makes sense.');
+      const show = () => { dialEl.textContent = dial; out.textContent = ciShift(cipher, -dial); };
+      ctx.root.append(h('div', { class: 'stack' },
+        h('div', { class: 'cap' }, 'Intercepted message'), h('div', { class: 'cicipher' }, cipher),
+        h('div', { class: 'dial' }, h('button', { class: 'btn', onclick: () => { dial = (dial + 25) % 26; show(); sfx.tap(); } }, '−'), h('div', null, h('small', null, 'SHIFT'), dialEl), h('button', { class: 'btn', onclick: () => { dial = (dial + 1) % 26; show(); sfx.tap(); } }, '+')),
+        h('div', { class: 'cap' }, 'Decoded with this shift'), out,
+        h('button', { class: 'btn primary wide', onclick: () => {
+          if (ctx.over) return;
+          if (ciShift(cipher, -dial) === phrase) ctx.end({ win: true, score: Math.max(100, 1000 - wrong * 100 - secs() * 2), title: 'Decoded', detail: 'Shift ' + sh + ' in ' + secs() + ' seconds with ' + wrong + ' wrong locks.' });
+          else { wrong++; sfx.bad(); msg.textContent = 'Still gibberish. That cost 100 points.'; }
+        } }, 'Lock it in'), msg));
+      show(); return;
+    }
+    const brutal = diff === 'brutal', phrase = pick(brutal ? CI_HARD : CI_MID), map = ciDerange();
+    const glyph = c => brutal ? CI_SYMS[ALPHA.indexOf(map[c])] : map[c];
+    const chars = [...phrase], guess = {}, locked = new Set();
+    const order = []; chars.forEach(c => { if (c !== ' ') { const g = glyph(c); if (!order.includes(g)) order.push(g); } });
+    const plainOf = {}; chars.forEach(c => { if (c !== ' ') plainOf[glyph(c)] = c; });
+    if (!brutal) shuffle(order.slice()).slice(0, 3).forEach(g => { guess[g] = plainOf[g]; locked.add(g); });
+    let sel = order.find(g => !guess[g]) || order[0], hints = 0;
+    const board = h('div', { class: 'cipher' }), msg = h('div', { class: 'msg' }, 'Tap a symbol, then pick its letter.');
+    const bar = barEl(), clock = h('b', null, '0:00');
+    const cost = brutal ? 250 : 150;
+    const keys = {};
+    const kb = h('div', { class: 'kb' }, ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫'].map(r => h('div', { class: 'krow' }, [...r].map(ch => {
+      const k = h('button', { class: 'key' + (ch === '⌫' ? ' wide' : ''), onclick: () => assign(ch) }, ch); keys[ch] = k; return k;
+    }))));
+    ctx.root.append(h('div', { class: 'stack' },
+      h('div', { class: 'row between dim' }, h('span', null, 'Time ', clock), h('button', { class: 'btn small', onclick: hint }, 'Hint −' + cost)),
+      brutal ? bar : null, board, msg, kb));
+    function render() {
+      const used = {}; Object.keys(guess).forEach(g => { used[guess[g]] = (used[guess[g]] || 0) + 1; });
+      let wi = h('div', { class: 'cword' }); const words = [wi];
+      chars.forEach(c => {
+        if (c === ' ') { wi = h('div', { class: 'cword' }); words.push(wi); return; }
+        const g = glyph(c), v = guess[g];
+        wi.append(h('button', { class: 'ccell' + (g === sel ? ' sel' : '') + (locked.has(g) ? ' lock' : '') + (v && used[v] > 1 ? ' dup' : ''), onclick: () => { sel = g; render(); } },
+          h('span', { class: 'cg' }, g), h('span', { class: 'cl' }, v || '·')));
+      });
+      board.replaceChildren(...words);
+      Object.keys(keys).forEach(k => { if (k.length === 1 && ALPHA.includes(k)) keys[k].classList.toggle('used', !!used[k]); });
+    }
+    function done() { return chars.every(c => c === ' ' || guess[glyph(c)] === c); }
+    function advance() {
+      const i = order.indexOf(sel);
+      for (let k = 1; k <= order.length; k++) { const g = order[(i + k) % order.length]; if (!guess[g]) { sel = g; return; } }
+    }
+    function assign(ch) {
+      if (ctx.over) return;
+      if (locked.has(sel)) { msg.textContent = 'That symbol is already solved'; return; }
+      if (ch === '⌫') delete guess[sel]; else { guess[sel] = ch; sfx.tap(); advance(); }
+      render();
+      if (done()) finish(true);
+    }
+    function hint() {
+      if (ctx.over) return;
+      const g = order.find(x => guess[x] !== plainOf[x] && !locked.has(x));
+      if (!g) return;
+      hints++; guess[g] = plainOf[g]; locked.add(g); msg.textContent = 'Hint used: −' + cost + ' points'; sfx.ok(); render();
+      if (done()) finish(true);
+    }
+    function finish(win) {
+      const base = brutal ? 1500 : 1000, per = brutal ? 3 : 2;
+      ctx.end(win ? { win: true, score: Math.max(100, base - hints * cost - secs() * per), title: 'Cipher cracked', detail: phrase.charAt(0) + phrase.slice(1).toLowerCase() + '. ' + hints + ' hints, ' + secs() + ' seconds.' }
+        : { win: false, score: 0, title: 'Time is up', detail: 'The message was: ' + phrase.charAt(0) + phrase.slice(1).toLowerCase() });
+    }
+    ctx.on(document, 'keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[a-z]$/i.test(e.key)) assign(e.key.toUpperCase()); else if (e.key === 'Backspace') assign('⌫');
+    });
+    ctx.t.add(setInterval(() => { if (!ctx.over) clock.textContent = fmtTime(brutal ? Math.max(0, 300 - secs()) : secs()); }, 500));
+    if (brutal) ctx.timer(300, bar, () => finish(false));
+    render();
+  }
+});
+
+/* ===================== 12. LIGHTS OUT ===================== */
+register({
+  id: 'lights', name: 'Lights Out', cat: 'space', blurb: 'Switch every light off. Each tap flips its neighbours.',
+  rules: {
+    easy: '3×3 grid, unlimited moves. Hints are free of limits but cost 100 points each.',
+    difficult: '5×5 grid, a deep scramble. Two hints, 100 points each.',
+    brutal: '6×6 grid, a deep scramble, no hints, and only 5 spare moves.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { n: 3, k: 3, hints: 99, cap: 0 }, difficult: { n: 5, k: 8, hints: 2, cap: 0 }, brutal: { n: 6, k: 14, hints: 0, cap: 5 } }[diff];
+    const N = cfg.n; let g, sol;
+    const tog = i => { const r = Math.floor(i / N), c = i % N; [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => { const rr = r + d[0], cc = c + d[1]; if (rr >= 0 && rr < N && cc >= 0 && cc < N) g[rr * N + cc] ^= 1; }); };
+    do { g = new Array(N * N).fill(0); sol = new Set(); shuffle(Array.from({ length: N * N }, (_, i) => i)).slice(0, cfg.k).forEach(i => { tog(i); sol.add(i); }); } while (g.every(x => !x));
+    let moves = 0, hintsUsed = 0; const limit = cfg.cap ? cfg.k + cfg.cap : 0;
+    const mv = h('b', null, '0'), lit = h('b', null, ''), msg = h('div', { class: 'msg' }, 'Turn every light off');
+    const cells = g.map((_, i) => h('button', { class: 'lamp', 'aria-label': 'light ' + (i + 1), onclick: () => press(i) }));
+    const hb = cfg.hints ? h('button', { class: 'btn small', onclick: hint }, 'Hint −100') : null;
+    ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'row between dim' }, h('span', null, 'Moves ', mv, limit ? ' / ' + limit : ''), h('span', null, 'Lights on ', lit)), h('div', { class: 'lgrid', style: { '--n': N } }, cells), hb ? h('div', { class: 'row center' }, hb) : null, msg));
+    const paint = () => { g.forEach((v, i) => cells[i].classList.toggle('on', !!v)); lit.textContent = g.reduce((a, b) => a + b, 0); };
+    function press(i) {
+      if (ctx.over) return;
+      tog(i); moves++; mv.textContent = moves; sfx.tap();
+      if (sol.has(i)) sol.delete(i); else sol.add(i);
+      paint();
+      if (g.every(x => !x)) ctx.end({ win: true, score: Math.max(100, 1000 - Math.max(0, moves - cfg.k) * 40 - hintsUsed * 100), title: 'Lights out', detail: moves + ' moves, ' + hintsUsed + ' hints.' });
+      else if (limit && moves >= limit) ctx.end({ win: false, score: 0, title: 'Out of moves', detail: 'A solution existed in ' + cfg.k + ' moves or fewer.' });
+    }
+    function hint() {
+      if (ctx.over || hintsUsed >= cfg.hints || !sol.size) return;
+      const i = pick([...sol]); hintsUsed++; cells[i].classList.add('hint'); ctx.later(() => cells[i].classList.remove('hint'), 1800);
+      msg.textContent = 'Tap the glowing light'; if (hb && cfg.hints < 99) hb.textContent = 'Hint −100 (' + (cfg.hints - hintsUsed) + ' left)';
+    }
+    paint();
+  }
+});
+
+/* ===================== 13. TUNE (original ear-training game) ===================== */
+const NATURALS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+register({
+  id: 'tune', name: 'Tune', cat: 'mind', blurb: 'Hear one piano note. Name it. No second chances.',
+  rules: {
+    easy: '10 rounds, one octave. Practise the keys first. The pool grows from 3 to 7 notes. No timer.',
+    difficult: '10 rounds across 3 octaves. 7 natural notes, then all 12 notes. 15 seconds to answer.',
+    brutal: '10 rounds across 5 octaves, all 12 notes, short notes, 6 seconds to answer, no practice.'
+  },
+  start(ctx, diff) {
+    const cfg = { easy: { time: 0, dur: 1.7, practice: NATURALS }, difficult: { time: 15, dur: 1.2, practice: NOTE_NAMES }, brutal: { time: 6, dur: 0.5, practice: null } }[diff];
+    const total = 10; let r = 0, correct = 0, streak = 0, score = 0, tm = null;
+    const wrap = h('div', { class: 'stack' }); ctx.root.append(wrap);
+    const poolFor = n => diff === 'easy' ? (n <= 3 ? ['C', 'E', 'G'] : n <= 6 ? ['C', 'D', 'E', 'G', 'A'] : NATURALS) : diff === 'difficult' ? (n <= 4 ? NATURALS : NOTE_NAMES) : NOTE_NAMES;
+    const octFor = () => diff === 'easy' ? 4 : diff === 'difficult' ? rnd(3, 5) : rnd(2, 6);
+    function practice() {
+      wrap.replaceChildren(
+        h('div', { class: 'cap' }, 'Warm-up: tap a key to hear it (octave 4)'),
+        h('div', { class: 'tkeys' }, cfg.practice.map(n => h('button', { class: 'tkey' + (n.includes('#') ? ' sharp' : ''), onclick: () => piano(noteFreq(n, 4), 1.2, 0.55) }, nice(n)))),
+        h('p', { class: 'rule' }, 'In the game you hear each note ONCE and get ONE answer. Learn the sounds now.'),
+        h('button', { class: 'btn primary wide', onclick: nextRound }, 'Start round 1'));
+    }
+    function nextRound() {
+      r++; if (r > total) { const win = correct >= 6; ctx.end({ win, score, title: win ? 'Good ear' : 'Keep listening', detail: correct + ' of ' + total + ' notes identified.' }); return; }
+      const pool = poolFor(r), note = pick(pool), oct = octFor(); let played = false, answered = false;
+      const dots = h('div', { class: 'tdots' }, Array.from({ length: total }, (_, i) => h('i', { class: i < r - 1 ? (dotRes[i] ? 'ok' : 'no') : i === r - 1 ? 'now' : '' })));
+      const bar = barEl(), msg = h('div', { class: 'msg big' }, 'Ready? You only get one listen.');
+      const playBtn = h('button', { class: 'tplay', onclick: () => {
+        if (played) return; played = true; playBtn.disabled = true; playBtn.innerHTML = '<span>Played</span><small>one listen only</small>';
+        piano(noteFreq(note, oct), cfg.dur, 0.6); answers.forEach(b => { b.disabled = false; }); msg.textContent = 'Which note was it?';
+        if (cfg.time) tm = ctx.timer(cfg.time, bar, () => answer(null, null));
+      } }, h('span', null, 'Play the note'), h('small', null, 'one listen only'));
+      const answers = pool.map(n => h('button', { class: 'tans', disabled: true, 'data-n': n, onclick: e => answer(n, e.currentTarget) }, nice(n)));
+      const nextBtn = h('button', { class: 'btn primary wide', hidden: true, onclick: nextRound }, r === total ? 'See results' : 'Next round');
+      function answer(n, el) {
+        if (answered || ctx.over || !played) return; answered = true; if (tm) tm.stop();
+        answers.forEach(b => { b.disabled = true; });
+        const ok = n === note; dotRes[r - 1] = ok;
+        answers.forEach(b => { if (b.dataset.n === note) b.classList.add('good'); });
+        if (ok) { correct++; streak++; score += 100 + Math.min(streak - 1, 5) * 10; ctx.setScore(score); sfx.ok(); msg.textContent = 'Correct. It was ' + nice(note) + oct + '.'; }
+        else { streak = 0; if (el) el.classList.add('bad'); sfx.bad(); msg.textContent = (n === null ? 'Time is up. ' : 'Not quite. ') + 'It was ' + nice(note) + oct + '.'; }
+        nextBtn.hidden = false;
+      }
+      wrap.replaceChildren(h('div', { class: 'row between dim' }, h('span', null, 'Round ', h('b', null, r), '/' + total), h('span', null, correct + ' correct')), dots, cfg.time ? bar : null, playBtn, msg, h('div', { class: 'tans-grid', style: { '--cols': pool.length <= 5 ? pool.length : pool.length <= 7 ? 4 : 4 } }, answers), nextBtn);
+    }
+    const dotRes = [];
+    if (cfg.practice) practice(); else nextRound();
+  }
+});
+
+'use strict';
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+}
+
+</script></body></html>
