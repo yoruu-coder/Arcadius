@@ -462,6 +462,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.3';
+const APP_BUILD = 10;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -744,7 +745,7 @@ function buildHome() {
               return h('i', { class: 'd-' + d + (b ? ' got' : '') }, DNAME[d][0] + ' ' + (b || '–'));
             }))))));
     }),
-    h('footer', { class: 'foot' }, 'Everything runs on this device. Scores and statistics are saved locally.', h('br'), 'Arcadius v' + APP_VERSION));
+    h('footer', { class: 'foot' }, 'Everything runs on this device. Scores and statistics are saved locally.', h('br'), 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
 }
 
 function doInstall() {
@@ -794,7 +795,11 @@ function boot() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   route();
   try {
-    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+      const had = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update && r.update()).catch(() => {});
+    }
   } catch (e) { /* offline caching unavailable here */ }
 }
 
