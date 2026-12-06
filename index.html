@@ -476,7 +476,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.3';
-const APP_BUILD = 13;
+const APP_BUILD = 14;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -665,7 +665,7 @@ function subCtx(parent, g, diff, root, onEnd) {
   c.later = (fn, ms) => { const id = setTimeout(() => { c.t.delete(id); if (!c.dead && !parent.dead) fn(); }, ms); c.t.add(id); return id; };
   c.on = (tg, ev, fn, o) => { tg.addEventListener(ev, fn, o); c.off.push(() => tg.removeEventListener(ev, fn, o)); };
   c.timer = timerFor(c);
-  c.end = r => { if (c.over || c.dead) return; c.over = true; c.later(() => onEnd(r), r.delay === undefined ? 700 : r.delay); };
+  c.end = r => { if (c.over || c.dead) return; c.over = true; const out = Object.assign({}, r, { score: r.score != null ? r.score : c.score }); c.later(() => onEnd(out), r.delay === undefined ? 700 : r.delay); };
   c.kill = () => { c.dead = true; c.t.forEach(id => { clearTimeout(id); clearInterval(id); }); c.off.forEach(f => f()); c.raf.forEach(id => cancelAnimationFrame(id)); };
   parent.off.push(() => c.kill());
   return c;
@@ -2545,6 +2545,8 @@ register({
 
 /* ===================== CHALLENGE ===================== */
 const CH_GAMES = ['numberlock', 'perceptle', 'oddone', 'gridlock', 'memory', 'equation', 'patternfall', 'lights', 'tune', 'arcadia', 'country', 'rhyme'];
+/* Games whose own score depends on how well you did (tries, moves, rarity, misses): Challenge pays double that score. Every other game pays a flat 200 when cleared. */
+const CH_SCORED = new Set(['numberlock', 'gridlock', 'memory', 'lights', 'arcadia']);
 /* Seconds on the Challenge clock per game and difficulty. 0 = the game already runs its own per-round timer. */
 const CH_TIME = {
   numberlock: { easy: 90, difficult: 75, brutal: 60 },
@@ -2563,9 +2565,9 @@ const CH_TIME = {
 register({
   id: 'challenge', name: 'Challenge', cat: 'challenge', blurb: 'Every game once, in random order. One mistake ends the run.',
   rules: {
-    easy: 'All 12 games on Easy, one round each, in random order. 100 points per game cleared. Every game is on the clock. One mistake or timeout ends the run.',
-    difficult: 'All 12 games on Difficult, one round each, in random order. 100 points per game cleared. Every game is on the clock. One mistake or timeout ends the run.',
-    brutal: 'All 12 games on Brutal, one round each. ∞ It reshuffles and keeps going until your first mistake or timeout. 100 points per game cleared.'
+    easy: 'All 12 games on Easy, one round each, in random order. Flat 200 per game cleared, or double the original score for Numberlock, Gridlock, Memory, Lights Out and Arcadia. Every game is on the clock. One mistake or timeout ends the run.',
+    difficult: 'All 12 games on Difficult, one round each, in random order. Flat 200 per game cleared, or double the original score for Numberlock, Gridlock, Memory, Lights Out and Arcadia. Every game is on the clock. One mistake or timeout ends the run.',
+    brutal: 'All 12 games on Brutal, one round each. ∞ It reshuffles and keeps going until your first mistake or timeout. Flat 200 per game cleared, or double the original score for Numberlock, Gridlock, Memory, Lights Out and Arcadia.'
   },
   start(ctx, diff) {
     const brutal = diff === 'brutal', N = CH_GAMES.length;
@@ -2610,7 +2612,7 @@ register({
       if (tm) { tm.stop(); tm = null; }
       const g = cur; if (inner) inner.kill(); inner = null;
       if (!r.win) return finish(false, g, r);
-      cleared++; score += 100; ctx.setScore(score); sfx.ok();
+      cleared++; score += CH_SCORED.has(g.id) ? 2 * Math.max(0, Math.round(r.score || 0)) : 200; ctx.setScore(score); sfx.ok();
       splash();
     }
     function finish(win, g, r) {
@@ -2621,7 +2623,7 @@ register({
         detail = 'Games cleared: ' + cleared + (loops ? ' (' + loops + ' full lap' + (loops > 1 ? 's' : '') + ')' : '') + '. Ended on ' + g.name + (r && r.title ? ': ' + r.title : '') + '.';
       } else if (win) {
         title = 'All ' + N + ' games cleared';
-        detail = 'A perfect run. 100 points per game.';
+        detail = 'A perfect run.';
       } else {
         title = 'Defeat';
         detail = 'Games cleared: ' + cleared + ' of ' + N + '. Ended on ' + g.name + (r && r.title ? ': ' + r.title : '') + '.';
