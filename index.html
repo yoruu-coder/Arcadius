@@ -369,9 +369,65 @@ small { color: var(--mute); }
 .csplash p { color: var(--dim, #9aa); font-size: 14px; line-height: 1.45; margin: 0 0 16px; }
 .csplash .cnext { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #ff8a8a; }
 .cstage { min-height: 120px; }
+
+/* ---- search, settings, account, leaderboard, loading screen ---- */
+.icon-btn svg { width: 22px; height: 22px; }
+.searchbar { position: relative; margin: 6px 0 4px; }
+.searchbar .sico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--mute); display: grid; }
+.searchbar .sico svg { width: 18px; height: 18px; }
+.search { width: 100%; min-height: 46px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); padding: 10px 42px 10px 42px; font: inherit; -webkit-appearance: none; appearance: none; }
+.search:focus { outline: none; border-color: var(--mint2); }
+.search::-webkit-search-cancel-button { display: none; }
+.sclear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--mute); font-size: 1.3rem; }
+.nosearch { text-align: center; color: var(--mute); margin: 28px 0; }
+.setlist { display: flex; flex-direction: column; gap: 8px; }
+.setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; width: 100%; background: var(--bg3); border: 1px solid var(--line); border-radius: 16px; padding: 14px; color: var(--fg); font: inherit; }
+button.setrow:active { transform: scale(.985); }
+.setrow .sl { display: flex; flex-direction: column; min-width: 0; }
+.setrow small { color: var(--mute); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; }
+.setrow .sr { color: var(--mute); font-size: 1.2rem; }
+.pill { font-size: .8rem; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--line); color: var(--mute); }
+.pill.on { background: var(--mint); color: var(--ink); border-color: transparent; }
+.setfoot { text-align: center; color: var(--mute); font-size: .8rem; margin: 10px 0 0; }
+.credits { display: flex; flex-direction: column; gap: 10px; }
+.cr { background: var(--bg3); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+.cr small { color: var(--mint); letter-spacing: .1em; font-size: .7rem; } .cr strong { font-size: 1.25rem; } .cr span { color: var(--mute); font-size: .88rem; }
+.policy { display: flex; flex-direction: column; gap: 12px; }
+.pp strong { color: var(--mint); font-size: .92rem; } .pp p { margin: 2px 0 0; color: var(--fg); font-size: .9rem; }
+.accbox { display: flex; flex-direction: column; gap: 10px; }
+.accnote { color: var(--mute); font-size: .86rem; margin: 0; } .accmsg { color: var(--warn); font-size: .88rem; margin: 0; min-height: 1.2em; }
+.accname { background: var(--bg3); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; }
+.accname small { color: var(--mute); font-size: .7rem; letter-spacing: .1em; } .accname strong { font-size: 1.3rem; color: var(--mint); }
+.accrow { display: flex; gap: 8px; } .accrow .tinput { flex: 1; min-width: 0; }
+.tinput { width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 10px 14px; font: inherit; }
+.tinput:focus { outline: none; border-color: var(--mint2); }
+.dangertxt { color: var(--bad); }
+.seg { display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--mute); border-radius: 11px; min-height: 40px; font-weight: 700; font: inherit; font-weight: 700; }
+.seg button.on { background: var(--mint); color: var(--ink); }
+.seg button.chal.on { background: #ff3b3b; color: #fff; }
+.boardtabs { margin: 4px 0 8px; }
+.weekline { color: var(--mute); font-size: .82rem; text-align: center; margin: 4px 0 12px; } .weekline.left { text-align: left; margin-top: 16px; }
+.subh { margin: 18px 4px 8px; font-size: 1rem; }
+.board { min-width: 360px; } .board td small { display: block; color: var(--mute); font-size: .68rem; line-height: 1.1; }
+.board th.brut, .board td.brut { border-left: 2px solid #ff3b3b; border-right: 2px solid #ff3b3b; }
+.board tbody tr:last-child td.brut { border-bottom: 2px solid #ff3b3b; } .board thead th.brut { border-top: 2px solid #ff3b3b; border-radius: 6px 6px 0 0; }
+.board .rk { color: var(--mint); font-weight: 800; width: 34px; } .board tr.me { background: rgba(61, 242, 176, .1); }
+.board .dash, .board .empty { color: var(--mute); } .board .empty { text-align: center; padding: 24px 12px; }
+.bnote { text-align: center; margin: 10px 0 0; }
+.bsign { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; color: var(--mute); font-size: .88rem; }
+.weeks { display: flex; flex-direction: column; gap: 8px; } .wk { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 2px; }
+.wk span { color: var(--mint); font-size: .8rem; } .wk small { color: var(--mute); font-size: .78rem; }
+#boot { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #07100c; color: #e8f4ee; transition: opacity .35s; }
+#boot.gone { opacity: 0; pointer-events: none; }
+#boot .bl { font: 800 2rem/1 system-ui, sans-serif; letter-spacing: .22em; color: #3df2b0; text-indent: .22em; }
+#boot .bs { font: 600 .8rem system-ui, sans-serif; color: #8aa497; letter-spacing: .06em; }
+#boot .bb { width: 140px; height: 4px; border-radius: 4px; background: #14231c; overflow: hidden; }
+#boot .bb i { display: block; height: 100%; width: 40%; background: #3df2b0; border-radius: 4px; animation: bootslide 1s ease-in-out infinite alternate; }
+@keyframes bootslide { from { transform: translateX(-30%); } to { transform: translateX(250%); } }
 </style></head>
-<body><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
-<script>
+<body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
+<script type="text/plain" id="arcadius-code">
 'use strict';
 /* ARCADIUS core: helpers, storage, audio, shell UI */
 const DIFFS = ['easy', 'difficult', 'brutal'];
@@ -476,7 +532,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.3';
-const APP_BUILD = 15;
+const APP_BUILD = 16;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -485,6 +541,7 @@ function load() {
   if (!mem || typeof mem !== 'object') mem = {};
   mem.stats = mem.stats || {};
   mem.settings = mem.settings || { sound: true };
+  try { rollWeek(); } catch (e) { /* weekly bookkeeping unavailable */ }
   return mem;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* storage blocked: stay in memory */ } }
@@ -497,6 +554,7 @@ function record(g, d, score, win) {
   const isBest = score > r.best && score > 0;
   if (isBest) r.best = score;
   save();
+  if (score > 0) noteWeekly(g, d, score);
   return { isBest, rec: r };
 }
 /* Endless games also keep the furthest round ever reached. */
@@ -597,6 +655,9 @@ const ICONS = {
   lights: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   arcadia: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/>',
   challenge: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M10 18h4"/>',
   rhyme: '<path d="M4 6h7M4 12h7M4 18h7"/><path d="M14 6l6 6-6 6"/>',
   country: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   tune: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
@@ -608,7 +669,7 @@ let cur = null;
 let deferredInstall = null;
 
 function showView(name) {
-  ['home', 'game', 'stats'].forEach(v => { const e = $('#view-' + v); if (e) e.hidden = v !== name; });
+  ['home', 'game', 'stats', 'board'].forEach(v => { const e = $('#view-' + v); if (e) e.hidden = v !== name; });
   window.scrollTo(0, 0);
 }
 
@@ -727,9 +788,9 @@ function closeSheet() { const s = $('#sheet'); if (s) { s.hidden = true; s.repla
 function openSheet(g) {
   const s = $('#sheet');
   const rows = DIFFS.map(d => {
-    const r = peek(g.id, d);
+    const r = peek(g.id, d), wb = weeklyBest(g.id, d);
     return h('button', { class: 'drow d-' + d, onclick: () => play(g, d) },
-      h('span', { class: 'dtop' }, h('strong', null, DNAME[d]), h('em', null, r.best ? 'Best ' + r.best : 'Not played')),
+      h('span', { class: 'dtop' }, h('strong', null, DNAME[d]), h('em', null, wb ? 'Best ' + wb : r.plays ? 'No score this week' : 'Not played')),
       h('span', { class: 'dtxt' }, g.rules[d]));
   });
   s.replaceChildren(
@@ -744,42 +805,60 @@ function openSheet(g) {
 }
 
 /* ---------- home ---------- */
+let homeQuery = '';
+function applySearch() {
+  const q = normAns(homeQuery), raw = homeQuery.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#view-home .card').forEach(c => {
+    const t = (c.dataset.s || '');
+    const hit = !raw || t.indexOf(raw) >= 0 || (q && normAns(t).indexOf(q) >= 0);
+    c.hidden = !hit; if (hit) shown++;
+  });
+  document.querySelectorAll('#view-home section.cat').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('.card')].some(c => !c.hidden); });
+  const none = $('#nosearch'); if (none) none.hidden = shown > 0;
+  const clr = $('#view-home .sclear'); if (clr) clr.hidden = !raw;
+}
 function buildHome() {
   const st = load().stats;
   let plays = 0, wins = 0, bests = 0;
   GAMES.forEach(g => DIFFS.forEach(d => {
     const r = st[g.id] && st[g.id][d];
-    if (r) { plays += r.plays; wins += r.wins; if (r.best > 0) bests++; }
+    if (r) { plays += r.plays; wins += r.wins; }
+    if (weeklyBest(g.id, d) > 0) bests++;
   }));
-  const sound = load().settings.sound;
   const v = $('#view-home');
+  const search = h('input', { class: 'search', type: 'search', placeholder: 'Search games', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Search games', value: homeQuery });
+  search.addEventListener('input', () => { homeQuery = search.value; applySearch(); });
   v.replaceChildren(
     h('header', { class: 'top' },
       h('div', { class: 'brand' }, h('h1', null, 'ARCADIUS'), h('p', null, GAMES.length + ' games · plays offline')),
       h('div', { class: 'tools' },
         deferredInstall ? h('button', { class: 'btn small primary', onclick: doInstall }, 'Install') : null,
-        h('button', { class: 'icon-btn', 'aria-label': sound ? 'Mute effects' : 'Unmute effects', onclick: () => { load().settings.sound = !sound; save(); buildHome(); } }, sound ? '♪' : '∅'),
-        h('button', { class: 'icon-btn', 'aria-label': 'Statistics', onclick: () => { buildStats(); showView('stats'); try { location.hash = 'stats'; } catch (e) { /* ignore */ } } }, '☰'))),
+        h('button', { class: 'icon-btn', 'aria-label': 'Leaderboard', html: icon('trophy'), onclick: openBoard }),
+        h('button', { class: 'icon-btn', 'aria-label': 'Settings', html: icon('settings'), onclick: () => openSettings('main') }))),
     h('div', { class: 'summary' },
       h('div', null, h('b', null, plays), h('span', null, 'Games played')),
       h('div', null, h('b', null, wins), h('span', null, 'Wins')),
-      h('div', null, h('b', null, bests + '/' + GAMES.length * 3), h('span', null, 'Records set'))),
+      h('div', null, h('b', null, bests + '/' + GAMES.length * 3), h('span', null, 'Records this week'))),
+    h('div', { class: 'searchbar' }, h('span', { class: 'sico', html: icon('search') }), search, h('button', { class: 'sclear', 'aria-label': 'Clear search', hidden: true, onclick: () => { search.value = ''; search.dispatchEvent(new Event('input')); search.focus(); } }, '×')),
     ...CATS.map(c => {
       const list = GAMES.filter(g => g.cat === c.id);
       if (!list.length) return null;
       return h('section', { class: 'cat ' + c.id },
         h('div', { class: 'cathead' }, h('h2', null, c.name), h('span', null, c.note)),
         h('div', { class: 'cards' }, list.map(g =>
-          h('button', { class: 'card' + (c.id === 'main' ? ' feature' : c.id === 'challenge' ? ' challenge' : ''), onclick: () => openSheet(g) },
+          h('button', { class: 'card' + (c.id === 'main' ? ' feature' : c.id === 'challenge' ? ' challenge' : ''), 'data-s': (g.name + ' ' + g.blurb + ' ' + c.name).toLowerCase(), onclick: () => openSheet(g) },
             c.id === 'main' ? h('span', { class: 'mainbadge' }, 'MAIN GAME') : null,
             h('span', { class: 'ico', html: icon(g.icon || g.id) }),
             h('span', { class: 'cbody' }, h('strong', null, g.name), h('small', null, g.blurb)),
             h('span', { class: 'cbest' }, DIFFS.map(d => {
-              const b = peek(g.id, d).best;
+              const b = weeklyBest(g.id, d);
               return h('i', { class: 'd-' + d + (b ? ' got' : '') }, DNAME[d][0] + ' ' + (b || '–'));
             }))))));
     }),
-    h('footer', { class: 'foot' }, 'Everything runs on this device. Scores and statistics are saved locally.', h('br'), 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
+    h('p', { class: 'nosearch', id: 'nosearch', hidden: true }, 'No games match your search.'),
+    h('footer', { class: 'foot' }, 'Games run on this device and work offline. Scores sync when you are signed in and online.', h('br'), 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
+  if (homeQuery) applySearch();
 }
 
 function doInstall() {
@@ -805,11 +884,14 @@ function buildStats() {
         h('td', null, h('strong', null, g.name)),
         DIFFS.map(d => {
           const r = peek(g.id, d);
-          return h('td', null, h('b', null, r.best || '–'), h('small', null, r.plays ? r.wins + '/' + r.plays + ' won' : 'no plays'));
+          const wb = weeklyBest(g.id, d);
+          return h('td', null, h('b', null, wb || '–'), h('small', null, r.plays ? r.wins + '/' + r.plays + ' won' + (r.best ? ' · all-time ' + r.best : '') : 'no plays'));
         })))))),
+    h('p', { class: 'weekline left' }, 'Scores shown are this week\'s bests. They reset every Monday (' + untilReset() + ' left). All-time records and past weeks stay in your history.'),
+    h('h3', { class: 'subh' }, 'Past weeks'), weeksList(),
     h('div', { class: 'resetrow' },
       confirmReset
-        ? [h('span', null, 'Erase every score and statistic?'), h('button', { class: 'btn danger', onclick: () => { mem.stats = {}; save(); confirmReset = false; buildStats(); } }, 'Yes, erase'), h('button', { class: 'btn ghost', onclick: () => { confirmReset = false; buildStats(); } }, 'Cancel')]
+        ? [h('span', null, 'Erase every score and statistic?'), h('button', { class: 'btn danger', onclick: () => { mem.stats = {}; mem.wk = { k: weekKey(), best: {} }; mem.weeks = []; if (mem.cloud) mem.cloud.synced = {}; save(); confirmReset = false; buildStats(); } }, 'Yes, erase'), h('button', { class: 'btn ghost', onclick: () => { confirmReset = false; buildStats(); } }, 'Cancel')]
         : h('button', { class: 'btn ghost', onclick: () => { confirmReset = true; buildStats(); } }, 'Reset all statistics')));
 }
 
@@ -818,6 +900,7 @@ function route() {
   let hash = '';
   try { hash = location.hash.replace('#', ''); } catch (e) { /* ignore */ }
   if (hash === 'stats') { buildStats(); showView('stats'); return; }
+  if (hash === 'board') { buildBoard(); showView('board'); return; }
   if (hash === 'play' && cur) return;
   stopGame(); closeSheet(); buildHome(); showView('home');
 }
@@ -828,6 +911,12 @@ function boot() {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!cur) buildHome(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   route();
+  const bootEl = document.getElementById('boot');
+  if (bootEl) { bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 400); }
+  window.addEventListener('online', () => syncSoon(500));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { rollWeek(); syncSoon(800); if (!cur && !$('#view-home').hidden) buildHome(); } });
+  setInterval(() => syncSoon(0), 90000);
+  syncSoon(1500);
   try {
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -838,6 +927,314 @@ function boot() {
 }
 
 'use strict';
+
+/* Online backend settings (a free Supabase project). Leave url and key empty to run offline-only:
+   everything still works, the account and leaderboard screens just say they are not connected.
+   The key is the project's public "anon" key. It is meant to be public; the database rules protect the data. */
+const CLOUD = Object.assign({ url: 'https://zwakevqhsguhdwthagxr.supabase.co', key: 'sb_publishable_K4vBPmfrzXtYFXgOftHj-g_kFiAyVrQ', emailDomain: 'players.arcadius.app' }, (typeof window !== 'undefined' && window.ARCADIUS_CLOUD) || {});
+
+/* ===================== ONLINE: weeks, accounts, sync, leaderboards ===================== */
+/* A week starts every Monday 00:00 Philippine time (UTC+8). The database uses the same formula. */
+const WEEK_S = 604800;
+const weekKey = ms => Math.floor(((ms === undefined ? Date.now() : ms) / 1000 + 28800 - 345600) / WEEK_S);
+const weekStartMs = k => (k * WEEK_S + 345600 - 28800) * 1000;
+const cloudOn = () => !!(CLOUD.url && CLOUD.key);
+function cl() { const m = load(); if (!m.cloud) m.cloud = { synced: {}, lb: {} }; if (!m.cloud.synced) m.cloud.synced = {}; if (!m.cloud.lb) m.cloud.lb = {}; return m.cloud; }
+const signedIn = () => !!(cl().s && cl().name);
+let syncState = 'idle';   /* idle | syncing | offline | error */
+let syncTimer = 0, syncBusy = false;
+
+/* ---- weekly scores kept on the device (history is never touched by the weekly reset) ---- */
+function rollWeek() {
+  const m = load(), k = weekKey();
+  if (!m.wk || typeof m.wk.k !== 'number') { m.wk = { k, best: {} }; return; }
+  if (m.wk.k === k) return;
+  if (Object.keys(m.wk.best).length) { m.weeks = m.weeks || []; m.weeks.unshift({ k: m.wk.k, best: m.wk.best }); m.weeks = m.weeks.slice(0, 52); }
+  m.wk = { k, best: {} };
+  if (m.cloud) m.cloud.synced = {};
+  save();
+}
+const weeklyBest = (g, d) => { rollWeek(); return (load().wk.best[g + '|' + d]) || 0; };
+function noteWeekly(g, d, score) {
+  rollWeek();
+  const b = load().wk.best, key = g + '|' + d;
+  if (score > (b[key] || 0)) { b[key] = score; save(); syncSoon(2500); }
+}
+
+/* ---- HTTP ---- */
+function errText(j, fallback) { return (j && (j.message || j.msg || j.error_description || j.error)) || fallback; }
+async function http(path, body, token) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(CLOUD.url.replace(/\/$/, '') + path, {
+      method: 'POST', signal: ctl.signal, body: JSON.stringify(body || {}),
+      headers: Object.assign({ 'Content-Type': 'application/json', apikey: CLOUD.key }, token ? { Authorization: 'Bearer ' + token } : (CLOUD.key.indexOf('sb_') === 0 ? {} : { Authorization: 'Bearer ' + CLOUD.key }))
+    });
+    let j = null; try { j = await r.json(); } catch (e) { /* no body */ }
+    if (!r.ok) { const e = new Error(errText(j, 'Request failed (' + r.status + ')')); e.status = r.status; throw e; }
+    return j;
+  } catch (e) {
+    if (e.status) throw e;
+    const n = new Error('You are offline.'); n.offline = true; throw n;
+  } finally { clearTimeout(to); }
+}
+function setSession(j) {
+  const c = cl();
+  c.s = { a: j.access_token, r: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
+  save();
+}
+async function token() {
+  const c = cl(); if (!c.s) return null;
+  if (Date.now() < c.s.exp - 60000) return c.s.a;
+  try { setSession(await http('/auth/v1/token?grant_type=refresh_token', { refresh_token: c.s.r })); }
+  catch (e) { if (!e.offline) { c.s = null; c.expired = true; save(); } throw e; }
+  return c.s.a;
+}
+async function rpc(fn, args, authed) { return http('/rest/v1/rpc/' + fn, args || {}, authed ? await token() : null); }
+
+/* ---- accounts ---- */
+const NAME_OK = /^[A-Za-z0-9_]{3,16}$/;
+async function accSignup(name, pw) {
+  if (!cloudOn()) throw new Error('Online features are not set up yet.');
+  if (!NAME_OK.test(name)) throw new Error('Username: 3 to 16 letters, numbers or underscores.');
+  if (pw.length < 6) throw new Error('Password needs at least 6 characters.');
+  if (!(await rpc('username_free', { p_name: name }))) throw new Error('That username is taken.');
+  const rnd6 = Math.random().toString(36).slice(2, 8);
+  const j = await http('/auth/v1/signup', { email: name.toLowerCase() + '.' + rnd6 + '@' + CLOUD.emailDomain, password: pw });
+  if (!j || !j.access_token) throw new Error('Sign-up needs "Confirm email" turned off in the Supabase settings.');
+  setSession(j);
+  try { await rpc('claim_username', { p_name: name }, true); }
+  catch (e) { try { await rpc('delete_me', {}, true); } catch (x) { /* ignore */ } cl().s = null; save(); throw new Error(/taken/.test(e.message) ? 'That username is taken.' : e.message); }
+  const c = cl(); c.name = name; c.expired = false; c.synced = {}; save();
+  syncSoon(0);
+}
+async function accLogin(name, pw) {
+  if (!cloudOn()) throw new Error('Online features are not set up yet.');
+  const email = await rpc('login_email', { p_name: name });
+  if (!email) throw new Error('No account with that username.');
+  let j; try { j = await http('/auth/v1/token?grant_type=password', { email, password: pw }); } catch (e) { throw e.offline ? e : new Error('Wrong password.'); }
+  setSession(j);
+  const p = await rpc('my_profile', {}, true);
+  const c = cl(); c.name = (p && p.username) || name; c.expired = false; c.synced = {}; save();
+  syncSoon(0);
+}
+function accLogout() { const c = cl(); c.s = null; c.name = null; c.synced = {}; c.expired = false; save(); }
+async function accRename(name) {
+  if (!NAME_OK.test(name)) throw new Error('Username: 3 to 16 letters, numbers or underscores.');
+  try { await rpc('claim_username', { p_name: name }, true); } catch (e) { throw new Error(/taken/.test(e.message) ? 'That username is taken.' : /bad_username/.test(e.message) ? 'Username: 3 to 16 letters, numbers or underscores.' : e.message); }
+  cl().name = name; save();
+}
+async function accDelete() { await rpc('delete_me', {}, true); accLogout(); }
+
+/* ---- sync: highest score always wins, offline progress waits until a connection is back ---- */
+const maxN = (a, b) => Math.max(+a || 0, +b || 0);
+function mergeRemote(d) {
+  const m = load();
+  if (d && d.stats) Object.keys(d.stats).forEach(g => Object.keys(d.stats[g] || {}).forEach(df => {
+    const r = d.stats[g][df]; m.stats[g] = m.stats[g] || {};
+    const l = m.stats[g][df] = m.stats[g][df] || { plays: 0, wins: 0, best: 0, total: 0, last: 0 };
+    ['plays', 'wins', 'best', 'total'].forEach(f => { l[f] = maxN(l[f], r[f]); });
+    if (r.round) l.round = maxN(l.round, r.round);
+  }));
+  if (d && Array.isArray(d.weeks)) {
+    m.weeks = m.weeks || [];
+    d.weeks.forEach(w => {
+      const mine = m.weeks.find(x => x.k === w.k);
+      if (!mine) m.weeks.push({ k: w.k, best: w.best || {} });
+      else Object.keys(w.best || {}).forEach(key => { mine.best[key] = maxN(mine.best[key], w.best[key]); });
+    });
+    m.weeks.sort((a, b) => b.k - a.k); m.weeks = m.weeks.slice(0, 52);
+  }
+}
+async function syncNow() {
+  if (!cloudOn() || !signedIn() || syncBusy) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) { syncState = 'offline'; return; }
+  syncBusy = true; syncState = 'syncing';
+  try {
+    rollWeek();
+    const c = cl(), m = load();
+    mergeRemote(await rpc('my_data', {}, true));
+    (await rpc('my_week', {}, true) || []).forEach(r => {
+      if (r.week !== m.wk.k) return;
+      const key = r.game + '|' + r.diff; m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
+    });
+    const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: p[1], score: m.wk.best[k], week: m.wk.k }; });
+    if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + e.diff] = e.score; }); }
+    await rpc('save_data', { p_data: { v: 1, stats: m.stats, weeks: m.weeks || [] } }, true);
+    c.last = Date.now(); syncState = 'idle'; save();
+  } catch (e) { syncState = e.offline ? 'offline' : 'error'; cl().lastError = e.message; }
+  finally { syncBusy = false; }
+}
+function syncSoon(ms) {
+  if (!cloudOn() || !signedIn()) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, ms);
+}
+function pendingCount() { const c = cl(), b = load().wk.best; return Object.keys(b).filter(k => b[k] > (c.synced[k] || 0)).length; }
+
+/* ---- leaderboards ---- */
+async function fetchBoard(board) {
+  const rows = await rpc('leaderboard', { p_board: board }, false);
+  cl().lb[board] = { t: Date.now(), k: weekKey(), rows: rows || [] }; save();
+  return rows || [];
+}
+
+/* ===================== SETTINGS, ACCOUNT, LEADERBOARD ===================== */
+const gameName = id => { const g = GAMES.find(x => x.id === id); return g ? g.name : id; };
+const fmtDate = ms => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+function untilReset() {
+  const ms = weekStartMs(weekKey() + 1) - Date.now(), d = Math.floor(ms / 864e5), hr = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
+  return (d ? d + 'd ' : '') + hr + 'h ' + mi + 'm';
+}
+
+/* ---- sheet pages ---- */
+let setPage = 'main';
+function openSettings(page) {
+  setPage = page || 'main';
+  const s = $('#sheet');
+  const titles = { main: 'Settings', account: 'Account', privacy: 'Privacy policy', credits: 'Credits' };
+  const head = h('div', { class: 'phead' },
+    setPage !== 'main' ? h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => openSettings('main') }, '‹') : h('span', { class: 'ico big', html: icon('settings') }),
+    h('div', null, h('h2', null, titles[setPage])),
+    h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: closeSheet }, '×'));
+  let body;
+  if (setPage === 'main') body = settingsMain();
+  else if (setPage === 'account') body = accountPage();
+  else if (setPage === 'privacy') body = privacyPage();
+  else body = creditsPage();
+  s.replaceChildren(h('div', { class: 'backdrop', onclick: closeSheet }), h('div', { class: 'panel', role: 'dialog', 'aria-label': titles[setPage] }, head, body));
+  s.hidden = false;
+}
+function setRow(label, sub, right, onclick) {
+  return h(onclick ? 'button' : 'div', { class: 'setrow', onclick },
+    h('span', { class: 'sl' }, h('strong', null, label), sub ? h('small', null, sub) : null), right ? h('span', { class: 'sr' }, right) : null);
+}
+function settingsMain() {
+  const sound = load().settings.sound, c = cl();
+  const acc = !cloudOn() ? 'Not connected' : signedIn() ? c.name : c.expired ? 'Session expired. Sign in again' : 'Not signed in';
+  return h('div', { class: 'setlist' },
+    setRow('Sound', 'Effects and notes', h('span', { class: 'pill' + (sound ? ' on' : '') }, sound ? 'On' : 'Off'), () => { load().settings.sound = !sound; save(); openSettings('main'); }),
+    setRow('History', 'Records, wins and past weeks', '›', () => { closeSheet(); openStats(); }),
+    setRow('Account', acc, '›', () => openSettings('account')),
+    setRow('Privacy policy', null, '›', () => openSettings('privacy')),
+    setRow('Credits', null, '›', () => openSettings('credits')),
+    h('p', { class: 'setfoot' }, 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
+}
+function creditsPage() {
+  return h('div', { class: 'credits' },
+    h('div', { class: 'cr' }, h('small', null, 'DEVELOPER'), h('strong', null, 'Lennard'), h('span', null, 'GitHub: Yoruu')),
+    h('div', { class: 'cr' }, h('small', null, 'ASSISTED BY'), h('strong', null, 'Claude'), h('span', null, 'AI assistant by Anthropic: code, content and testing')),
+    h('p', { class: 'setfoot' }, 'Made for fun. Thank you for playing Arcadius.'));
+}
+function privacyPage() {
+  const P = (t, b) => h('div', { class: 'pp' }, h('strong', null, t), h('p', null, b));
+  return h('div', { class: 'policy' },
+    P('What stays on your device', 'Your game scores, statistics and settings are saved on your device. If you never create an account, nothing leaves it.'),
+    P('What an account stores', 'A username you choose, your password (the sign-in service keeps only a scrambled version, nobody can read it), your weekly scores and your statistics. No email, phone number, location or contacts are asked for.'),
+    P('What others can see', 'The weekly leaderboards show your username and your best scores for the week. Nothing else about you is shown.'),
+    P('Weekly reset', 'Leaderboards and the weekly bests on your device reset every Monday. Your history is kept.'),
+    P('No tracking', 'Arcadius has no ads and no analytics, and does not sell or share your data.'),
+    P('Where data is kept', 'Account data is stored with Supabase, a hosted database service. Scores sync when you are online and wait on your device when you are not.'),
+    P('Delete your data', 'Settings, Account, Delete account removes your account, scores and saved statistics from the server for good. Data on your own device stays until you reset statistics or clear the app.'),
+    P('Questions', 'Contact the developer on GitHub: Yoruu.'));
+}
+
+/* ---- account page ---- */
+let accMode = 'in', accMsg = '', accBusy = false, accConfirmDel = false;
+function accountPage() {
+  const c = cl();
+  if (!cloudOn()) return h('div', { class: 'accbox' }, h('p', { class: 'accnote' }, 'Online features are not set up in this copy of Arcadius yet. Scores are saved on this device.'));
+  if (signedIn()) {
+    const nameIn = h('input', { class: 'tinput', type: 'text', maxlength: 16, placeholder: 'New username', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+    const status = syncState === 'syncing' ? 'Syncing...' : syncState === 'offline' ? 'Offline. Progress is saved here and will sync when you are back online.'
+      : syncState === 'error' ? 'Could not sync: ' + (c.lastError || 'error') : c.last ? 'Synced ' + new Date(c.last).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Not synced yet';
+    const pend = pendingCount();
+    return h('div', { class: 'accbox' },
+      h('div', { class: 'accname' }, h('small', null, 'SIGNED IN AS'), h('strong', null, c.name)),
+      h('p', { class: 'accnote' }, status + (pend ? ' · ' + pend + ' score' + (pend > 1 ? 's' : '') + ' waiting to upload' : '')),
+      h('button', { class: 'btn wide', onclick: async () => { accMsg = ''; await syncNow(); openSettings('account'); } }, 'Sync now'),
+      h('div', { class: 'accrow' }, nameIn, h('button', { class: 'btn', onclick: async e => {
+        const v = nameIn.value.trim(); if (!v) return; e.target.disabled = true;
+        try { await accRename(v); accMsg = 'Username changed to ' + v + '.'; } catch (x) { accMsg = x.message; }
+        openSettings('account');
+      } }, 'Change')),
+      h('p', { class: 'accmsg' }, accMsg),
+      h('button', { class: 'btn wide', onclick: () => { accLogout(); accMsg = 'Logged out.'; openSettings('account'); } }, 'Log out'),
+      accConfirmDel
+        ? h('div', { class: 'accrow' }, h('button', { class: 'btn danger', onclick: async e => { e.target.disabled = true; try { await accDelete(); accMsg = 'Account deleted.'; } catch (x) { accMsg = x.message; } accConfirmDel = false; openSettings('account'); } }, 'Yes, delete it for good'), h('button', { class: 'btn ghost', onclick: () => { accConfirmDel = false; openSettings('account'); } }, 'Cancel'))
+        : h('button', { class: 'btn ghost wide dangertxt', onclick: () => { accConfirmDel = true; openSettings('account'); } }, 'Delete account'));
+  }
+  const u = h('input', { class: 'tinput', type: 'text', maxlength: 16, placeholder: 'Username', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false' });
+  const p = h('input', { class: 'tinput', type: 'password', placeholder: 'Password (6+ characters)', autocomplete: accMode === 'in' ? 'current-password' : 'new-password' });
+  const msg = h('p', { class: 'accmsg' }, c.expired ? 'Your session expired. Please sign in again.' : accMsg);
+  const go = h('button', { class: 'btn primary wide', onclick: async () => {
+    if (accBusy) return; accBusy = true; go.disabled = true; msg.textContent = accMode === 'in' ? 'Signing in...' : 'Creating account...';
+    try { await (accMode === 'in' ? accLogin : accSignup)(u.value.trim(), p.value); accMsg = ''; accBusy = false; openSettings('account'); }
+    catch (x) { accBusy = false; go.disabled = false; msg.textContent = x.message; }
+  } }, accMode === 'in' ? 'Sign in' : 'Create account');
+  return h('div', { class: 'accbox' },
+    h('div', { class: 'seg' }, h('button', { class: accMode === 'in' ? 'on' : '', onclick: () => { accMode = 'in'; accMsg = ''; openSettings('account'); } }, 'Sign in'),
+      h('button', { class: accMode === 'up' ? 'on' : '', onclick: () => { accMode = 'up'; accMsg = ''; openSettings('account'); } }, 'Create account')),
+    h('p', { class: 'accnote' }, accMode === 'in' ? 'Sign in to keep your scores safe and appear on the weekly leaderboards.' : 'Pick a username (3 to 16 letters, numbers or _). No email needed. Your scores on this device are uploaded when you sign up.'),
+    u, p, msg, go);
+}
+
+/* ---- statistics (History) ---- */
+function openStats() { buildStats(); showView('stats'); try { location.hash = 'stats'; } catch (e) { /* ignore */ } }
+function weeksList() {
+  const ws = (load().weeks || []).slice(0, 8);
+  if (!ws.length) return h('p', { class: 'accnote' }, 'No past weeks yet. At the end of the week your best scores are saved here before the weekly reset.');
+  return h('div', { class: 'weeks' }, ws.map(w => {
+    const top = Object.keys(w.best).map(k => { const p = k.split('|'); return { g: p[0], d: p[1], s: w.best[k] }; }).sort((a, b) => b.s - a.s).slice(0, 3);
+    return h('div', { class: 'wk' }, h('strong', null, 'Week of ' + fmtDate(weekStartMs(w.k))),
+      h('span', null, Object.keys(w.best).length + ' records'),
+      h('small', null, top.map(t => gameName(t.g) + ' ' + DNAME[t.d] + ' ' + t.s).join(' · ')));
+  }));
+}
+
+/* ---- leaderboard ---- */
+let boardTab = 'hypox', boardMsg = '', boardBusy = false;
+function openBoard() {
+  showView('board'); buildBoard();
+  try { location.hash = 'board'; } catch (e) { /* ignore */ }
+  refreshBoard();
+}
+async function refreshBoard() {
+  if (!cloudOn() || boardBusy) return;
+  boardBusy = true; boardMsg = 'Updating...'; buildBoard();
+  try {
+    if (signedIn()) await syncNow();
+    await fetchBoard(boardTab); boardMsg = '';
+  } catch (e) { boardMsg = e.offline ? 'Offline. Showing the last saved board.' : 'Could not load: ' + e.message; }
+  boardBusy = false; buildBoard();
+}
+function buildBoard() {
+  const v = $('#view-board'), c = cl(), cache = c.lb && c.lb[boardTab];
+  const rows = cache && cache.k === weekKey() ? cache.rows : [];
+  const me = signedIn() ? c.name.toLowerCase() : null;
+  const cell = (s, g, red) => h('td', { class: red ? 'brut' : '' }, s != null ? [h('b', null, s), h('small', null, gameName(g))] : h('span', { class: 'dash' }, '–'));
+  let body;
+  if (!cloudOn()) body = h('p', { class: 'accnote bnote' }, 'The online leaderboard is not set up in this copy of Arcadius yet.');
+  else body = h('div', null,
+    !signedIn() ? h('div', { class: 'bsign' }, h('span', null, 'Sign in to appear on the board.'), h('button', { class: 'btn small primary', onclick: () => { accMode = 'in'; openSettings('account'); } }, 'Sign in')) : null,
+    h('div', { class: 'tablewrap' }, h('table', { class: 'stats board' },
+      h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-easy' }, 'Easy'), h('th', { class: 'd-difficult' }, 'Difficult'), h('th', { class: 'd-brutal brut' }, boardTab === 'challenge' ? 'Brutal HPS' : 'Brutal'))),
+      h('tbody', null, rows.length ? rows.map(r => h('tr', { class: me && r.username.toLowerCase() === me ? 'me' : '' },
+        h('td', { class: 'rk' }, r.rank), h('td', null, h('strong', null, r.username)),
+        cell(r.easy, r.easy_game), cell(r.difficult, r.difficult_game), cell(r.brutal, r.brutal_game, true)))
+        : h('tr', null, h('td', { colspan: 5, class: 'empty' }, boardBusy ? 'Loading...' : 'No scores yet this week. Be the first.'))))),
+    h('p', { class: 'accnote bnote' }, boardMsg || (cache ? 'Updated ' + new Date(cache.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '')),
+    h('p', { class: 'accnote bnote' }, 'Ranked by best score. Easy counts half and Difficult three quarters of a Brutal score. Scores shown are real.'));
+  v.replaceChildren(
+    h('header', { class: 'ghud' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => { showView('home'); buildHome(); try { if (location.hash === '#board') history.back(); } catch (e) { /* ignore */ } } }, '‹'),
+      h('div', { class: 'gtitle' }, h('strong', null, 'Leaderboard')),
+      h('button', { class: 'icon-btn', 'aria-label': 'Refresh', onclick: refreshBoard }, '↻')),
+    h('div', { class: 'seg boardtabs' },
+      h('button', { class: boardTab === 'hypox' ? 'on' : '', onclick: () => { boardTab = 'hypox'; buildBoard(); refreshBoard(); } }, 'Hypox'),
+      h('button', { class: 'chal' + (boardTab === 'challenge' ? ' on' : ''), onclick: () => { boardTab = 'challenge'; buildBoard(); refreshBoard(); } }, 'Challenge')),
+    h('p', { class: 'weekline' }, boardTab === 'hypox' ? 'Every game except Challenge' : 'Challenge only', ' · resets Monday · ', untilReset(), ' left'),
+    body);
+}
 
 /* ===================== 1. WORDLE ===================== */
 const W5 = ('about above actor adult after again agent alarm album alert alike alive allow alone along alter among angel anger angle angry apple apply arena argue arise armor aside asset avoid awake award aware badge basic beach beard begin below bench birth black blade blame blank blast blaze blend bless blind block blood board boost booth brain brake brand brave bread break brick bride brief bring broad brown brush build bunch burst cabin cable candy carry catch cause chain chair chalk charm chart chase cheap check cheek cheer chess chest chief child chill civil claim class clean clear clerk click cliff climb clock close cloth cloud coach coast count court cover crack craft crane crash crazy cream crime cross crowd crown curve daily dance death delay depth dirty doubt dozen draft drain drama dream dress drift drink drive eager early earth eight elbow empty enemy enjoy enter equal error event every exact exist extra faith false fancy fault feast fence fever field fight final flame flash fleet flesh float flood floor flour focus force forth frame fresh front frost fruit giant glass globe glory grace grade grain grand grape grass great green greet grief group guard guess guest guide habit happy harsh heart heavy hello honey horse hotel house human humor ideal image index inner input issue ivory jelly joint judge juice knife knock label labor large laser later laugh layer learn least leave legal lemon level light limit linen liver local logic loose lucky lunch magic major maple march match mayor medal media mercy metal meter might minor mixed model money month moral motor mount mouse mouth movie music naked nerve never night noble noise north novel nurse ocean offer often olive onion opera orbit order other outer owner paint panel paper party pasta patch pause peace pearl phase phone photo piano piece pilot pitch place plain plane plant plate point polar pound power press price pride prime print prize proof proud queen quick quiet quote radio raise range rapid ratio reach ready realm refer relax reply rider ridge right rival river roast robot rocky rough round route royal rural salad sauce scale scene scope score sense serve seven shade shake shape share sharp sheep sheet shelf shell shift shine shirt shock shoot short shown sight silly since skill sleep slice slide small smart smile smoke snake solar solid solve sound south space spare speak speed spell spend spice spike spoon sport spray squad stack staff stage stair stamp stand start state steam steel steep stick stiff still stock stone store storm story strip study stuff style sugar suite sunny super sweet swift swing sword table taste teach thank theme thick thing think third three throw thumb tiger tight timer title toast today tooth topic total touch tough tower trace track trade trail train treat trend trial tribe trick truck truly trust truth twice uncle under union unity until upper urban usual valid value video virus visit vital vivid voice waste watch water wheel where which while white whole whose woman world worry worth would wound write wrong yield young youth zebra').split(/\s+/).filter(w => /^[a-z]{5}$/.test(w));
@@ -2117,7 +2514,7 @@ ARC_RAW.brutal.push(
 
 /* Arcadia: patch questions (constellations, maths, science, personal values) */
 ARC_RAW.difficult.push(['Name a constellation', 'Space', `Orion~1|Ursa Major~1~Great Bear~Big Bear|Ursa Minor~1~Little Bear|Cassiopeia~1|Leo~1|Taurus~1|Gemini~1|Scorpius~1~Scorpio|Sagittarius~1|Aquarius~1|Pisces~1|Aries~1|Virgo~2|Libra~2|Capricornus~2~Capricorn|Cancer~2|Cygnus~2|Lyra~2|Andromeda~2|Pegasus~2|Hercules~2|Draco~2|Perseus~2|Aquila~2|Canis Major~2~Big Dog|Canis Minor~2~Little Dog|Auriga~3|Boötes~3|Cepheus~3|Cetus~3|Crux~3~Southern Cross|Delphinus~3|Hydra~3|Ophiuchus~3|Phoenix~3|Centaurus~3|Corvus~3|Lepus~3|Lupus~3|Monoceros~3|Pavo~3|Serpens~3|Triangulum~3|Vela~3|Apus~4|Ara~4|Caelum~4|Camelopardalis~4|Canes Venatici~4|Carina~4|Chamaeleon~4|Circinus~4|Columba~4|Coma Berenices~4|Corona Australis~4|Corona Borealis~4|Crater~4|Dorado~4|Eridanus~4|Grus~4|Horologium~4|Hydrus~4|Indus~4|Lacerta~4|Leo Minor~4|Lynx~4|Microscopium~4|Musca~4|Antlia~5|Equuleus~5|Fornax~5|Mensa~5|Norma~5|Octans~5|Pictor~5|Piscis Austrinus~5|Puppis~5|Pyxis~5|Reticulum~5|Sagitta~5|Sculptor~5|Scutum~5|Sextans~5|Telescopium~5|Triangulum Australe~5|Tucana~5|Volans~5|Vulpecula~5`]);
-ARC_RAW.brutal.push(['Name a mathematics degree or qualification', 'Mathematics', `Bachelor of Science in Mathematics~1~BS Mathematics~BSc Mathematics|Bachelor of Arts in Mathematics~1~BA Mathematics|Bachelor of Applied Mathematics~1|Bachelor of Science in Statistics~2~BS Statistics~BSc Statistics|Bachelor of Science in Actuarial Science~2~BS Actuarial Science|Bachelor of Science in Mathematics Education~2~BSE Mathematics|Master of Science in Mathematics~2~MS Mathematics~MSc Mathematics|Master of Applied Mathematics~3|Master of Statistics~3|Master of Mathematical Finance~3|Master of Actuarial Science~3|Master of Mathematics Education~3|PhD in Mathematics~4~Doctor of Philosophy in Mathematics~PhD Mathematics|PhD in Applied Mathematics~4|PhD in Statistics~4|Doctor of Science in Mathematics~4~DSc Mathematics|Doctor of Mathematical Sciences~5|PhD in Computational Mathematics~5|PhD in Mathematical Physics~5|PhD in Financial Mathematics~5`]);
+ARC_RAW.brutal.push(['Name a degree of a polynomial', 'Mathematics', `Linear (1st degree)~1~Linear~1st degree~First degree|Quadratic (2nd degree)~1~Quadratic~2nd degree~Second degree|Cubic (3rd degree)~1~Cubic~3rd degree~Third degree|Quartic (4th degree)~2~Quartic~Biquadratic~4th degree~Fourth degree|Quintic (5th degree)~2~Quintic~5th degree~Fifth degree|Sextic (6th degree)~2~Sextic~Hexic~6th degree~Sixth degree|Septic (7th degree)~3~Septic~Heptic~7th degree~Seventh degree|Octic (8th degree)~3~Octic~8th degree~Eighth degree|Nonic (9th degree)~3~Nonic~Enneic~9th degree~Ninth degree|Decic (10th degree)~4~Decic~10th degree~Tenth degree|Undecic (11th degree)~4~Undecic~Hendecic~11th degree~Eleventh degree|Duodecic (12th degree)~4~Duodecic~Dodecic~12th degree~Twelfth degree|Tridecic (13th degree)~5~Tridecic~13th degree~Thirteenth degree|Tetradecic (14th degree)~5~Tetradecic~14th degree~Fourteenth degree|Pentadecic (15th degree)~5~Pentadecic~15th degree~Fifteenth degree|Hexadecic (16th degree)~5~Hexadecic~16th degree~Sixteenth degree|Heptadecic (17th degree)~5~Heptadecic~17th degree~Seventeenth degree|Octadecic (18th degree)~5~Octadecic~18th degree~Eighteenth degree|Nonadecic (19th degree)~5~Nonadecic~19th degree~Nineteenth degree|Icosic (20th degree)~5~Icosic~Vigesic~20th degree~Twentieth degree`]);
 ARC_RAW.brutal.push(['Name a mathematical theory', 'Mathematics', `Number Theory~1|Set Theory~1|Game Theory~1|Probability Theory~1|Graph Theory~1|Chaos Theory~2|Knot Theory~2|Group Theory~2|Information Theory~2|Category Theory~2|Measure Theory~2|Control Theory~2|Coding Theory~2|Galois Theory~3|Ring Theory~3|Model Theory~3|Order Theory~3|Lie Theory~3|Approximation Theory~3|Combinatorial Theory~3|Representation Theory~3|Ergodic Theory~4|Ramsey Theory~4|Hodge Theory~4|Morse Theory~4|Spectral Theory~4|Perturbation Theory~4|Singularity Theory~4|Homotopy Theory~4|K-Theory~5|Sheaf Theory~5|Teichmüller Theory~5|Iwasawa Theory~5|Descriptive Set Theory~5|Matroid Theory~5|Tropical Geometry~5|p-adic Hodge Theory~5|String Theory~6`]);
 ARC_RAW.easy.push(['Name a science concept', 'Science', `Gravity~1|Energy~1|Force~1|Motion~1|Friction~1|Mass~1|Density~1|Temperature~1|Pressure~1|Magnetism~1|Electricity~1|Photosynthesis~1|Inertia~2|Momentum~2|Acceleration~2|Evolution~2~Theory of Evolution|Osmosis~2|Diffusion~2|Refraction~2|Reflection~2|Buoyancy~2|Combustion~2|Conservation of Energy~2~Law of Conservation of Energy|Natural Selection~2|Entropy~3|Electromagnetism~3|Radioactivity~3|Thermodynamics~3|Quantum Mechanics~3|Relativity~3~Theory of Relativity~General Relativity~Special Relativity|Plate Tectonics~3|Homeostasis~3|Cellular Respiration~3|Atomic Structure~3|Nuclear Fission~3|Nuclear Fusion~3|Doppler Effect~3|Electronegativity~3|Wave-Particle Duality~4|Superposition~4|Quantum Entanglement~4|Brownian Motion~4|Gravitational Lensing~4|Redshift~4|Genetic Drift~4|Epigenetics~4|Abiogenesis~4|Electromagnetic Induction~4|Heisenberg Uncertainty Principle~4~Uncertainty Principle|Schrödinger's Cat~4~Schrodinger Cat|Quantum Tunneling~5~Quantum Tunnelling|Casimir Effect~5|Baryogenesis~5|Neutrino Oscillation~5|Superconductivity~5|Bose-Einstein Condensate~5~BEC|Hawking Radiation~5|Dark Energy~5|Dark Matter~5|Quantum Decoherence~5|Spontaneous Symmetry Breaking~5|Time Dilation~5`]);
 ARC_RAW.difficult.push(['Name a personal value', 'Character', `Honesty~1|Respect~1|Love~1|Kindness~1|Courage~1|Hope~1|Loyalty~1|Responsibility~1|Patience~1|Trust~1|Determination~2|Perseverance~2|Integrity~2|Compassion~2|Empathy~2|Humility~2|Gratitude~2|Discipline~2|Generosity~2|Fairness~2|Confidence~2|Forgiveness~2|Resilience~3|Accountability~3|Selflessness~3|Tolerance~3|Sincerity~3|Independence~3|Open-mindedness~3|Wisdom~3|Creativity~3|Reliability~3|Authenticity~3|Optimism~3|Prudence~4|Temperance~4|Altruism~4|Fortitude~4|Diligence~4|Benevolence~4|Equanimity~4|Adaptability~4|Resourcefulness~4|Solidarity~4|Stewardship~4|Curiosity~4|Magnanimity~5|Veracity~5|Sagacity~5|Rectitude~5|Abnegation~5|Nonconformity~5|Humanitarianism~5|Reciprocity~5|Self-transcendence~5`]);
@@ -2194,6 +2591,100 @@ const RHYME_RAW = [
 ['', 'win~1 pin~1 thin~1 skin~1 chin~1 spin~1 grin~1 twin~1 bin~1 fin~1 kin~2 sin~1 tin~1 begin~1 within~2 violin~2 mandolin~3 gin~2 shin~2 din~3'],
 ['', 'ten~1 hen~1 pen~1 men~1 then~1 when~1 den~1 zen~2 fen~3 yen~2 amen~3 again~1 ben~3 glen~3 wren~3 ken~3 pigpen~3 playpen~3 fountain-pen~3'],
 ['', 'bad~1 dad~1 sad~1 mad~1 glad~1 pad~1 had~1 lad~1 add~1 fad~2 plaid~2 grad~2 tad~3 clad~3 egad~3 notepad~2 launchpad~3 keypad~2 touchpad~2 lily-pad~3 doodad~3 granddad~2 grandad~2 rad~2 wad~3'],
+['', 'air~1 hair~1 care~1 bear~1 pear~1 share~1 chair~1 stair~1 wear~1 fair~1 dare~1 square~1 rare~1 there~1 where~1 aware~1 beware~2 repair~2 compare~2 prepare~1 declare~2 despair~2 affair~2 nightmare~2 unfair~2 armchair~2 elsewhere~2 millionaire~3 questionnaire~3 solitaire~3 wheelchair~2 underwear~2 software~2 hardware~2 scare~1 spare~1 stare~1 glare~1 flare~2 snare~2 hare~2 mare~2 bare~1 blare~3 fare~2 lair~2 pair~1 flair~2 heir~2 swear~1 tear~1 mayor~3 prayer~2 debonair~3 welfare~3'],
+['', 'near~1 here~1 ear~1 beer~1 deer~1 clear~1 dear~1 year~1 fear~1 cheer~1 steer~1 appear~1 hear~1 gear~1 spear~2 sphere~2 peer~2 pier~2 sheer~2 sincere~2 severe~2 career~2 volunteer~3 engineer~2 pioneer~3 reindeer~2 souvenir~3 frontier~3 premiere~3 atmosphere~3 hemisphere~3 persevere~3 disappear~2 reappear~3 veneer~3 austere~3 revere~3 rear~2 smear~2 shear~3 endear~3 cavalier~3 chandelier~3 mountaineer~3 auctioneer~3'],
+['', 'rain~1 train~1 brain~1 plain~1 chain~1 main~1 pain~1 gain~1 drain~1 grain~1 lane~1 plane~1 cane~1 crane~1 vein~2 sane~2 vain~2 wane~3 mane~2 explain~1 remain~1 complain~1 contain~1 domain~2 campaign~2 champagne~3 terrain~3 refrain~3 airplane~2 hurricane~2 mundane~3 insane~2 profane~3 humane~3 inane~3 sustain~3 retain~3 maintain~2 entertain~2 obtain~2 detain~3 restrain~3 disdain~3 skein~3 reign~2 rein~2 feign~3 strain~1 stain~1 pane~2 sprain~2 swain~3 slain~3 twain~3'],
+['', 'tail~1 mail~1 sail~1 nail~1 fail~1 snail~1 trail~1 jail~1 rail~1 pail~2 hail~2 wail~2 frail~2 scale~1 whale~1 pale~1 sale~1 male~1 stale~2 tale~1 female~2 detail~2 email~1 prevail~2 inhale~2 exhale~2 retail~2 fairytale~3 cocktail~2 ponytail~2 fingernail~3 monorail~3 handrail~3 guardrail~3 bale~3 dale~2 gale~2 kale~1 vale~3 shale~3 impale~3 regale~3 assail~3 avail~3 bail~2 flail~3 quail~2 grail~3 braille~3 entail~3 curtail~3 derail~3 unveil~3 veil~2 blackmail~2'],
+['', 'wave~1 cave~1 save~1 brave~1 gave~1 slave~1 grave~2 shave~2 pave~3 crave~2 rave~2 behave~2 engrave~3 forgave~3 architrave~3 knave~3 stave~3 concave~3 enclave~3 misbehave~3'],
+['', 'rose~1 nose~1 close~1 goes~1 toes~1 those~1 chose~1 hose~1 pose~1 prose~2 froze~1 knows~1 shows~1 grows~1 flows~1 clothes~1 foes~2 doze~2 compose~2 suppose~1 expose~2 propose~2 oppose~2 dispose~3 impose~3 repose~3 disclose~3 enclose~2 transpose~3 woes~2 throws~1 slows~1 crows~1 rows~1 glows~1 blows~1 snows~1 owes~2 sews~3 tows~3 hoes~3 tomatoes~2 potatoes~2 volcanoes~3 mosquitoes~3 tornadoes~3'],
+['', 'house~1 mouse~1 spouse~2 grouse~3 louse~3 blouse~2 douse~3 rouse~3 dollhouse~2 clubhouse~2 lighthouse~2 warehouse~2 farmhouse~2 greenhouse~2 outhouse~2 treehouse~2 courthouse~2 penthouse~3 boathouse~2 playhouse~2 powerhouse~3 madhouse~3 birdhouse~2 henhouse~3 roundhouse~3 schoolhouse~3 slaughterhouse~3 townhouse~2 workhouse~3 storehouse~3 dormouse~3 titmouse~3 doghouse~2'],
+['', 'life~1 wife~1 knife~1 strife~2 midwife~2 housewife~3 jackknife~3 pocketknife~3 afterlife~3 nightlife~3 wildlife~2 fife~3 rife~3'],
+['', 'love~1 dove~1 glove~1 above~1 shove~2 foxglove~3 turtledove~3'],
+['', 'ride~1 side~1 hide~1 wide~1 slide~1 pride~1 guide~1 tide~1 bride~1 glide~1 inside~1 outside~1 beside~1 decide~1 divide~2 provide~2 collide~3 reside~3 abide~2 confide~3 coincide~3 override~3 landslide~2 worldwide~2 nationwide~3 countryside~3 mountainside~3 bedside~2 seaside~2 poolside~2 backside~3 hillside~2 riverside~3 roadside~2 fireside~2 lakeside~2 homicide~3 suicide~3 pesticide~3 herbicide~3 cyanide~3 peroxide~3 dioxide~3 alongside~3 aside~1 astride~3 subside~3 deride~3 joyride~2 hayride~3 cried~1 tried~1 dried~1 fried~1 lied~1 died~1 spied~2 replied~2 denied~2 applied~2 implied~3 relied~3 supplied~3 satisfied~3 occupied~3 terrified~3 horrified~3 qualified~3 justified~3 magnified~3 testified~3 beautified~3 notified~3 amplified~3 classified~3 specified~3 unified~3 purified~3 sanctified~3 mystified~3 petrified~3 ratified~3 gratified~3 clarified~3 modified~3 simplified~3 verified~3 identified~3 signified~3 electrified~3 dignified~3 dissatisfied~3 unqualified~3'],
+['', 'five~1 dive~1 alive~1 drive~1 hive~1 live~1 arrive~1 survive~1 strive~2 thrive~2 deprive~3 revive~2 contrive~3 skydive~2 jive~3 archive~3 beehive~2 connive~3 overdrive~3 outdrive~3 nosedive~3'],
+['', 'boat~1 coat~1 goat~1 float~1 throat~1 note~1 vote~1 wrote~1 quote~1 remote~1 promote~2 devote~3 denote~3 connote~3 raincoat~2 overcoat~2 petticoat~3 turncoat~3 sailboat~2 lifeboat~2 gunboat~3 steamboat~2 speedboat~2 rowboat~2 tugboat~2 houseboat~2 showboat~3 moat~2 oat~2 bloat~3 gloat~3 stoat~3 tote~3 rote~3 anecdote~3 antidote~3 cote~3 dote~3 smote~3 misquote~3 footnote~2 banknote~3 keynote~3 waistcoat~3 greatcoat~3 undercoat~3 topcoat~2'],
+['', 'rush~1 brush~1 crush~1 blush~1 flush~1 hush~1 plush~2 slush~2 thrush~3 gush~2 lush~2 mush~2 shush~2 toothbrush~2 paintbrush~2 hairbrush~2 airbrush~3 onrush~3 underbrush~3'],
+['', 'class~1 glass~1 pass~1 grass~1 mass~1 brass~1 gas~1 sass~3 bass~2 lass~2 alas~2 surpass~2 bypass~3 crevasse~3 morass~3 harass~3 hourglass~2 eyeglass~3 wineglass~3 underpass~3 overpass~3 amass~3 trespass~3 outclass~3 masterclass~3'],
+['', 'less~1 mess~1 dress~1 guess~1 press~1 stress~1 bless~1 chess~1 yes~1 success~2 address~2 express~2 confess~2 impress~2 depress~3 suppress~3 oppress~3 possess~3 recess~3 excess~2 access~2 assess~3 digress~3 regress~3 distress~2 caress~3 finesse~3 undress~2 redress~3 compress~2 aggress~3 transgress~3 headdress~3 nightdress~3'],
+['', 'smile~1 mile~1 while~1 pile~1 style~1 file~1 tile~1 aisle~2 isle~2 trial~2 dial~2 rile~3 bile~3 meanwhile~2 worthwhile~2 crocodile~3 turnstile~3 freestyle~2 hairstyle~2 lifestyle~3 awhile~2 beguile~3 compile~3 exile~2 revile~3 profile~2 nile~3'],
+['', 'hole~1 pole~1 role~1 goal~1 soul~1 whole~1 bowl~1 roll~1 toll~1 coal~1 foal~2 stroll~1 scroll~2 troll~1 control~1 console~2 patrol~2 enroll~3 extol~3 unroll~3 payroll~3 parole~3 casserole~3 bankroll~3 eggroll~3 mole~1 sole~1 dole~3 vole~3 stole~1 cajole~3 charcoal~3 camisole~3 rigmarole~3 drumroll~3 shoal~3 poll~2 knoll~3 droll~3 atoll~3'],
+['', 'joke~1 smoke~1 broke~1 woke~1 spoke~1 poke~1 coke~1 choke~1 folk~2 yoke~2 stroke~1 bloke~3 evoke~3 invoke~3 revoke~3 provoke~2 awoke~2 artichoke~3 heatstroke~3 masterstroke~3 backstroke~2 oak~1 soak~1 cloak~1 croak~2 kinfolk~3 bespoke~3'],
+['', 'wheel~1 feel~1 deal~1 real~1 meal~1 peel~1 heel~1 steal~1 steel~1 seal~1 kneel~1 reel~1 teal~2 veal~2 zeal~3 conceal~2 reveal~2 appeal~2 repeal~3 ordeal~2 ideal~2 surreal~3 unreal~2 cartwheel~2 pinwheel~3 freewheel~3 congeal~3 genteel~3 squeal~1 eel~1 heal~1 keel~2 creel~3 spiel~3 newsreel~3 anneal~3'],
+['', 'week~1 speak~1 weak~1 peak~1 leak~1 cheek~1 seek~1 beak~1 creek~1 geek~1 meek~2 sleek~2 freak~2 squeak~2 streak~2 bleak~2 antique~2 unique~2 critique~3 boutique~3 technique~2 physique~3 mystique~3 pique~3 oblique~3 clique~3 tweak~2 reek~3 sneak~1 wreak~3 shriek~2 chic~2 midweek~3 bespeak~3 misspeak~3'],
+['', 'town~1 down~1 crown~1 brown~1 clown~1 frown~1 gown~1 drown~1 noun~2 renown~3 uptown~2 downtown~1 hometown~2 nightgown~3 touchdown~2 breakdown~2 countdown~2 showdown~2 meltdown~2 shutdown~2 letdown~3 lockdown~2 slowdown~3 sundown~3 shantytown~3 rundown~3 lowdown~3 knockdown~3 hoedown~3 crackdown~3 markdown~3 eiderdown~3 pronoun~3'],
+['', 'storm~1 form~1 warm~1 swarm~2 dorm~2 norm~2 perform~2 reform~2 inform~2 uniform~2 transform~2 conform~3 deform~3 platform~2 rainstorm~2 snowstorm~2 brainstorm~2 windstorm~3 thunderstorm~2 sandstorm~2 hailstorm~3 firestorm~3 barnstorm~3 chloroform~3 misinform~3'],
+['', 'turn~1 burn~1 learn~1 earn~1 fern~2 stern~2 churn~2 concern~2 return~1 discern~3 adjourn~3 sojourn~3 taciturn~3 nocturne~3 upturn~2 downturn~3 overturn~3 unlearn~3 yearn~2 spurn~2 urn~2 tern~3'],
+['', 'face~1 place~1 race~1 space~1 grace~1 lace~1 pace~1 trace~1 brace~2 base~1 case~1 chase~1 ace~1 embrace~2 replace~2 disgrace~2 displace~3 misplace~3 efface~3 retrace~3 outpace~3 birthplace~2 fireplace~2 marketplace~3 workplace~2 commonplace~3 showplace~3 someplace~2 cyberspace~3 airspace~3 hyperspace~3 headspace~3 workspace~2 backspace~2 typeface~3 interface~2 deface~3 shoelace~2 staircase~3 suitcase~2 bookcase~2 briefcase~2 showcase~2 lowercase~3 uppercase~3 nutcase~3 pillowcase~2 encase~3'],
+['', 'change~1 range~1 strange~1 exchange~2 arrange~2 derange~3 estrange~3 rearrange~3 shortchange~3 interchange~3 prearrange~3 mange~3 grange~3'],
+['', 'bank~1 thank~1 tank~1 sank~1 rank~1 blank~1 drank~1 plank~1 prank~1 shrank~2 spank~2 clank~2 crank~2 flank~2 frank~2 yank~2 swank~3 stank~2 dank~3 lank~3 outflank~3 sandbank~3 riverbank~3 snowbank~3 gangplank~3 piggybank~3 mudbank~3 fishtank~2'],
+['', 'song~1 long~1 strong~1 wrong~1 along~1 belong~1 gong~1 tong~2 throng~2 prong~2 headlong~3 oblong~3 sarong~3 furlong~3 lifelong~2 livelong~3 prolong~2 oolong~3 swansong~2 birdsong~2 folksong~3 lovesong~2 bong~3'],
+['', 'room~1 boom~1 bloom~1 doom~1 broom~1 zoom~1 groom~2 gloom~2 loom~2 tomb~1 womb~2 vroom~2 bedroom~1 bathroom~1 classroom~1 mushroom~1 ballroom~2 showroom~2 restroom~2 playroom~2 cloakroom~3 courtroom~2 elbowroom~3 headroom~3 legroom~2 storeroom~3 darkroom~2 chatroom~2 backroom~3 washroom~2 lunchroom~3 stockroom~3 workroom~3 tearoom~3 anteroom~3 homeroom~2 boardroom~2 kaboom~3 perfume~2 assume~2 consume~2 resume~3 presume~3 plume~2 fume~2 bridegroom~3 heirloom~3'],
+['', 'field~1 shield~1 yield~2 wield~3 healed~2 peeled~2 sealed~1 kneeled~3 wheeled~2 revealed~2 appealed~3 concealed~2 repealed~3 unsealed~3 cornfield~2 minefield~2 battlefield~2 airfield~2 outfield~2 infield~2 midfield~3 oilfield~3 coalfield~3'],
+['', 'double~1 trouble~1 bubble~1 rubble~2 stubble~3 redouble~3'],
+['', 'cuddle~2 puddle~1 muddle~2 huddle~2 fuddle~2 befuddle~2'],
+['', 'struggle~1 snuggle~2 juggle~2 smuggle~2'],
+['', 'shuffle~1 muffle~2 ruffle~2 truffle~2 scuffle~2'],
+['', 'table~1 cable~1 stable~1 label~1 able~1 fable~2 gable~3 sable~3 enable~2 unable~2 disable~2 timetable~2 turntable~3 unstable~3'],
+['', 'little~1 brittle~2 whittle~3 skittle~2 spittle~3'],
+['', 'battle~1 rattle~1 cattle~1 prattle~3 tattle~2'],
+['', 'settle~1 kettle~1 nettle~2 metal~2 petal~2 medal~2 meddle~2 pedal~2 peddle~3'],
+['', 'riddle~1 middle~1 fiddle~1 griddle~2 twiddle~3 diddle~3'],
+['', 'full~1 pull~1 bull~1 wool~1'],
+['', 'good~1 wood~1 hood~1 stood~1 could~1 would~1 should~3 understood~2 misunderstood~3 childhood~2 neighborhood~2 brotherhood~2 sisterhood~2 motherhood~2 fatherhood~2 parenthood~2 livelihood~3 likelihood~3 falsehood~3 manhood~3 womanhood~3 adulthood~3 knighthood~3 sainthood~3 statehood~3 priesthood~3 boyhood~3 girlhood~3 widowhood~3 babyhood~3 redwood~2 driftwood~2 hardwood~2 softwood~3 plywood~2 sandalwood~3 dogwood~2 firewood~2 boxwood~3 heartwood~3 rosewood~3 hollywood~2 greenwood~3 deadwood~3'],
+['', 'book~1 look~1 cook~1 hook~1 took~1 shook~1 brook~1 crook~2 nook~2 rook~2 forsook~3 mistook~3 overlook~2 textbook~2 cookbook~2 handbook~3 passbook~3 scrapbook~2 workbook~2 storybook~2 checkbook~3 guidebook~3 yearbook~2 casebook~3 songbook~3 outlook~2 unhook~3 fishhook~2 rebook~3 undertook~3 overtook~3 partook~3'],
+['', 'sleep~1 deep~1 keep~1 sheep~1 jeep~1 weep~1 creep~1 steep~1 sweep~1 peep~1 beep~1 cheap~1 heap~1 leap~1 reap~2 seep~2 bleep~3 asleep~1 oversleep~2 upkeep~2'],
+['', 'hope~1 rope~1 soap~1 slope~1 scope~1 cope~1 dope~2 pope~1 mope~3 grope~3 elope~3 telescope~2 microscope~2 horoscope~3 periscope~3 stethoscope~3 kaleidoscope~3 envelope~2 antelope~2 cantaloupe~3 isotope~3 tightrope~2 nope~2 trope~3 lope~3 interlope~3 gyroscope~3 oscilloscope~3 endoscope~3'],
+['', 'shape~1 tape~1 grape~1 escape~1 cape~1 ape~1 drape~2 scrape~2 gape~3 nape~3 jape~3 landscape~2 cityscape~3 seascape~3 moonscape~3 dreamscape~3 soundscape~3 videotape~2 audiotape~3 reshape~3 misshape~3 shipshape~3'],
+['', 'pipe~1 ripe~1 type~1 stripe~1 wipe~1 swipe~1 gripe~2 snipe~2 hype~1 bagpipe~2 hosepipe~3 drainpipe~2 windpipe~3 blowpipe~3 stovepipe~3 prototype~3 stereotype~3 archetype~3 genotype~3 phenotype~3 retype~3 mistype~3 overripe~3 unripe~3 hornpipe~3 tailpipe~2'],
+['', 'need~1 feed~1 speed~1 seed~1 read~1 lead~1 weed~1 bleed~1 breed~1 greed~1 heed~2 deed~1 creed~2 reed~2 steed~3 tweed~3 freed~1 agreed~1 indeed~1 proceed~2 succeed~2 exceed~2 concede~3 recede~3 precede~3 secede~3 impede~3 supersede~3 intercede~3 mislead~2 misread~3 birdseed~2 flaxseed~3 linseed~3 aniseed~3 hayseed~3 stampede~3 centipede~3 millipede~3 breastfeed~3 spoonfeed~3 overfeed~3 crossbreed~3 inbreed~3 interbreed~3'],
+['', 'cash~1 crash~1 flash~1 splash~1 trash~1 smash~1 bash~1 dash~1 clash~1 lash~1 mash~1 rash~1 sash~2 stash~2 gash~2 hash~2 slash~2 thrash~3 brash~3 eyelash~2 whiplash~3 backlash~3 moustache~3 mustache~3 panache~3 balderdash~3 succotash~3 calabash~3 newsflash~3 mishmash~3 slapdash~3 backslash~3'],
+['', 'bang~1 hang~1 gang~1 rang~1 sang~1 fang~2 clang~2 slang~2 twang~3 tang~3 pang~2 sprang~2 boomerang~3 mustang~3 overhang~3 shebang~3 whizbang~3'],
+['', 'witch~1 switch~1 itch~1 rich~1 pitch~1 stitch~1 ditch~1 hitch~1 glitch~1 twitch~2 snitch~2 which~1 enrich~2 bewitch~2 backstitch~3 sandwich~2'],
+['', 'match~1 catch~1 patch~1 hatch~1 batch~1 latch~1 scratch~1 snatch~1 thatch~3 attach~2 detach~2 dispatch~3 mismatch~3 rematch~3 eyepatch~3 crosspatch~3 nuthatch~3 despatch~3'],
+['', 'watch~1 notch~1 blotch~2 botch~3 splotch~3 scotch~2 swatch~3 crotch~3 topnotch~3 hopscotch~3 butterscotch~3 wristwatch~2 stopwatch~2 nightwatch~3 birdwatch~3'],
+['', 'fetch~1 sketch~1 stretch~1 wretch~3 etch~2 retch~3 ketch~3 vetch~3 outstretch~3'],
+['', 'judge~1 budge~1 grudge~1 fudge~1 nudge~1 smudge~2 sludge~2 trudge~2 drudge~3 begrudge~3 prejudge~3 misjudge~3 adjudge~3'],
+['', 'dredge~3 pledge~1 edge~1 ledge~1 wedge~1 hedge~1 sledge~2 allege~3 sedge~3'],
+['', 'bridge~1 fridge~1 ridge~1 midge~2 smidge~3 abridge~3 drawbridge~2 footbridge~3 cartridge~3 partridge~3 porridge~3'],
+['', 'wise~1 rise~1 size~1 prize~1 eyes~1 lies~1 flies~1 tries~1 cries~1 dies~1 skies~1 ties~1 buys~1 surprise~1 disguise~2 advise~2 arise~2 revise~2 devise~3 comprise~3 despise~3 compromise~2 demise~3 otherwise~2 likewise~3 clockwise~2 sunrise~1 moonrise~3 baptize~3 recognize~2 realize~2 organize~2 criticize~3 apologize~2 memorize~2 summarize~2 sympathize~3 emphasize~3 symbolize~3 specialize~3 capitalize~3 civilize~3 colonize~3 finalize~2 hospitalize~3 idolize~3 legalize~3 modernize~3 normalize~3 optimize~3 patronize~3 penalize~3 popularize~3 prioritize~3 sanitize~3 scrutinize~3 socialize~3 standardize~3 stabilize~3 sterilize~3 synchronize~3 terrorize~3 theorize~3 utilize~3 visualize~3 vocalize~3 supersize~2 oversize~2 downsize~2 upsize~3 lifesize~3 pies~2 spies~2 fries~1 vies~3 dyes~2 guys~1 sighs~2 thighs~2 highs~1 denies~2 applies~2 replies~2 implies~3 relies~3 supplies~2 complies~3 multiplies~3 identifies~3 butterflies~2 dragonflies~2 fireflies~2 mayflies~3 horseflies~3 houseflies~2'],
+['', 'talk~1 walk~1 chalk~1 stalk~1 balk~3 caulk~3 squawk~2 hawk~1 gawk~2 sidewalk~2 jaywalk~3 crosswalk~2 boardwalk~2 catwalk~2 skywalk~3 moonwalk~2 sleepwalk~2 spacewalk~3 cakewalk~3 tomahawk~3 sparrowhawk~3 nighthawk~3 seahawk~3 goshawk~3'],
+['', 'oil~1 boil~1 soil~1 foil~1 coil~1 toil~2 spoil~1 broil~2 turmoil~3 recoil~3 embroil~3 tinfoil~2 topsoil~3 subsoil~3 parboil~3 trefoil~3 uncoil~3 gargoyle~3'],
+['', 'coin~1 join~1 loin~2 groin~2 purloin~2 sirloin~2'],
+['', 'point~1 joint~1 anoint~3 appoint~2 disappoint~2'],
+['', 'moist~2 hoist~2 foist~3 joist~3'],
+['', 'fire~1 tire~1 wire~1 liar~1 higher~1 desire~1 entire~1 hire~1 choir~1 dire~2 spire~2 sire~3 squire~2 inspire~2 require~2 acquire~2 admire~2 attire~2 retire~2 expire~2 empire~1 umpire~2 vampire~1 bonfire~1 campfire~1 wildfire~2 backfire~2 crossfire~3 gunfire~3 misfire~3 ceasefire~3 surefire~3 spitfire~3 hellfire~3 bushfire~3 sapphire~2 satire~3 conspire~3 perspire~3 transpire~3 aspire~3 hotwire~3 tripwire~3 highwire~3 firewire~3 livewire~3 fryer~2 flyer~2 buyer~2 dryer~2 shyer~3 dyer~3 trier~3 prior~2 briar~3 friar~2 pyre~3 lyre~3 tyre~2 gyre~3 enquire~3 rewire~3 underwire~3 mire~3 esquire~3 quagmire~3'],
+['', 'hour~1 flower~1 power~1 tower~1 shower~1 sour~1 our~1 scour~2 devour~3 cower~3 dour~3 bower~3 glower~3 empower~2 superpower~3 horsepower~2 willpower~2 manpower~2 firepower~2 brainpower~3 sunflower~1 wildflower~2 cauliflower~3 mayflower~3 cornflower~3 wallflower~3 passionflower~3 deflower~3 bellflower~3 moonflower~3 windflower~3 watchtower~2 overpower~3 outpower~3 sunshower~3'],
+['', 'camp~1 lamp~1 damp~1 stamp~1 champ~1 ramp~1 cramp~1 tramp~2 vamp~3 clamp~1 scamp~3 timestamp~2 bootcamp~2 basecamp~2'],
+['', 'swamp~2 pomp~2 romp~2 stomp~1 chomp~1 clomp~3'],
+['', 'thump~1 jump~1 bump~1 pump~1 dump~1 lump~1 trump~1 stump~1 plump~1 grump~2 hump~1 slump~1 clump~1 chump~2 frump~3 rump~2 sump~3 speedbump~2 goosebump~3'],
+['', 'kind~1 mind~1 find~1 blind~1 behind~1 wind~1 grind~1 bind~1 rewind~2 remind~1 unwind~2 mankind~2 humankind~3 refined~2 defined~2 combined~2 declined~2 designed~1 signed~1 aligned~2 resigned~2 assigned~2 entwined~3 outlined~2 underlined~3 mastermind~2 unkind~2 hind~3 rind~3 lined~1 pined~2 dined~1 whined~2 shined~2 mined~1 fined~2 twined~3'],
+['', 'gold~1 cold~1 old~1 hold~1 bold~1 sold~1 told~1 fold~1 mold~1 scold~2 behold~2 uphold~2 withhold~3 household~2 threshold~3 foothold~2 stronghold~3 manifold~3 blindfold~2 marigold~3 centerfold~3 unfold~2 untold~2 retold~2 foretold~3 resold~2 outsold~3 oversold~3 handhold~3 toehold~3 chokehold~3 stranglehold~3 freehold~3 leasehold~3 hundredfold~3 thousandfold~3 twofold~3 threefold~3 fourfold~3 tenfold~3 gatefold~3 scaffold~3 cuckold~3 wold~3 mould~3 rolled~1 controlled~2 enrolled~3 patrolled~3 consoled~3 cajoled~3 extolled~3 trolled~3 polled~2 tolled~2 strolled~2 scrolled~3 bowled~2 holed~2 doled~3 soled~3'],
+['', 'smoked~1 joked~1 choked~1 poked~1 stroked~1 evoked~3 invoked~3 provoked~3 revoked~3 cloaked~3 soaked~1 croaked~3 yoked~2'],
+['', 'bent~1 went~1 rent~1 spent~1 tent~1 cent~1 event~1 present~1 sent~1 dent~1 lent~1 scent~1 vent~1 meant~1 cement~2 content~2 extent~2 intent~2 invent~2 prevent~2 repent~3 relent~3 torrent~3 consent~2 descent~2 resent~2 assent~2'],
+['', 'most~1 post~1 host~1 ghost~1 coast~1 toast~1 roast~1 boast~1 almost~1 foremost~3 utmost~3 innermost~3 outermost~3 uppermost~3 topmost~3 bedpost~3 goalpost~2 signpost~2 lamppost~2 outpost~3 compost~2 fencepost~3 gatepost~3 doorpost~2 seacoast~3'],
+['', 'poster~2 coaster~2 toaster~2 roaster~3 boaster~3 rollercoaster~2'],
+['', 'just~1 dust~1 must~1 trust~1 rust~1 crust~1 bust~1 gust~1 lust~1 thrust~1 adjust~2 disgust~2 robust~3 unjust~3 distrust~3 mistrust~3 entrust~3 sawdust~3 stardust~2 moondust~3'],
+['', 'bluster~3 cluster~2 duster~3 buster~3 muster~2 luster~3 fluster~3'],
+['', 'bustle~3 hustle~2 muscle~2 tussle~3 rustle~2'],
+['', 'wrestle~2 nestle~3 trestle~3 pestle~3'],
+['', 'thistle~2 whistle~1 bristle~2 gristle~3 epistle~3'],
+['', 'gift~1 lift~1 drift~1 shift~1 swift~1 sift~2 rift~2 thrift~3 snowdrift~3 uplift~2 facelift~2 shoplift~3 airlift~3 makeshift~3 spendthrift~3 forklift~3 chairlift~2 weightlift~3'],
+['', 'cliff~1 stiff~1 sniff~1 tiff~3 skiff~3 whiff~3 plaintiff~3 bailiff~3 pontiff~3 mastiff~3 tariff~3 sheriff~2'],
+['', 'ask~1 mask~1 task~1 flask~1 bask~3 cask~3 unmask~2'],
+['', 'gasp~2 clasp~2 grasp~1 rasp~3 hasp~3'],
+['', 'couch~1 pouch~1 ouch~1 grouch~2 slouch~2 vouch~3 crouch~1 avouch~3'],
+['', 'touch~1 much~1 such~1 clutch~1 crutch~1 hutch~1 dutch~1'],
+['', 'hunch~1 punch~1 bunch~1 lunch~1 crunch~1 munch~1 brunch~1 scrunch~2'],
+['', 'bench~1 french~1 trench~1 wrench~1 clench~2 quench~2 stench~2 drench~2 tench~3 retrench~3 entrench~3 wench~3'],
+['', 'branch~1 ranch~1 blanch~3 stanch~3 avalanche~3'],
+['', 'haunch~3 paunch~3 launch~2 staunch~3'],
+['', 'never~1 ever~1 clever~1 forever~1 whatever~1 whenever~1 wherever~1 whoever~1 however~1 endeavor~3 sever~2 lever~2 fever~1'],
+['', 'beaver~1 weaver~2 cleaver~2 believer~2 receiver~2 achiever~3 retriever~3 deceiver~3 perceiver~3 reliever~3'],
+['', 'river~1 liver~1 giver~1 shiver~1 quiver~2 deliver~2 sliver~3'],
+['', 'mother~1 brother~1 other~1 another~1 smother~2'],
+['', 'feather~1 weather~1 leather~1 heather~2 together~1 whether~1 tether~2 nether~3'],
+['', 'father~1 bother~1 rather~1 farther~2'],
+['', 'tough~1 enough~1 rough~1 stuff~1 puff~1 cuff~1 bluff~1 fluff~1 huff~1 scruff~2 muff~2 gruff~1 buff~1 duff~3 snuff~2 handcuff~2 earmuff~3 rebuff~3 scuff~2 ruff~3 foodstuff~3'],
 ];
 
 /* ===================== ARCADIA (main game) ===================== */
@@ -2645,9 +3136,12 @@ register({
   }
 });
 
+'use strict';
+/* The page paints its loading screen first; the app code runs right after (see build.py). */
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 }
 
-</script></body></html>
+</script>
+<script>(function(){function run(){var s=document.createElement("script");s.textContent=document.getElementById("arcadius-code").textContent;document.body.appendChild(s);}if(window.requestAnimationFrame){requestAnimationFrame(function(){setTimeout(run,0);});}else{setTimeout(run,0);}})();</script>
