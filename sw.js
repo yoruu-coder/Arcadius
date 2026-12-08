@@ -1,6 +1,6 @@
 /* Arcadius service worker: caches the whole app on first visit, then serves it with no network.
    Bump VERSION whenever any app file changes so installed copies refresh. */
-const VERSION = 'arcadius-v16';
+const VERSION = 'arcadius-v17';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => fetch(new Request(f, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting()));
@@ -10,6 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).pathname.endsWith('/version.json')) return; /* always ask the network */
   /* Pages: open instantly from the saved copy, and refresh that copy in the background.
      A new version (new VERSION in sw.js) installs by itself and the page reloads once to use it. */
   if (e.request.mode === 'navigate') {

@@ -427,6 +427,12 @@ button.setrow:active { transform: scale(.985); }
 @keyframes bootslide { from { transform: translateX(-30%); } to { transform: translateX(250%); } }
 
 .t6 { color: #d7dde2; border-color: #7b8791; background: linear-gradient(135deg, rgba(215, 221, 226, .16), rgba(123, 135, 145, .1)); text-shadow: 0 0 6px rgba(215, 221, 226, .35); }
+
+.notes .nh { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); margin-bottom: 12px; }
+.notes .nh small { color: var(--accent); letter-spacing: .14em; font-weight: 700; }
+.notes .nh span { color: var(--muted); font-size: .85rem; }
+.notes ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 9px; line-height: 1.45; }
+#boot .btn { min-width: 150px; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -534,7 +540,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.3';
-const APP_BUILD = 16;
+const APP_BUILD = 17;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -907,14 +913,60 @@ function route() {
   stopGame(); closeSheet(); buildHome(); showView('home');
 }
 
+
+/* ---- update check on the loading screen ----
+   Asks the host for version.json. If a newer build is published, clear the saved copy and reload so the new one is used.
+   Offline, slow (over 3 s) or blocked: skip the check and play the saved version. Resolves true when a reload started. */
+function bootMsg(t) { const el = document.querySelector('#boot .bs'); if (el) el.textContent = t; }
+async function clearSaved() {
+  try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(x => x.unregister())); } catch (e) { /* ignore */ }
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) { /* ignore */ }
+}
+async function versionGate() {
+  if (!/^https?:/.test(location.protocol) || typeof fetch !== 'function') return false;
+  if (navigator.onLine === false) return false;
+  let remote = null;
+  try {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(() => ctl && ctl.abort(), 3000);
+    bootMsg('Checking for updates…');
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+    clearTimeout(tm);
+    if (r.ok) remote = await r.json();
+  } catch (e) { remote = null; }
+  bootMsg('by Yoruu');
+  try { if (/[?&]u=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+  if (!remote || !(remote.build > APP_BUILD)) { try { sessionStorage.removeItem('arc.upd'); } catch (e) { /* ignore */ } return false; }
+  let tries = 0;
+  try { tries = +sessionStorage.getItem('arc.upd') || 0; } catch (e) { /* ignore */ }
+  if (tries >= 2) {
+    /* the host has not published the new files yet */
+    const bootEl = document.getElementById('boot');
+    if (bootEl) {
+      bootEl.replaceChildren(h('div', { class: 'bl' }, 'ARCADIUS'),
+        h('div', { class: 'bs', style: 'max-width:260px;text-align:center;line-height:1.5' }, 'An update is available but is still being published. Please try again in a minute.'),
+        h('button', { class: 'btn primary', onclick: async () => { try { sessionStorage.setItem('arc.upd', '0'); } catch (e) { /* ignore */ } await clearSaved(); location.replace(location.pathname + '?u=' + Date.now() % 100000); } }, 'Try again'),
+        h('button', { class: 'btn ghost', onclick: () => { bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 400); } }, 'Play anyway'));
+    }
+    return true;
+  }
+  try { sessionStorage.setItem('arc.upd', String(tries + 1)); } catch (e) { /* ignore */ }
+  bootMsg('Updating to build ' + remote.build + '…');
+  await clearSaved();
+  location.replace(location.pathname + '?u=' + remote.build + location.hash);
+  return true;
+}
+
 function boot() {
   if (GAMES.length !== 18) console.warn('Expected 18 games, found ' + GAMES.length);
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!cur) buildHome(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   route();
-  const bootEl = document.getElementById('boot');
-  if (bootEl) { bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 400); }
+  versionGate().then(reloading => {
+    if (reloading) return;
+    const bootEl = document.getElementById('boot');
+    if (bootEl) { bootEl.classList.add('gone'); setTimeout(() => bootEl.remove(), 400); }
+  });
   window.addEventListener('online', () => syncSoon(500));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { rollWeek(); syncSoon(800); if (!cur && !$('#view-home').hidden) buildHome(); } });
   setInterval(() => syncSoon(0), 90000);
@@ -1055,14 +1107,15 @@ async function syncNow() {
   try {
     rollWeek();
     const c = cl(), m = load();
-    mergeRemote(await rpc('my_data', {}, true));
+    const rd = await rpc('my_data', {}, true);
+    mergeRemote(rd);
     (await rpc('my_week', {}, true) || []).forEach(r => {
       if (r.week !== m.wk.k) return;
       const key = r.game + '|' + r.diff; m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
     });
     const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: p[1], score: m.wk.best[k], week: m.wk.k }; });
     if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + e.diff] = e.score; }); }
-    await rpc('save_data', { p_data: { v: 1, stats: m.stats, weeks: m.weeks || [] } }, true);
+    await rpc('save_data', { p_data: Object.assign({}, rd && typeof rd === 'object' ? rd : {}, { v: Math.max(1, (rd && rd.v) || 1), stats: m.stats, weeks: m.weeks || [] }) }, true);
     c.last = Date.now(); syncState = 'idle'; save();
   } catch (e) { syncState = e.offline ? 'offline' : 'error'; cl().lastError = e.message; }
   finally { syncBusy = false; }
@@ -1080,6 +1133,25 @@ async function fetchBoard(board) {
   return rows || [];
 }
 
+/* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
+const APP_DATE = '2026-12-09';
+const PATCH = {
+  title: 'Accounts, leaderboards and a lot more',
+  items: [
+    'Accounts and weekly leaderboards (Hypox and Challenge), with sync when you are online. The weekly reset is every Monday.',
+    'New Settings menu: sound, history, account, patch notes, privacy policy and credits.',
+    'Search bar on the home screen to find a game fast.',
+    'Update check on the loading screen: Arcadius now updates itself when a new version is out.',
+    'Wordle is now Wordie and Perceptle is now Perceptee. Your records are kept.',
+    'Country Challenge: all flags redrawn as sharp vector art, including the new Syria, Honduras and Kyrgyzstan flags, plus Kosovo.',
+    'Arcadia: a wrong answer now costs 4 seconds. New Brutal questions: psychological effects and cognitive illusions. Secret answers now show a silver Secret label.',
+    'Arcadia: many more singers and bands (Filipino, Japanese, Korean and international).',
+    'Rhyme It: about 2,000 more rhyming words.',
+    'Challenge now skips Cipher.'
+  ]
+};
+function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
+
 /* ===================== SETTINGS, ACCOUNT, LEADERBOARD ===================== */
 const gameName = id => { const g = GAMES.find(x => x.id === id); return g ? g.name : id; };
 const fmtDate = ms => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -1093,7 +1165,7 @@ let setPage = 'main';
 function openSettings(page) {
   setPage = page || 'main';
   const s = $('#sheet');
-  const titles = { main: 'Settings', account: 'Account', privacy: 'Privacy policy', credits: 'Credits' };
+  const titles = { main: 'Settings', account: 'Account', privacy: 'Privacy policy', credits: 'Credits', notes: 'Patch Notes' };
   const head = h('div', { class: 'phead' },
     setPage !== 'main' ? h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => openSettings('main') }, '‹') : h('span', { class: 'ico big', html: icon('settings') }),
     h('div', null, h('h2', null, titles[setPage])),
@@ -1102,6 +1174,7 @@ function openSettings(page) {
   if (setPage === 'main') body = settingsMain();
   else if (setPage === 'account') body = accountPage();
   else if (setPage === 'privacy') body = privacyPage();
+  else if (setPage === 'notes') body = notesPage();
   else body = creditsPage();
   s.replaceChildren(h('div', { class: 'backdrop', onclick: closeSheet }), h('div', { class: 'panel', role: 'dialog', 'aria-label': titles[setPage] }, head, body));
   s.hidden = false;
@@ -1117,9 +1190,15 @@ function settingsMain() {
     setRow('Sound', 'Effects and notes', h('span', { class: 'pill' + (sound ? ' on' : '') }, sound ? 'On' : 'Off'), () => { load().settings.sound = !sound; save(); openSettings('main'); }),
     setRow('History', 'Records, wins and past weeks', '›', () => { closeSheet(); openStats(); }),
     setRow('Account', acc, '›', () => openSettings('account')),
+    setRow('Patch Notes', 'Build ' + APP_BUILD + ' · ' + fmtLong(APP_DATE), '›', () => openSettings('notes')),
     setRow('Privacy policy', null, '›', () => openSettings('privacy')),
     setRow('Credits', null, '›', () => openSettings('credits')),
     h('p', { class: 'setfoot' }, 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
+}
+function notesPage() {
+  return h('div', { class: 'notes' },
+    h('div', { class: 'nh' }, h('small', null, 'BUILD ' + APP_BUILD), h('strong', null, PATCH.title), h('span', null, 'Last updated ' + fmtLong(APP_DATE))),
+    h('ul', null, PATCH.items.map(t => h('li', null, t))));
 }
 function creditsPage() {
   return h('div', { class: 'credits' },
