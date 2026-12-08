@@ -540,7 +540,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.3';
-const APP_BUILD = 17;
+const APP_BUILD = 18;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -1136,18 +1136,10 @@ async function fetchBoard(board) {
 /* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
 const APP_DATE = '2026-12-09';
 const PATCH = {
-  title: 'Accounts, leaderboards and a lot more',
+  title: 'Update check and Patch Notes',
   items: [
-    'Accounts and weekly leaderboards (Hypox and Challenge), with sync when you are online. The weekly reset is every Monday.',
-    'New Settings menu: sound, history, account, patch notes, privacy policy and credits.',
-    'Search bar on the home screen to find a game fast.',
-    'Update check on the loading screen: Arcadius now updates itself when a new version is out.',
-    'Wordle is now Wordie and Perceptle is now Perceptee. Your records are kept.',
-    'Country Challenge: all flags redrawn as sharp vector art, including the new Syria, Honduras and Kyrgyzstan flags, plus Kosovo.',
-    'Arcadia: a wrong answer now costs 4 seconds. New Brutal questions: psychological effects and cognitive illusions. Secret answers now show a silver Secret label.',
-    'Arcadia: many more singers and bands (Filipino, Japanese, Korean and international).',
-    'Rhyme It: about 2,000 more rhyming words.',
-    'Challenge now skips Cipher.'
+    'Update check on the loading screen: Arcadius now checks for a new version when it opens and updates itself, so you never have to clear site data.',
+    'Patch Notes in Settings: shows what is new in the current update and when it was last updated.'
   ]
 };
 function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
