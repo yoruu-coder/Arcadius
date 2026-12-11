@@ -433,6 +433,14 @@ button.setrow:active { transform: scale(.985); }
 .notes .nh span { color: var(--muted); font-size: .85rem; }
 .notes ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 9px; line-height: 1.45; }
 #boot .btn { min-width: 150px; }
+
+.intro { min-height: 52vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px 12px; animation: introin .35s ease-out; }
+.intro .ik { font-weight: 800; letter-spacing: .18em; font-size: .78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid; }
+.intro .ik.tip { color: var(--mint); border-color: var(--mint); }
+.intro .ik.fact { color: #f5c542; border-color: #f5c542; }
+.intro .it { margin: 0; font-size: 1.25rem; line-height: 1.5; max-width: 30ch; font-weight: 600; }
+.intro .ig { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
+@keyframes introin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -539,8 +547,8 @@ const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padSt
 const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
-const APP_VERSION = '2.3';
-const APP_BUILD = 19;
+const APP_VERSION = '2.4';
+const APP_BUILD = 20;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -788,7 +796,17 @@ function play(g, diff) {
   cur = ctx;
   showView('game');
   try { if (location.hash !== '#play') location.hash = 'play'; } catch (e) { /* ignore */ }
-  g.start(ctx, diff);
+  /* 3 second tip / fun fact card before every game (new game, replay or a different difficulty) */
+  const pick = INTRO_MS > 0 ? pickIntro(g, diff) : null;
+  if (!pick) { g.start(ctx, diff); return; }
+  const ruleEl = view.querySelector('.rule');
+  const card = h('div', { class: 'intro' },
+    h('small', { class: 'ik' + (pick.kind === 'TIP' ? ' tip' : ' fact') }, pick.kind),
+    h('p', { class: 'it' }, pick.text),
+    h('div', { class: 'ig' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, DNAME[diff])));
+  arena.style.display = 'none'; ruleEl.style.display = 'none';
+  view.insertBefore(card, arena);
+  ctx.later(() => { card.remove(); arena.style.display = ''; ruleEl.style.display = ''; g.start(ctx, diff); }, INTRO_MS);
 }
 
 /* ---------- difficulty sheet ---------- */
@@ -1134,16 +1152,294 @@ async function fetchBoard(board) {
 }
 
 /* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
-const APP_DATE = '2026-12-10';
+const APP_DATE = '2026-12-11';
 const PATCH = {
-  title: 'Three new Arcadia questions',
+  title: 'Tips and fun facts before every game',
   items: [
-    'Easy: "Name a meme", from Doge and Rickroll to the newest internet slang. Over 110 answers.',
-    'Difficult: "Name an anime genre", from Action and Romance to Iyashikei, Denpa and Jidaigeki.',
-    'Brutal: "Name a paradox", with deep cuts like Skolem\'s Paradox and Curry\'s Paradox in the Secret tier.'
+    'A 3 second card now shows a game tip or a fun fact before every game starts: a new game, Play again, or a different difficulty.',
+    'Over 70 tips written for each game and difficulty, and nearly 80 fun facts, many from Arcadia questions.',
+    'Your game timer only starts after the card is gone.',
+    'Version 2.4.'
   ]
 };
 function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
+
+/* Pre-game cards: one tip or fun fact shows for 3 seconds before each game starts.
+   A line starting with @e / @d / @b only shows on Easy / Difficult / Brutal. */
+let INTRO_MS = 3000;
+const INTRO = {
+  arcadia: {
+    tips: [
+      'The rarer your answer, the more points it pays. Common answers are safe but small.',
+      'Stuck? Get specific. Skip the first thing everyone says and think of the odd one out.',
+      'A wrong answer costs 4 seconds, so spend a moment thinking before you type.',
+      'Small typos are forgiven, and many answers have more than one accepted name.'
+    ],
+    facts: [
+      'A polynomial of degree 1 is linear, degree 2 is quadratic and degree 3 is cubic.',
+      'Degree 4 polynomials are called quartic, and degree 5 are called quintic.',
+      'There are 88 officially recognised constellations.',
+      'The smallest constellation is Crux, the Southern Cross. The largest is Hydra.',
+      'In the Stroop effect, naming the ink colour of a word is slower when the word spells a different colour.',
+      'The Zeigarnik effect says unfinished tasks tend to stay in your mind better than finished ones.',
+      'The Dunning-Kruger effect describes people with little skill overestimating how good they are.',
+      'The bystander effect: people are less likely to help someone when other people are around.',
+      'In a group of just 23 people, there is about a 50% chance that two share a birthday.',
+      'The Ship of Theseus asks whether a ship is still the same ship after every part has been replaced.',
+      'The Fermi paradox asks why we have seen no aliens when there are so many likely planets.',
+      'Isekai means "different world" in Japanese. Iyashikei means "healing" and describes calm, soothing anime.',
+      'The Rickroll meme uses "Never Gonna Give You Up", a song Rick Astley released in 1987.',
+      'The Doge meme features a Shiba Inu named Kabosu.'
+    ]
+  },
+  wordle: {
+    tips: [
+      'Start with a word full of common letters and a couple of vowels to find clues fast.',
+      'Yellow means the letter is in the word but in the wrong spot. Move it on your next guess.',
+      '@d Hard Mode makes you reuse every clue, so plan your guess before you type it.',
+      'Do not repeat grey letters. Use each guess to test new ones.'
+    ],
+    facts: [
+      'The most common letter in English text is E, followed by T and A.',
+      'In English, Q is almost always followed by U.',
+      'The word "queue" sounds exactly the same if you drop its last four letters.'
+    ]
+  },
+  colorblind: {
+    tips: [
+      'Squint a little. Blurring the grid makes the odd tile stand out.',
+      'A wrong tap costs time, so do not tap unless you are fairly sure.',
+      '@b One wrong tap ends the run, and tiles swap places every 2 seconds. Keep your eyes on the odd one.',
+      'Turn your screen brightness up. Small colour differences are easier to see.'
+    ],
+    facts: [
+      'About 8% of men and 0.5% of women have some form of colour vision deficiency.',
+      'Most colour blind people can see colours. They usually confuse certain pairs, often red and green.',
+      'People can tell apart up to about a million different colours.',
+      'The mantis shrimp has 12 to 16 types of colour receptors. Humans have 3.'
+    ]
+  },
+  sequence: {
+    tips: [
+      'Chunk it. Split the pattern into groups of three and remember the groups.',
+      'Each pad has its own sound. Listen as well as watch.',
+      '@b You repeat the pattern backwards. Run it in reverse in your head before you tap.',
+      'A steady tapping pace beats a rushed one.'
+    ],
+    facts: [
+      'Miller\'s law says most people can hold about 7 items, plus or minus 2, in short-term memory.',
+      'The electronic memory game Simon came out in 1978.',
+      'Phone numbers are written in groups because chunking makes them easier to remember.'
+    ]
+  },
+  perceptle: {
+    tips: [
+      'Pick one block as an anchor and follow how its neighbours attach to it.',
+      '@d Mirror images are traps. A flipped shape can never be made by only turning.',
+      'Count the blocks in each arm of the shape before you compare choices.',
+      'Turn the shape in your head a quarter turn at a time.'
+    ],
+    facts: [
+      'In 1971, Shepard and Metzler found that the more you have to rotate a shape in your mind, the longer it takes.',
+      'Your left and right hands are mirror images. No amount of turning makes one fit the other\'s glove.',
+      'Tetris uses seven shapes, each made of four blocks, called tetrominoes.'
+    ]
+  },
+  numberlock: {
+    tips: [
+      'Open with digits that are all different, so every result tells you something.',
+      '@e Green is the right digit in the right place. Yellow is the right digit in the wrong place.',
+      '@d You only get counts. Write down what each count rules out.',
+      '@b Digits can repeat in Brutal, so test whether a digit is used twice.'
+    ],
+    facts: [
+      'Mastermind, the code-breaking board game, was invented in 1970 by Mordecai Meirowitz.',
+      'A pen-and-paper game called Bulls and Cows is older than Mastermind.',
+      'There are 720 three-digit codes with no repeated digit, and 5,040 four-digit ones.',
+      'If digits may repeat, there are 10,000 possible four-digit codes.'
+    ]
+  },
+  oddone: {
+    tips: [
+      'Name each group in your head first. The odd one fits none of them.',
+      '@b You only have 3 seconds. Trust the first group you spot.',
+      'Look for what the others share, not what makes the odd one different.',
+      'Look-alikes can fool you. Check what each object is, not how it looks.'
+    ],
+    facts: [
+      'Botanically, a tomato is a fruit.',
+      'Bananas are berries, but strawberries are not.',
+      'A group of flamingos is called a flamboyance.',
+      'Peanuts are legumes, not true nuts.'
+    ]
+  },
+  gridlock: {
+    tips: [
+      'Work backwards from the exit. Which blocks stand in front of your car?',
+      'To move a blocker, first free the block that is blocking it.',
+      '@e The best move count is shown. Try to match it.',
+      'Sometimes a one-step slide matters more than a long one. Small moves keep the jam readable.'
+    ],
+    facts: [
+      'The classic Rush Hour sliding puzzle was created by Nob Yoshigahara.',
+      'The hardest standard Rush Hour puzzle needs 51 moves to solve.',
+      'Computers solve sliding puzzles by searching through every position the blocks can reach.'
+    ]
+  },
+  memory: {
+    tips: [
+      'Remember cards you flip even when they do not match. They will come back.',
+      'Work one corner at a time. A system beats random flipping.',
+      '@e Use the 3 second preview to memorise one row at a time.',
+      '@b Every miss swaps two hidden cards, so old knowledge goes stale. Re-check after a miss.'
+    ],
+    facts: [
+      'This game is also known as Concentration or Pairs.',
+      'The memory palace technique, or method of loci, dates back to ancient Greece.',
+      'People usually remember pictures better than words. It is called the picture superiority effect.'
+    ]
+  },
+  equation: {
+    tips: [
+      'Brackets first, then multiplication and division, then addition and subtraction.',
+      '@d For a missing number, do the opposite operation on both sides.',
+      '@b Careful with negatives. Minus a negative becomes a plus.',
+      'Plug your answer back in to check it before you submit.'
+    ],
+    facts: [
+      'Robert Recorde introduced the equals sign in 1557.',
+      'The word "algebra" comes from the Arabic "al-jabr".',
+      'Brahmagupta wrote rules for working with zero in India in 628 CE.',
+      'The mathematician Michael Stifel once called negative numbers "absurd numbers".'
+    ]
+  },
+  patternfall: {
+    tips: [
+      'Look at the gaps between neighbours first. If the gaps grow, look at the gaps of the gaps.',
+      'Doubling or squares? Check whether each term is the last one times something.',
+      '@d In a Fibonacci pattern, each term is the sum of the two before it.',
+      '@b Some patterns hide two sequences in one. Read every other term.'
+    ],
+    facts: [
+      'Fibonacci numbers appear in the spirals of sunflower seeds and pine cones.',
+      'Fibonacci published his famous sequence in the book Liber Abaci in 1202.',
+      '2 is the only even prime number.',
+      'Adding the odd numbers in order makes squares: 1 + 3 + 5 + 7 = 16.'
+    ]
+  },
+  cipher: {
+    tips: [
+      '@e In a Caesar cipher, short words like THE and AND are easy to spot.',
+      'The most common letter in English is E, so the most frequent symbol is probably E.',
+      'One-letter words are almost always A or I.',
+      '@b Start with repeated patterns and double letters, then short words.'
+    ],
+    facts: [
+      'The Caesar cipher is named after Julius Caesar, who reportedly shifted letters by three.',
+      'In the 9th century, the scholar Al-Kindi described how to crack ciphers by counting letters.',
+      'The German Enigma machine was used to encrypt messages in World War II.',
+      '"ETAOIN SHRDLU" is an old printing phrase that lists the most common English letters in order.'
+    ]
+  },
+  lights: {
+    tips: [
+      'Pressing a cell flips it and its four neighbours. Pressing it twice cancels out.',
+      'Order does not matter. Only which cells you press an odd number of times.',
+      'Chase the lights: go row by row, pressing the cell below each light that is on.',
+      '@b You only have 5 spare moves. Plan before you press.'
+    ],
+    facts: [
+      'Lights Out was released as a handheld game by Tiger Electronics in 1995.',
+      'On a 5 by 5 board, only a quarter of all light patterns can be solved.',
+      'Lights Out can be solved with linear algebra, using only 0 and 1.'
+    ]
+  },
+  tune: {
+    tips: [
+      'Hum the note back before you choose. It helps your ear lock on.',
+      'The same note in a higher octave sounds like itself, only higher.',
+      '@e Use the practice keys to learn what each note sounds like first.',
+      '@b Go with your first instinct. Low notes sound dark and high notes sound thin.'
+    ],
+    facts: [
+      'A piano has 88 keys: 52 white and 36 black.',
+      'Concert pitch A is tuned to 440 hertz.',
+      'Western music has 12 different notes in each octave.',
+      'Going up one octave doubles a note\'s frequency.',
+      'Only about 1 in 10,000 people is thought to have perfect pitch.'
+    ]
+  },
+  guessrng: {
+    tips: [
+      'The reel teases you. The number it slows near is not always the final roll.',
+      'A roll near your guess can drop by 10, so a near miss is not pure luck.',
+      'The more you roll, the weaker your catches get. Make every roll count.',
+      '@b Brutal wants the exact number. Pick one and commit.'
+    ],
+    facts: [
+      'Computers usually make random numbers with formulas, called pseudo-random generators.',
+      'Asked to pick a random number from 1 to 10, people choose 7 more than any other.',
+      'The gambler\'s fallacy is the mistaken belief that past rolls change the next one.'
+    ]
+  },
+  country: {
+    tips: [
+      '@e Check the colours first, then any emblem or star. Many flags differ by a tiny detail.',
+      '@d Use the shape: the coastline, the borders and the neighbours.',
+      '@b Think of every country where the language is spoken. Any correct one counts.',
+      'A wrong guess costs 3 seconds, so think before you type.'
+    ],
+    facts: [
+      'Nepal has the only national flag that is not a rectangle or a square.',
+      'The flag of Denmark is among the oldest national flags still in use.',
+      'Switzerland and Vatican City both have square flags.',
+      'Russia is the largest country and Vatican City is the smallest.',
+      'Canada has the longest coastline of any country.',
+      'Africa has 54 countries.',
+      'Arabic is an official language in over 20 countries.',
+      'The flag of Mozambique features an AK-47.',
+      'The flag of Bhutan shows a dragon.'
+    ]
+  },
+  rhyme: {
+    tips: [
+      'Close sounds count. Words that share the ending sound can be accepted.',
+      'Find the last sound of the word, then run through the alphabet in your head.',
+      'Typos are forgiven, so type fast.',
+      'A rhyme can only be used once, so vary your words.'
+    ],
+    facts: [
+      'Almost nothing in English rhymes with "orange".',
+      'Poets and rappers use near rhymes, also called slant rhymes, all the time.',
+      'Dr. Seuss wrote Green Eggs and Ham using only 50 different words.'
+    ]
+  },
+  challenge: {
+    tips: [
+      'Every game is on the clock and one mistake ends the run. Play steady, not rushed.',
+      'Numberlock, Gridlock, Memory, Lights Out and Arcadia pay double. They decide your total.',
+      'Games come in random order, so keep your brain warm across all of them.',
+      '@b Brutal never ends. It reshuffles until your first mistake.'
+    ],
+    facts: [
+      'Challenge skips Cipher because it takes too long to fit in a run.',
+      'Challenge uses 12 of the 18 games in Arcadius.'
+    ]
+  }
+};
+let INTRO_LAST = '';
+function pickIntro(g, diff) {
+  const d = INTRO[g.id]; if (!d) return null;
+  const tag = { easy: '@e ', difficult: '@d ', brutal: '@b ' };
+  const tips = d.tips.filter(t => t[0] !== '@' || t.indexOf(tag[diff]) === 0).map(t => t[0] === '@' ? t.slice(3) : t);
+  const wantTip = Math.random() < 0.5;
+  let pool = wantTip ? tips : d.facts, kind = wantTip ? 'TIP' : 'DID YOU KNOW?';
+  if (!pool.length) { pool = wantTip ? d.facts : tips; kind = wantTip ? 'DID YOU KNOW?' : 'TIP'; }
+  const fresh = pool.filter(t => t !== INTRO_LAST);
+  const text = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+  INTRO_LAST = text;
+  return { kind, text };
+}
 
 /* ===================== SETTINGS, ACCOUNT, LEADERBOARD ===================== */
 const gameName = id => { const g = GAMES.find(x => x.id === id); return g ? g.name : id; };
