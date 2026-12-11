@@ -462,6 +462,29 @@ button.setrow:active { transform: scale(.985); }
 .cbest.dim { display: none; }
 .lockbox { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 12px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; color: var(--mute); }
 .lockbox .lockico svg { width: 38px; height: 38px; } .lockbox strong { font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; }
+/* Arcania analytics */
+.result:has(.rcard.an) { align-items: start; overflow-y: auto; }
+.rcard.an { text-align: left; margin: 8px auto; }
+.rcard.an .rtitle, .rcard.an .rscore, .rcard.an .rlabel, .rcard.an .badge, .rcard.an .rbest, .rcard.an .rdetail { text-align: center; align-self: center; }
+.an-h { margin: 10px 0 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--mute); }
+.an-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.an-t, .an-best, .an-stg > div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+.an-t span, .an-best span, .an-stg span { font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+.an-t b, .an-stg b { font-size: 1.15rem; font-variant-numeric: tabular-nums; } .an-t small, .an-best small, .an-stg small { color: var(--mute); font-size: .72rem; overflow-wrap: anywhere; }
+.an-best { margin-top: 8px; } .an-best strong { font-size: 1.05rem; } .an-best b { color: var(--mint); }
+.an-mix { display: flex; gap: 6px; align-items: flex-end; justify-content: space-between; }
+.an-m { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; } .an-m small { font-size: .56rem; color: var(--mute); text-align: center; }
+.an-bar { display: block; width: 100%; max-width: 30px; border-radius: 6px 6px 2px 2px; background: var(--mute); }
+.an-bar.t1 { background: #9aa7a0; } .an-bar.t2 { background: var(--mint); } .an-bar.t3 { background: #5aa9ff; } .an-bar.t4 { background: #b79cff; } .an-bar.t5 { background: #ffc857; } .an-bar.t6 { background: #cfd6d3; }
+.an-stg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.an-list { display: flex; flex-direction: column; gap: 6px; }
+.an-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.an-n { color: var(--mute); font-weight: 800; font-size: .8rem; text-align: center; }
+.an-q small { display: block; color: var(--mute); font-size: .7rem; } .an-q strong { overflow-wrap: anywhere; }
+.an-p { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; } .an-p small { color: var(--mute); font-size: .62rem; white-space: nowrap; }
+.analyzing { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 70px 0; text-align: center; }
+.analyzing small { color: var(--mute); } .spin { width: 42px; height: 42px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--arc); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -570,7 +593,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.5';
-const APP_BUILD = 22;
+const APP_BUILD = 23;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -804,6 +827,7 @@ function play(g, diff) {
       const res = record(g.id, diff, score, !!r.win);
       if (r.win) sfx.win(); else sfx.lose();
       ctx.later(() => {
+        if (r.panel) { overlay.replaceChildren(r.panel(res, score)); overlay.hidden = false; return; }
         overlay.replaceChildren(h('div', { class: 'rcard' },
           h('div', { class: 'rtitle ' + (r.win ? 'win' : 'lose') }, r.title || (r.win ? 'Well played' : 'Game over')),
           h('div', { class: 'rscore' }, String(score)),
@@ -1197,11 +1221,12 @@ async function fetchBoard(board) {
 /* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
 const APP_DATE = '2026-12-11';
 const PATCH = {
-  title: 'Arcania is now locked',
+  title: 'Arcania analytics',
   items: [
-    'Arcania now starts Locked. How to open it is for you to find out.',
-    'Once unlocked it stays unlocked. Anyone who already played Arcania keeps access.',
-    'Version 2.5, build 22.'
+    'When an Arcania run ends, a short "analyzing" screen leads to a new analytics panel.',
+    'It shows your HPS and personal best, accuracy, time lost to wrong answers, average, fastest and slowest answer time, your rarest and best answers, a rarity mix, points per stage, and every answer you gave.',
+    'Questions you did not answer are not listed. Play again and Menu sit at the bottom.',
+    'Version 2.5, build 23.'
   ]
 };
 function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
@@ -3683,7 +3708,8 @@ register({
   },
   start(ctx) {
     const pool = arcaniaPool(), usedBy = {};
-    let left = pool.slice(), n = 0, total = 0, q = null, tm = null, done = 0, locked = false, hold = null;
+    let left = pool.slice(), n = 0, total = 0, q = null, tm = null, done = 0, locked = false, hold = null, wrongs = 0, qStart = 0;
+    const runLog = [];
     const nEl = h('b', null, '1'), tEl = h('b', null, '30'), sEl = h('b', null, '0');
     const hud = h('div', { class: 'qhud' }, h('div', null, h('span', null, 'Question'), nEl), h('div', { class: 'tl' }, h('span', null, 'Time'), tEl), h('div', null, h('span', null, 'HPS'), sEl));
     const mEl = h('b', null, 'x1.0'), stEl = h('b', null, 'Easy'), lvEl = h('i', null, '');
@@ -3715,6 +3741,7 @@ register({
       feed.textContent = ''; feed.className = 'feed';
       input.value = ''; input.disabled = false; go.disabled = false;
       if (tm) tm.stop();
+      qStart = performance.now();
       tm = ctx.timer(arcaniaTime(n), bar, timeUp);
       tickText();
       try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -3733,12 +3760,13 @@ register({
       if (ctx.over || locked || !q) return;
       const txt = input.value.trim(); if (!txt) return;
       const id = matchAnswer(txt, q.keys);
-      if (id === null) { if (tm) tm.penalize(4); return bad('"' + txt + '" is not an answer here. -4 s. Try again.'); }
+      if (id === null) { wrongs++; if (tm) tm.penalize(4); return bad('"' + txt + '" is not an answer here. -4 s. Try again.'); }
       const us = usedBy[n] || (usedBy[n] = new Set());
       if (us.has(id)) return bad('You already used ' + q.answers[id].name + '. Try another.');
       locked = true; us.add(id);
       const a = q.answers[id], pts = arcaniaPoints(a.pts, n);
       total += pts; done++;
+      runLog.push({ n, q: q.q, name: a.name, tier: a.tier, base: a.pts, pts, mult: arcaniaMult(n), secs: (performance.now() - qStart) / 1000, stage: arcaniaStage(q.level) });
       ctx.setScore(total); sEl.textContent = total;
       feed.textContent = a.name + ' · ' + ARC_TIERS[a.tier].name + ' · ' + a.pts + ' x ' + arcaniaMult(n).toFixed(1) + ' = +' + pts; feed.className = 'feed ok';
       addLog(a, pts);
@@ -3754,9 +3782,8 @@ register({
       locked = true; input.disabled = true; go.disabled = true; if (tm) tm.stop();
       const reached = n, prev = peek('arcania', 'challenge').best;
       const rb = noteRound('arcania', 'challenge', reached);
-      ctx.end({ win: cleared || done >= 10, score: total, scoreLabel: 'HPS · Highest Possible Score',
-        title: cleared ? 'Arcania cleared' : 'Time is up',
-        detail: (cleared ? 'You answered every question. ' : '') + 'Questions reached: ' + reached + (rb.isBest ? ' (new record)' : ' · record ' + rb.best) + '. Final multiplier x' + arcaniaMult(Math.max(1, reached)).toFixed(1) + '. Personal best HPS ' + Math.max(prev, total) + '.' });
+      ctx.root.replaceChildren(h('div', { class: 'analyzing' }, h('div', { class: 'spin' }), h('strong', null, 'Analyzing your answers'), h('small', null, 'Crunching ' + runLog.length + ' answer' + (runLog.length === 1 ? '' : 's') + '...')));
+      ctx.end({ win: cleared || done >= 10, score: total, delay: ANALYZE_MS, panel: (res, score) => arcaniaPanel({ ctx, log: runLog, total: score, reached, wrongs, cleared, isBest: res.isBest, best: res.rec.best, recordRound: rb }) });
     }
     function timeUp() { finish(false); }
     nextQ();
@@ -3764,6 +3791,45 @@ register({
 });
 /* Sit Arcania right after Arcadia on the home screen. */
 (() => { const a = GAMES.find(x => x.id === 'arcania'), b = GAMES.find(x => x.id === 'arcadia'); if (a && b) { GAMES.splice(GAMES.indexOf(a), 1); GAMES.splice(GAMES.indexOf(b) + 1, 0, a); } })();
+
+/* ---------- end-of-run analytics ---------- */
+let ANALYZE_MS = 2600;
+function arcaniaStats(log, wrongs, reached) {
+  const secs = log.map(x => x.secs), cnt = {}, stage = { Easy: { n: 0, pts: 0 }, Difficult: { n: 0, pts: 0 }, Brutal: { n: 0, pts: 0 } };
+  log.forEach(x => { cnt[x.tier] = (cnt[x.tier] || 0) + 1; stage[x.stage].n++; stage[x.stage].pts += x.pts; });
+  const rarest = log.reduce((b, x) => !b || x.tier > b.tier || (x.tier === b.tier && x.base > b.base) ? x : b, null);
+  const top = log.reduce((b, x) => !b || x.pts > b.pts ? x : b, null);
+  return { answered: log.length, wrongs, lost: wrongs * 4, acc: log.length + wrongs ? Math.round(100 * log.length / (log.length + wrongs)) : 0,
+    avg: secs.length ? secs.reduce((a, b) => a + b, 0) / secs.length : 0, fast: secs.length ? Math.min.apply(null, secs) : 0, slow: secs.length ? Math.max.apply(null, secs) : 0,
+    cnt, stage, rarest, top, reached };
+}
+function arcaniaPanel(d) {
+  const st = arcaniaStats(d.log, d.wrongs, d.reached), tile = (k, v, s) => h('div', { class: 'an-t' }, h('span', null, k), h('b', null, v), s ? h('small', null, s) : null);
+  const maxC = Math.max.apply(null, [1].concat(Object.values(st.cnt)));
+  const mix = h('div', { class: 'an-mix' }, ARCANIA_TIERS.map((nm, i) => { const c = st.cnt[i + 1] || 0; return (i === 5 && !c) ? null : h('div', { class: 'an-m' }, h('i', { class: 'an-bar t' + (i + 1), style: 'height:' + Math.round(8 + 44 * c / maxC) + 'px' }), h('b', null, c), h('small', null, nm.replace('Extremely ', 'X-').replace('Very ', 'V.'))); }));
+  const stg = h('div', { class: 'an-stg' }, ['Easy', 'Difficult', 'Brutal'].map(k => h('div', { class: 'astage s-' + k.toLowerCase() }, h('span', null, k), h('b', null, st.stage[k].pts), h('small', null, st.stage[k].n + ' answers'))));
+  const rows = d.log.length ? d.log.map(x => h('div', { class: 'an-r' },
+    h('span', { class: 'an-n' }, x.n), h('div', { class: 'an-q' }, h('small', null, x.q), h('strong', null, x.name)),
+    h('div', { class: 'an-p' }, h('span', { class: 'tier t' + x.tier }, ARC_TIERS[x.tier].name), h('b', null, '+' + x.pts), h('small', null, x.base + ' x ' + x.mult.toFixed(1) + ' · ' + x.secs.toFixed(1) + ' s')))) : h('p', { class: 'accnote' }, 'No answers this run.');
+  return h('div', { class: 'rcard an' },
+    h('div', { class: 'rtitle ' + (d.cleared || d.log.length >= 10 ? 'win' : 'lose') }, d.cleared ? 'Arcania cleared' : 'Time is up'),
+    h('div', { class: 'rscore' }, String(d.total)), h('div', { class: 'rlabel' }, 'HPS · Highest Possible Score'),
+    d.isBest ? h('div', { class: 'badge' }, 'New personal best') : h('div', { class: 'rbest' }, 'Personal best ' + d.best),
+    h('p', { class: 'rdetail' }, 'Question ' + st.reached + (d.recordRound.isBest ? ' (new record)' : ' · record ' + d.recordRound.best) + ' · final multiplier x' + arcaniaMult(Math.max(1, st.reached)).toFixed(1)),
+    h('h4', { class: 'an-h' }, 'Analytics'),
+    h('div', { class: 'an-tiles' },
+      tile('Accuracy', st.acc + '%', st.answered + ' right · ' + st.wrongs + ' wrong'),
+      tile('Time lost', st.lost + ' s', 'to wrong answers'),
+      tile('Avg answer', st.avg.toFixed(1) + ' s', st.answered ? 'fastest ' + st.fast.toFixed(1) + ' · slowest ' + st.slow.toFixed(1) : ''),
+      tile('Rarest', st.rarest ? ARC_TIERS[st.rarest.tier].name : '–', st.rarest ? st.rarest.name : '')),
+    st.top ? h('div', { class: 'an-best' }, h('span', null, 'Best answer'), h('strong', null, st.top.name), h('b', null, '+' + st.top.pts), h('small', null, 'question ' + st.top.n + ' · ' + st.top.base + ' x ' + st.top.mult.toFixed(1))) : null,
+    h('h4', { class: 'an-h' }, 'Rarity mix'), mix,
+    h('h4', { class: 'an-h' }, 'Points by stage'), stg,
+    h('h4', { class: 'an-h' }, 'Your answers'), h('div', { class: 'an-list' }, rows),
+    h('div', { class: 'rbtns' },
+      h('button', { class: 'btn primary', onclick: () => play(d.ctx.game, 'challenge') }, 'Play again'),
+      h('button', { class: 'btn ghost', onclick: leaveGame }, 'Menu')));
+}
 
 'use strict';
 /* The page paints its loading screen first; the app code runs right after (see build.py). */
