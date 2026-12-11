@@ -441,13 +441,30 @@ button.setrow:active { transform: scale(.985); }
 .intro .it { margin: 0; font-size: 1.25rem; line-height: 1.5; max-width: 30ch; font-weight: 600; }
 .intro .ig { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
 @keyframes introin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Arcania */
+:root { --arc: #b79cff; }
+.pill.d-challenge, .d-challenge.got { color: var(--arc); } .drow.d-challenge strong { color: var(--arc); } .stats th.d-challenge { color: var(--arc); }
+.cbest i.d-challenge { color: var(--mute); }
+.seg button.arcn.on { background: var(--arc); color: #14102a; }
+.amhud { display: flex; gap: 8px; width: 100%; }
+.amhud > div { flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; display: flex; flex-direction: column; }
+.amhud span { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+.amhud b { font-size: 1rem; }
+.amhud i { font-style: normal; font-weight: 600; color: var(--mute); font-size: .78rem; }
+.amode b { color: var(--arc); letter-spacing: .08em; }
+.amult b { color: var(--mint); font-variant-numeric: tabular-nums; }
+.astage.s-easy b { color: #7be8b8; } .astage.s-difficult b { color: var(--warn); } .astage.s-brutal b { color: var(--bad); }
+.rlabel { color: var(--arc); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin-top: -2px; }
+.board td.hps b { font-size: 1.05rem; } .board td.hps small { display: block; color: var(--arc); }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
 'use strict';
 /* ARCADIUS core: helpers, storage, audio, shell UI */
 const DIFFS = ['easy', 'difficult', 'brutal'];
-const DNAME = { easy: 'Easy', difficult: 'Difficult', brutal: 'Brutal' };
+const DNAME = { easy: 'Easy', difficult: 'Difficult', brutal: 'Brutal', challenge: 'Challenge' };
+const diffsOf = g => g.diffs || DIFFS;
 const CATS = [
   { id: 'main', name: 'Main Game', note: 'The heart of Arcadius' },
   { id: 'words', name: 'Words & Codes', note: 'Letters, digits, secrets' },
@@ -547,8 +564,8 @@ const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padSt
 const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
-const APP_VERSION = '2.4';
-const APP_BUILD = 20;
+const APP_VERSION = '2.5';
+const APP_BUILD = 21;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -676,6 +693,7 @@ const ICONS = {
   trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M10 18h4"/>',
   rhyme: '<path d="M4 6h7M4 12h7M4 18h7"/><path d="M14 6l6 6-6 6"/>',
   country: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  arcania: '<path d="M3 20h5v-5h5v-5h5V6"/><path d="M15 6l3-3 3 3"/><path d="M3 20h18"/>',
   tune: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
 };
 const icon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
@@ -782,6 +800,7 @@ function play(g, diff) {
         overlay.replaceChildren(h('div', { class: 'rcard' },
           h('div', { class: 'rtitle ' + (r.win ? 'win' : 'lose') }, r.title || (r.win ? 'Well played' : 'Game over')),
           h('div', { class: 'rscore' }, String(score)),
+          r.scoreLabel ? h('div', { class: 'rlabel' }, r.scoreLabel) : null,
           res.isBest ? h('div', { class: 'badge' }, 'New best') : h('div', { class: 'rbest' }, 'Best ' + res.rec.best),
           r.detail ? h('p', { class: 'rdetail' }, r.detail) : null,
           h('div', { class: 'rbtns' },
@@ -813,7 +832,7 @@ function play(g, diff) {
 function closeSheet() { const s = $('#sheet'); if (s) { s.hidden = true; s.replaceChildren(); } }
 function openSheet(g) {
   const s = $('#sheet');
-  const rows = DIFFS.map(d => {
+  const rows = diffsOf(g).map(d => {
     const r = peek(g.id, d), wb = weeklyBest(g.id, d);
     return h('button', { class: 'drow d-' + d, onclick: () => play(g, d) },
       h('span', { class: 'dtop' }, h('strong', null, DNAME[d]), h('em', null, wb ? 'Best ' + wb : r.plays ? 'No score this week' : 'Not played')),
@@ -847,7 +866,7 @@ function applySearch() {
 function buildHome() {
   const st = load().stats;
   let plays = 0, wins = 0, bests = 0;
-  GAMES.forEach(g => DIFFS.forEach(d => {
+  GAMES.forEach(g => diffsOf(g).forEach(d => {
     const r = st[g.id] && st[g.id][d];
     if (r) { plays += r.plays; wins += r.wins; }
     if (weeklyBest(g.id, d) > 0) bests++;
@@ -865,7 +884,7 @@ function buildHome() {
     h('div', { class: 'summary' },
       h('div', null, h('b', null, plays), h('span', null, 'Games played')),
       h('div', null, h('b', null, wins), h('span', null, 'Wins')),
-      h('div', null, h('b', null, bests + '/' + GAMES.length * 3), h('span', null, 'Records this week'))),
+      h('div', null, h('b', null, bests + '/' + GAMES.reduce((a, g) => a + diffsOf(g).length, 0)), h('span', null, 'Records this week'))),
     h('div', { class: 'searchbar' }, h('span', { class: 'sico', html: icon('search') }), search, h('button', { class: 'sclear', 'aria-label': 'Clear search', hidden: true, onclick: () => { search.value = ''; search.dispatchEvent(new Event('input')); search.focus(); } }, '×')),
     ...CATS.map(c => {
       const list = GAMES.filter(g => g.cat === c.id);
@@ -877,8 +896,9 @@ function buildHome() {
             c.id === 'main' ? h('span', { class: 'mainbadge' }, 'MAIN GAME') : null,
             h('span', { class: 'ico', html: icon(g.icon || g.id) }),
             h('span', { class: 'cbody' }, h('strong', null, g.name), h('small', null, g.blurb)),
-            h('span', { class: 'cbest' }, DIFFS.map(d => {
+            h('span', { class: 'cbest' }, diffsOf(g).map(d => {
               const b = weeklyBest(g.id, d);
+              if (g.diffs) return h('i', { class: 'd-' + d + (b ? ' got' : '') }, 'HPS ' + (b || '–'));
               return h('i', { class: 'd-' + d + (b ? ' got' : '') }, DNAME[d][0] + ' ' + (b || '–'));
             }))))));
     }),
@@ -898,7 +918,7 @@ let confirmReset = false;
 function buildStats() {
   const v = $('#view-stats');
   let plays = 0, wins = 0;
-  GAMES.forEach(g => DIFFS.forEach(d => { const r = peek(g.id, d); plays += r.plays; wins += r.wins; }));
+  GAMES.forEach(g => diffsOf(g).forEach(d => { const r = peek(g.id, d); plays += r.plays; wins += r.wins; }));
   v.replaceChildren(
     h('header', { class: 'ghud' },
       h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => { showView('home'); buildHome(); try { if (location.hash === '#stats') history.back(); } catch (e) { /* ignore */ } } }, '‹'),
@@ -906,13 +926,17 @@ function buildStats() {
       h('div', { class: 'gscore' }, h('small', null, 'WIN RATE'), h('b', { class: 'score' }, plays ? Math.round(100 * wins / plays) + '%' : '–'))),
     h('div', { class: 'tablewrap' }, h('table', { class: 'stats' },
       h('thead', null, h('tr', null, h('th', null, 'Game'), DIFFS.map(d => h('th', { class: 'd-' + d }, DNAME[d])))),
-      h('tbody', null, GAMES.map(g => h('tr', null,
+      h('tbody', null, GAMES.filter(g => !g.diffs).map(g => h('tr', null,
         h('td', null, h('strong', null, g.name)),
         DIFFS.map(d => {
           const r = peek(g.id, d);
           const wb = weeklyBest(g.id, d);
           return h('td', null, h('b', null, wb || '–'), h('small', null, r.plays ? r.wins + '/' + r.plays + ' won' + (r.best ? ' · all-time ' + r.best : '') : 'no plays'));
         })))))),
+    h('h3', { class: 'subh' }, 'Arcania (HPS)'),
+    h('div', { class: 'tablewrap' }, h('table', { class: 'stats' },
+      h('thead', null, h('tr', null, h('th', null, 'Mode'), h('th', { class: 'd-challenge' }, 'This week'), h('th', { class: 'd-challenge' }, 'All-time'))),
+      h('tbody', null, (() => { const r = peek('arcania', 'challenge'); return h('tr', null, h('td', null, h('strong', null, 'Arcania')), h('td', null, h('b', null, weeklyBest('arcania', 'challenge') || '–'), h('small', null, r.plays + ' runs')), h('td', null, h('b', null, r.best || '–'), h('small', null, r.round ? 'best question ' + r.round : 'no runs'))); })()))),
     h('p', { class: 'weekline left' }, 'Scores shown are this week\'s bests. They reset every Monday (' + untilReset() + ' left). All-time records and past weeks stay in your history.'),
     h('h3', { class: 'subh' }, 'Past weeks'), weeksList(),
     h('div', { class: 'resetrow' },
@@ -975,7 +999,7 @@ async function versionGate() {
 }
 
 function boot() {
-  if (GAMES.length !== 18) console.warn('Expected 18 games, found ' + GAMES.length);
+  if (GAMES.length !== 19) console.warn('Expected 19 games, found ' + GAMES.length);
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!cur) buildHome(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
@@ -1129,10 +1153,10 @@ async function syncNow() {
     mergeRemote(rd);
     (await rpc('my_week', {}, true) || []).forEach(r => {
       if (r.week !== m.wk.k) return;
-      const key = r.game + '|' + r.diff; m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
+      const key = r.game + '|' + (r.game === 'arcania' ? 'challenge' : r.diff); m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
     });
-    const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: p[1], score: m.wk.best[k], week: m.wk.k }; });
-    if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + e.diff] = e.score; }); }
+    const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: p[0] === 'arcania' ? 'brutal' : p[1], score: m.wk.best[k], week: m.wk.k }; });   /* Arcania's HPS travels as game 'arcania' + diff 'brutal' */
+    if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + (e.game === 'arcania' ? 'challenge' : e.diff)] = e.score; }); }
     await rpc('save_data', { p_data: Object.assign({}, rd && typeof rd === 'object' ? rd : {}, { v: Math.max(1, (rd && rd.v) || 1), stats: m.stats, weeks: m.weeks || [] }) }, true);
     c.last = Date.now(); syncState = 'idle'; save();
   } catch (e) { syncState = e.offline ? 'offline' : 'error'; cl().lastError = e.message; }
@@ -1154,12 +1178,14 @@ async function fetchBoard(board) {
 /* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
 const APP_DATE = '2026-12-11';
 const PATCH = {
-  title: 'Tips and fun facts before every game',
+  title: 'Arcania',
   items: [
-    'A 3 second card now shows a game tip or a fun fact before every game starts: a new game, Play again, or a different difficulty.',
-    'Over 70 tips written for each game and difficulty, and nearly 80 fun facts, many from Arcadia questions.',
-    'Your game timer only starts after the card is gone.',
-    'Version 2.4.'
+    'New mode: Arcania, right under Arcadia. One difficulty, Challenge. It is not the Challenge game.',
+    'It uses all the Arcadia questions, easiest first. Every question was rated by how hard it really is, so the climb from easy to brutal is gradual.',
+    'The multiplier starts at 1.0x and grows 0.1x every question. It never resets. Rare answers are multiplied too.',
+    'Clock: 30 s, 2 s less every 5 questions, never under 4 s. A wrong answer costs 4 s. The run ends when time runs out.',
+    'Your score is HPS (Highest Possible Score), with its own Arcania tab on the leaderboard.',
+    'Version 2.5.'
   ]
 };
 function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
@@ -1168,6 +1194,21 @@ function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[
    A line starting with @e / @d / @b only shows on Easy / Difficult / Brutal. */
 let INTRO_MS = 3000;
 const INTRO = {
+  arcania: {
+    tips: [
+      'The multiplier never resets: question 10 pays 1.9x, question 20 pays 2.9x. Keep the run alive.',
+      'A wrong answer costs 4 seconds, so a guess is cheap only when the clock is generous.',
+      'Rare answers are multiplied too. A 250 point answer on question 20 is worth 725.',
+      'The clock shrinks 2 seconds every 5 questions, down to 4 seconds. Answer fast early to stay calm later.',
+      'Questions get steadily harder. The easy ones at the start are free points, do not waste time on them.'
+    ],
+    facts: [
+      'Arcania uses every Arcadia question, 124 of them, and never asks the same one twice in a run.',
+      'Your Arcania score is called HPS, the Highest Possible Score, and it has its own leaderboard.',
+      'At question 60 your multiplier is 6.9x, but your clock is only 8 seconds.',
+      'If you answer all 124 questions, the run ends as cleared.'
+    ]
+  },
   arcadia: {
     tips: [
       'The rarer your answer, the more points it pays. Common answers are safe but small.',
@@ -1557,7 +1598,7 @@ function weeksList() {
     const top = Object.keys(w.best).map(k => { const p = k.split('|'); return { g: p[0], d: p[1], s: w.best[k] }; }).sort((a, b) => b.s - a.s).slice(0, 3);
     return h('div', { class: 'wk' }, h('strong', null, 'Week of ' + fmtDate(weekStartMs(w.k))),
       h('span', null, Object.keys(w.best).length + ' records'),
-      h('small', null, top.map(t => gameName(t.g) + ' ' + DNAME[t.d] + ' ' + t.s).join(' · ')));
+      h('small', null, top.map(t => gameName(t.g) + ' ' + (DNAME[t.d] || t.d) + ' ' + t.s).join(' · ')));
   }));
 }
 
@@ -1587,13 +1628,14 @@ function buildBoard() {
   else body = h('div', null,
     !signedIn() ? h('div', { class: 'bsign' }, h('span', null, 'Sign in to appear on the board.'), h('button', { class: 'btn small primary', onclick: () => { accMode = 'in'; openSettings('account'); } }, 'Sign in')) : null,
     h('div', { class: 'tablewrap' }, h('table', { class: 'stats board' },
+      boardTab === 'arcania' ? h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-challenge' }, 'HPS'))) :
       h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-easy' }, 'Easy'), h('th', { class: 'd-difficult' }, 'Difficult'), h('th', { class: 'd-brutal brut' }, boardTab === 'challenge' ? 'Brutal HPS' : 'Brutal'))),
       h('tbody', null, rows.length ? rows.map(r => h('tr', { class: me && r.username.toLowerCase() === me ? 'me' : '' },
         h('td', { class: 'rk' }, r.rank), h('td', null, h('strong', null, r.username)),
-        cell(r.easy, r.easy_game), cell(r.difficult, r.difficult_game), cell(r.brutal, r.brutal_game, true)))
-        : h('tr', null, h('td', { colspan: 5, class: 'empty' }, boardBusy ? 'Loading...' : 'No scores yet this week. Be the first.'))))),
+        boardTab === 'arcania' ? h('td', { class: 'hps' }, h('b', null, r.brutal), h('small', null, 'HPS')) : [cell(r.easy, r.easy_game), cell(r.difficult, r.difficult_game), cell(r.brutal, r.brutal_game, true)]))
+        : h('tr', null, h('td', { colspan: boardTab === 'arcania' ? 3 : 5, class: 'empty' }, boardBusy ? 'Loading...' : 'No scores yet this week. Be the first.'))))),
     h('p', { class: 'accnote bnote' }, boardMsg || (cache ? 'Updated ' + new Date(cache.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '')),
-    h('p', { class: 'accnote bnote' }, 'Ranked by best score. Easy counts half and Difficult three quarters of a Brutal score. Scores shown are real.'));
+    h('p', { class: 'accnote bnote' }, boardTab === 'arcania' ? 'Ranked by HPS (Highest Possible Score): your best Arcania run this week. Arcania scores are separate from every other game.' : 'Ranked by best score. Easy counts half and Difficult three quarters of a Brutal score. Scores shown are real.'));
   v.replaceChildren(
     h('header', { class: 'ghud' },
       h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => { showView('home'); buildHome(); try { if (location.hash === '#board') history.back(); } catch (e) { /* ignore */ } } }, '‹'),
@@ -1601,8 +1643,9 @@ function buildBoard() {
       h('button', { class: 'icon-btn', 'aria-label': 'Refresh', onclick: refreshBoard }, '↻')),
     h('div', { class: 'seg boardtabs' },
       h('button', { class: boardTab === 'hypox' ? 'on' : '', onclick: () => { boardTab = 'hypox'; buildBoard(); refreshBoard(); } }, 'Hypox'),
-      h('button', { class: 'chal' + (boardTab === 'challenge' ? ' on' : ''), onclick: () => { boardTab = 'challenge'; buildBoard(); refreshBoard(); } }, 'Challenge')),
-    h('p', { class: 'weekline' }, boardTab === 'hypox' ? 'Every game except Challenge' : 'Challenge only', ' · resets Monday · ', untilReset(), ' left'),
+      h('button', { class: 'chal' + (boardTab === 'challenge' ? ' on' : ''), onclick: () => { boardTab = 'challenge'; buildBoard(); refreshBoard(); } }, 'Challenge'),
+      h('button', { class: 'arcn' + (boardTab === 'arcania' ? ' on' : ''), onclick: () => { boardTab = 'arcania'; buildBoard(); refreshBoard(); } }, 'Arcania')),
+    h('p', { class: 'weekline' }, boardTab === 'hypox' ? 'Every game except Challenge and Arcania' : boardTab === 'arcania' ? 'Arcania only · HPS' : 'Challenge only', ' · resets Monday · ', untilReset(), ' left'),
     body);
 }
 
@@ -3530,6 +3573,173 @@ register({
     refill(); splash();
   }
 });
+
+/* ===================== ARCANIA (Arcadia with a rising multiplier) =====================
+   One difficulty: "Challenge". It reuses every Arcadia question and answer (Easy, Difficult and Brutal pools),
+   ordered by how hard each question really is. Scored as HPS (Highest Possible Score).
+   This is NOT the Challenge game (the multi-game endurance run). Its id is 'arcania', its only difficulty key is 'challenge'. */
+
+/* Intrinsic difficulty of every Arcadia question, 1 (easiest) to 10 (hardest).
+   Easy pool 1.0 to 4.2, Difficult pool 4.2 to 7.0, Brutal pool 7.0 to 9.8. Rated by how familiar the topic is,
+   how much general knowledge it needs, and how deep the answer list goes before the rare answers appear. */
+const ARCANIA_LEVEL = {
+  /* Easy pool */
+  'Name a fruit': 1.0, 'Name a colour': 1.0, 'Name an animal': 1.2, 'Name a vegetable': 1.4, 'Name a sport': 1.5,
+  'Name a US state': 1.6, 'Name a planet or dwarf planet': 1.7, 'Name a musical instrument': 1.8, 'Name a fast-food chain': 1.8,
+  'Name an ocean or sea': 1.8, 'Name a Disney or Pixar movie': 1.8, 'Name a bird': 2.0, 'Name a pizza topping': 2.0,
+  'Name a car brand': 2.0, 'Name a dog breed': 2.0, 'Name a social media or messaging app': 2.0, 'Name a smartphone brand': 2.0,
+  'Name a movie': 2.2, 'Name a wild animal found in Africa': 2.2, 'Name a country in Europe': 2.4, 'Name a superhero': 2.4,
+  'Name a famous singer or band': 2.4, 'Name a board game or card game': 2.5, 'Name a country in Asia': 2.6,
+  'Name a sea creature': 2.6, 'Name a candy or chocolate brand': 2.6, 'Name a cartoon series': 2.6, 'Name a video game': 2.6,
+  'Name a Disney princess or main heroine': 2.6, 'Name a currency': 2.8, 'Name a famous footballer': 2.8,
+  'Name a famous rapper': 3.0, 'Name a capital city': 3.0, 'Name a character from Harry Potter': 3.0,
+  'Name a TV show from the 2010s': 3.0, 'Name an anime': 3.0, 'Name a Greek letter': 3.2,
+  'Name a movie where the main character is a child or teenager': 3.2, 'Name a Pokemon': 3.4, 'Name a meme': 3.4,
+  'Name a country in South America': 3.4, 'Name a science concept': 3.6,
+  'Name a country in North or Central America or the Caribbean': 3.8, 'Name a country in Oceania': 4.2,
+  /* Difficult pool */
+  'Name a personal value': 4.2, 'Name an anime genre': 4.2, 'Name a type of cheese': 4.4, 'Name a type of pasta': 4.4,
+  'Name an Olympic sport': 4.4, 'Name a language': 4.4, 'Name a sitcom or comedy TV show': 4.6, 'Name a famous landmark or wonder': 4.6,
+  'Name a Disney villain': 4.6, 'Name a Marvel character': 4.6, 'Name a DC Comics character': 4.8, 'Name a Nintendo or Mario character': 4.8,
+  'Name a style of dance': 4.8, 'Name a Filipino dish, snack or drink': 4.8, 'Name an island country': 5.0, 'Name a country in Africa': 5.0,
+  'Name a style or genre of music': 5.0, 'Name a US president': 5.0, 'Name a province of the Philippines': 5.2,
+  'Name an insect or arachnid': 5.2, 'Name an animal native to Australia': 5.2, 'Name a mythical creature': 5.2,
+  'Name a martial art or combat sport': 5.2, 'Name a mountain or mountain range': 5.4, 'Name a river': 5.4,
+  'Name a programming language': 5.4, 'Name a Studio Ghibli film': 5.4, 'Name a character from One Piece': 5.6,
+  'Name a character from Naruto': 5.6, 'Name a famous painter': 5.6, 'Name a famous scientist': 5.6,
+  'Name a classical or famous composer': 5.8, 'Name a famous explorer': 5.8, 'Name a fictional detective': 5.8,
+  'Name a gemstone or mineral': 5.8, 'Name a bone in the human body': 6.0, 'Name a Shakespeare play': 6.0,
+  'Name a Greek god, goddess or Titan': 6.2, 'Name a chemical element': 6.2, 'Name a type of cloud': 6.6,
+  'Name a Roman emperor': 6.8, 'Name a constellation': 7.0,
+  /* Brutal pool */
+  'Name a type of tea': 7.0, 'Name a coffee drink': 7.0, 'Name a cocktail': 7.2, 'Name an English or British monarch': 7.2,
+  'Name a spice or herb': 7.3, 'Name an ancient civilization or empire': 7.4, 'Name a volcano': 7.5, 'Name a Beatles song': 7.6,
+  'Name a person or character from Philippine history and literature': 7.6, 'Name an extinct animal': 7.6, 'Name a type of dinosaur': 7.6,
+  'Name a type of knot': 7.8, 'Name an anime released before the year 2000': 7.8, 'Name a poet': 8.0, 'Name a Shakespeare character': 8.0,
+  'Name a famous battle': 8.0, 'Name a psychological effect': 8.2, 'Name a venomous snake': 8.2, 'Name a Greek philosopher': 8.4,
+  'Name a mathematician': 8.4, 'Name a cognitive illusion': 8.4, 'Name a Norse god or goddess': 8.5, 'Name an Egyptian deity': 8.6,
+  'Name a capital city in Africa': 8.6, 'Name a geological period': 8.8, 'Name an opera by Verdi': 8.8, 'Name a major arcana tarot card': 8.8,
+  'Name a novel by Charles Dickens': 8.9, 'Name a paradox': 9.0, 'Name a chess opening or defence': 9.0, 'Name a degree of a polynomial': 9.0,
+  'Name a mathematical theory': 9.2, 'Name a mineral on the Mohs hardness scale': 9.2, 'Name a moon of Jupiter': 9.3,
+  'Name a bone of the foot': 9.5, 'Name a moon of Saturn': 9.6, 'Name a moon of Uranus': 9.7, 'Name a bone of the wrist (carpal)': 9.8
+};
+const ARCANIA_FALLBACK = { easy: 3, difficult: 5.5, brutal: 8.5 };
+const ARCANIA_TIERS = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Extremely Rare', 'Secret'];
+
+/* Pure helpers (also used by the tests). */
+const arcaniaMult = n => (10 + (n - 1)) / 10;                              /* 1.0 for question 1, +0.1 each question */
+const arcaniaPoints = (base, n) => Math.round(base * (10 + (n - 1)) / 10);  /* base rarity points x multiplier */
+const arcaniaTime = n => Math.max(4, 30 - 2 * Math.floor((n - 1) / 5));     /* 30 s, 2 s less every 5 questions, never under 4 s */
+const arcaniaTarget = n => Math.min(10, 1 + 0.2 * (n - 1));                 /* the level we aim for at question n */
+function arcaniaStage(level) { return level < 4.3 ? 'Easy' : level < 7 ? 'Difficult' : 'Brutal'; }
+function arcaniaPool() {
+  const out = [];
+  ['easy', 'difficult', 'brutal'].forEach(d => arcBuild(d).forEach(q => {
+    const lv = ARCANIA_LEVEL[q.q] != null ? ARCANIA_LEVEL[q.q] : ARCANIA_FALLBACK[d];
+    out.push(Object.assign({}, q, { pool: d, level: lv }));
+  }));
+  return out;
+}
+/* Picks the next question from the unused ones: weighted towards the target level, so the climb is smooth, never a jump. */
+function arcaniaPick(left, n, rnd) {
+  const t = arcaniaTarget(n);
+  const w = left.map(q => Math.exp(-Math.pow((q.level - t) / (q.level > t ? 0.7 : 1.6), 2)));   /* harder than the target: strict. easier: forgiving, so leftovers do not pile up at the end */
+  const sum = w.reduce((a, b) => a + b, 0);
+  if (!(sum > 1e-9)) { return left.reduce((b, q) => Math.abs(q.level - t) < Math.abs(b.level - t) ? q : b, left[0]); }
+  let r = (rnd ? rnd() : Math.random()) * sum;
+  for (let i = 0; i < left.length; i++) { r -= w[i]; if (r <= 0) return left[i]; }
+  return left[left.length - 1];
+}
+
+register({
+  id: 'arcania', name: 'Arcania', cat: 'main', diffs: ['challenge'], icon: 'arcania',
+  blurb: 'Arcadia, but every question is worth more than the last. Scored as HPS.',
+  rules: {
+    challenge: 'Same prompts as Arcadia, from easy to brutal. The multiplier starts at 1.0x and rises 0.1x every question, and never resets. 30 s per question, 2 s less every 5 (never under 4 s). A wrong answer costs 4 s. The run ends when time runs out. Your score is your HPS.'
+  },
+  start(ctx) {
+    const pool = arcaniaPool(), usedBy = {};
+    let left = pool.slice(), n = 0, total = 0, q = null, tm = null, done = 0, locked = false, hold = null;
+    const nEl = h('b', null, '1'), tEl = h('b', null, '30'), sEl = h('b', null, '0');
+    const hud = h('div', { class: 'qhud' }, h('div', null, h('span', null, 'Question'), nEl), h('div', { class: 'tl' }, h('span', null, 'Time'), tEl), h('div', null, h('span', null, 'HPS'), sEl));
+    const mEl = h('b', null, 'x1.0'), stEl = h('b', null, 'Easy'), lvEl = h('i', null, '');
+    const meta = h('div', { class: 'amhud' },
+      h('div', { class: 'amode' }, h('span', null, 'Mode'), h('b', null, 'ARCANIA')),
+      h('div', { class: 'amult' }, h('span', null, 'Multiplier'), mEl),
+      h('div', { class: 'astage' }, h('span', null, 'Stage'), h('b', null, stEl, lvEl)));
+    const bar = barEl();
+    const cat = h('div', { class: 'qcat' }), qt = h('div', { class: 'qtext' }), sub = h('div', { class: 'qsub' });
+    const card = h('div', { class: 'qcard' }, cat, qt, sub);
+    const legend = h('div', { class: 'tiers' }, ...ARC_TIERS.slice(1, 6).map((t, i) => h('span', { class: 'tier t' + (i + 1) }, t.name + ' ' + t.pts)));
+    const input = h('input', { class: 'ainput', type: 'text', placeholder: 'Your answer', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'send', 'aria-label': 'Your answer' });
+    const go = h('button', { class: 'btn primary', onclick: submit }, 'Submit');
+    const feed = h('div', { class: 'feed' }), log = h('div', { class: 'alog' });
+    const row = h('div', { class: 'arow' }, input, go);
+    const nextBtn = h('button', { class: 'btn primary wide', onclick: () => { if (ctx.over || !locked || hold === null) return; nextQ(); } }, 'Next Question');
+    ctx.root.append(hud, meta, bar, card, legend, row, feed, log);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+
+    function nextQ() {
+      if (!left.length) return finish(true);
+      n++; locked = false; hold = null; row.replaceChildren(input, go);
+      q = arcaniaPick(left, n); left.splice(left.indexOf(q), 1);
+      nEl.textContent = n; mEl.textContent = 'x' + arcaniaMult(n).toFixed(1);
+      stEl.textContent = arcaniaStage(q.level); lvEl.textContent = ' · Lv ' + q.level.toFixed(1);
+      stEl.parentNode.parentNode.className = 'astage s-' + arcaniaStage(q.level).toLowerCase();
+      cat.textContent = q.cat; qt.textContent = q.q;
+      sub.textContent = 'Max ' + arcaniaTime(n) + ' s on this question · answers pay x' + arcaniaMult(n).toFixed(1);
+      feed.textContent = ''; feed.className = 'feed';
+      input.value = ''; input.disabled = false; go.disabled = false;
+      if (tm) tm.stop();
+      tm = ctx.timer(arcaniaTime(n), bar, timeUp);
+      tickText();
+      try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    function tickText() {
+      if (ctx.over || ctx.dead) return;
+      const l = hold !== null ? hold : tm.left(); tEl.textContent = l.toFixed(1); tEl.classList.toggle('low', l < 5);
+      ctx.later(tickText, 100);
+    }
+    function addLog(a, pts) {
+      log.prepend(h('div', { class: 'rh hit' }, h('em', null, a.name), h('span', { class: 'tier t' + a.tier }, ARC_TIERS[a.tier].name), h('b', null, '+' + pts)));
+      while (log.children.length > 6) log.lastChild.remove();
+    }
+    function bad(msg) { feed.textContent = msg; feed.className = 'feed bad'; input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); sfx.bad(); input.select(); }
+    function submit() {
+      if (ctx.over || locked || !q) return;
+      const txt = input.value.trim(); if (!txt) return;
+      const id = matchAnswer(txt, q.keys);
+      if (id === null) { if (tm) tm.penalize(4); return bad('"' + txt + '" is not an answer here. -4 s. Try again.'); }
+      const us = usedBy[n] || (usedBy[n] = new Set());
+      if (us.has(id)) return bad('You already used ' + q.answers[id].name + '. Try another.');
+      locked = true; us.add(id);
+      const a = q.answers[id], pts = arcaniaPoints(a.pts, n);
+      total += pts; done++;
+      ctx.setScore(total); sEl.textContent = total;
+      feed.textContent = a.name + ' · ' + ARC_TIERS[a.tier].name + ' · ' + a.pts + ' x ' + arcaniaMult(n).toFixed(1) + ' = +' + pts; feed.className = 'feed ok';
+      addLog(a, pts);
+      a.tier >= 4 ? sfx.win() : sfx.tap();
+      if (tm) tm.stop();
+      input.disabled = true; go.disabled = true;
+      hold = tm.left();
+      if (!left.length) { return ctx.later(() => finish(true), 900); }
+      row.replaceChildren(nextBtn); try { nextBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    function finish(cleared) {
+      if (ctx.over) return;
+      locked = true; input.disabled = true; go.disabled = true; if (tm) tm.stop();
+      const reached = n, prev = peek('arcania', 'challenge').best;
+      const rb = noteRound('arcania', 'challenge', reached);
+      ctx.end({ win: cleared || done >= 10, score: total, scoreLabel: 'HPS · Highest Possible Score',
+        title: cleared ? 'Arcania cleared' : 'Time is up',
+        detail: (cleared ? 'You answered every question. ' : '') + 'Questions reached: ' + reached + (rb.isBest ? ' (new record)' : ' · record ' + rb.best) + '. Final multiplier x' + arcaniaMult(Math.max(1, reached)).toFixed(1) + '. Personal best HPS ' + Math.max(prev, total) + '.' });
+    }
+    function timeUp() { finish(false); }
+    nextQ();
+  }
+});
+/* Sit Arcania right after Arcadia on the home screen. */
+(() => { const a = GAMES.find(x => x.id === 'arcania'), b = GAMES.find(x => x.id === 'arcadia'); if (a && b) { GAMES.splice(GAMES.indexOf(a), 1); GAMES.splice(GAMES.indexOf(b) + 1, 0, a); } })();
 
 'use strict';
 /* The page paints its loading screen first; the app code runs right after (see build.py). */
