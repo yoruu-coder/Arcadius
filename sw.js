@@ -1,6 +1,6 @@
 /* Arcadius service worker: caches the whole app on first visit, then serves it with no network.
    Bump VERSION whenever any app file changes so installed copies refresh. */
-const VERSION = 'arcadius-v21';
+const VERSION = 'arcadius-v22';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => fetch(new Request(f, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting()));
