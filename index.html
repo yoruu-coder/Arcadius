@@ -497,6 +497,23 @@ button.setrow:active { transform: scale(.985); }
 .profbody .stats th, .profbody .stats td { padding: 7px 4px; text-align: center; overflow-wrap: anywhere; }
 .profbody .stats th:first-child, .profbody .stats td:first-child { text-align: left; width: 34%; }
 .profbody .tablewrap { overflow-x: visible; }
+/* Arcania heartbeat glow + readable leaderboard names + previous patch notes */
+.plink { color: var(--fg) !important; }
+@property --ah { syntax: '<number>'; inherits: true; initial-value: 140; }
+.amglow { --ah: 140; --ap: 3.4s; position: fixed; inset: 0; pointer-events: none; z-index: 40; transition: --ah 2.4s ease;
+  box-shadow: inset 0 0 70px 6px hsl(var(--ah) 90% 45% / .5), inset 0 0 160px 20px hsl(var(--ah) 90% 45% / .22);
+  animation: amBeat var(--ap) ease-in-out infinite; }
+@keyframes amBeat {
+  0%, 100% { box-shadow: inset 0 0 70px 6px hsl(var(--ah) 90% 45% / .5), inset 0 0 160px 20px hsl(var(--ah) 90% 45% / .22); }
+  14% { box-shadow: inset 0 0 90px 12px hsl(var(--ah) 100% 66% / .85), inset 0 0 190px 30px hsl(var(--ah) 100% 62% / .38); }
+  28% { box-shadow: inset 0 0 70px 6px hsl(var(--ah) 90% 45% / .5), inset 0 0 160px 20px hsl(var(--ah) 90% 45% / .22); }
+  42% { box-shadow: inset 0 0 82px 9px hsl(var(--ah) 100% 62% / .7), inset 0 0 175px 24px hsl(var(--ah) 100% 58% / .3); }
+  60% { box-shadow: inset 0 0 70px 6px hsl(var(--ah) 90% 45% / .5), inset 0 0 160px 20px hsl(var(--ah) 90% 45% / .22); }
+}
+@media (prefers-reduced-motion: reduce) { .amglow { animation: none; transition: none; } }
+.notes .btn.wide { margin-top: 14px; width: 100%; }
+.notes.old { display: flex; flex-direction: column; gap: 18px; }
+.oldp { border-top: 1px solid var(--line); padding-top: 12px; } .oldp:first-child { border-top: 0; padding-top: 0; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -604,8 +621,8 @@ const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padSt
 const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
-const APP_VERSION = '2.5';
-const APP_BUILD = 24;
+const APP_VERSION = '2.6';
+const APP_BUILD = 25;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -1230,16 +1247,46 @@ async function fetchBoard(board) {
   return rows || [];
 }
 
-/* Patch notes for the CURRENT build only. Replace this block with each new patch. APP_DATE is stamped by build.py. */
+/* Patch notes. PATCH = the CURRENT build only (shown on the Patch Notes page). APP_DATE is stamped by build.py.
+   On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
 const APP_DATE = '2026-12-12';
 const PATCH = {
-  title: 'New questions and player profiles',
+  title: 'Arcania glow and patch history',
   items: [
-    '12 new Arcadia questions (also in Arcania). Easy: breakfast food, school supply, type of footwear, farm animal. Difficult: Japanese, Chinese and French dishes, architectural style. Brutal: mathematical constant, ancient writing system, philosophical school, gemstone cut.',
-    'Tap a player name on the leaderboard to see their profile: this week, all-time bests per game, Arcania HPS and their past weeks.',
-    'Version 2.5, build 24.'
+    'Arcania now glows around the edge of the screen: green on Easy questions, slowly turning orange on Difficult ones, then red on Brutal ones.',
+    'The glow pulses like a heartbeat: slow in green, faster in orange, fastest in red. It is switched off if your device asks for reduced motion.',
+    'Patch Notes now has a Previous Patch Notes button with every earlier update.',
+    'Player names on the leaderboard are easier to read.',
+    'Version 2.6, build 25.'
   ]
 };
+const PATCH_HISTORY = [
+  { build: 24, version: '2.5', date: '2026-12-12', title: 'New questions and player profiles', items: [
+    '12 new Arcadia questions (also in Arcania). Easy: breakfast food, school supply, type of footwear, farm animal. Difficult: Japanese, Chinese and French dishes, architectural style. Brutal: mathematical constant, ancient writing system, philosophical school, gemstone cut.',
+    'Tap a player name on the leaderboard to see their profile: this week, all-time bests per game, Arcania HPS and their past weeks.'] },
+  { build: 23, version: '2.5', date: '2026-12-11', title: 'Arcania analytics', items: [
+    'When an Arcania run ends, a short analyzing screen leads to an analytics panel.',
+    'It shows your HPS and personal best, accuracy, time lost to wrong answers, answer times, your rarest and best answers, a rarity mix, points per stage and every answer you gave.'] },
+  { build: 22, version: '2.5', date: '2026-12-11', title: 'Arcania is locked', items: [
+    'Arcania now starts Locked. How to open it is for you to find out.',
+    'Once unlocked it stays unlocked.'] },
+  { build: 21, version: '2.5', date: '2026-12-11', title: 'Arcania', items: [
+    'New mode: Arcania, one difficulty called Challenge, scored as HPS with its own leaderboard tab.',
+    'All Arcadia questions, easiest first. The multiplier starts at 1.0x and grows 0.1x each question. The clock starts at 30 s, loses 2 s every 5 questions (never under 4 s), and a wrong answer costs 4 s.'] },
+  { build: 20, version: '2.4', date: '2026-12-11', title: 'Tips and fun facts before every game', items: [
+    'A 3 second card shows a game tip or a fun fact before every game starts.',
+    'Over 70 tips and nearly 80 fun facts. The timer only starts after the card is gone.'] },
+  { build: 19, version: '2.3', date: '2026-12-10', title: 'Three new Arcadia questions', items: [
+    'New Arcadia questions: Name a meme (Easy), Name an anime genre (Difficult), Name a paradox (Brutal).'] },
+  { build: 17, version: '2.3', date: '2026-12-09', title: 'Update check and Patch Notes', items: [
+    'The loading screen now checks for a newer version and updates the app by itself.',
+    'New Patch Notes page in Settings.'] },
+  { build: 16, version: '2.3', date: '2026-12-08', title: 'Accounts, leaderboards and more', items: [
+    'Accounts and the weekly Hypox and Challenge leaderboards, with Settings, Credits, a privacy policy and a loading screen.',
+    'Country Challenge got new vector flags, including the updated Syria, Honduras and Kyrgyzstan.',
+    'Wordle is now Wordie and Perceptle is now Perceptee.',
+    'Arcadia: a wrong answer now costs 4 seconds, new psychological effect and cognitive illusion questions, and a silver Secret label for Secret answers.'] }
+];
 function fmtLong(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
 
 /* Pre-game cards: one tip or fun fact shows for 3 seconds before each game starts.
@@ -1547,9 +1594,9 @@ let setPage = 'main';
 function openSettings(page) {
   setPage = page || 'main';
   const s = $('#sheet');
-  const titles = { main: 'Settings', account: 'Account', privacy: 'Privacy policy', credits: 'Credits', notes: 'Patch Notes' };
+  const titles = { main: 'Settings', account: 'Account', privacy: 'Privacy policy', credits: 'Credits', notes: 'Patch Notes', oldnotes: 'Previous Patch Notes' };
   const head = h('div', { class: 'phead' },
-    setPage !== 'main' ? h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => openSettings('main') }, '‹') : h('span', { class: 'ico big', html: icon('settings') }),
+    setPage !== 'main' ? h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => openSettings(setPage === 'oldnotes' ? 'notes' : 'main') }, '‹') : h('span', { class: 'ico big', html: icon('settings') }),
     h('div', null, h('h2', null, titles[setPage])),
     h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: closeSheet }, '×'));
   let body;
@@ -1557,6 +1604,7 @@ function openSettings(page) {
   else if (setPage === 'account') body = accountPage();
   else if (setPage === 'privacy') body = privacyPage();
   else if (setPage === 'notes') body = notesPage();
+  else if (setPage === 'oldnotes') body = oldNotesPage();
   else body = creditsPage();
   s.replaceChildren(h('div', { class: 'backdrop', onclick: closeSheet }), h('div', { class: 'panel', role: 'dialog', 'aria-label': titles[setPage] }, head, body));
   s.hidden = false;
@@ -1580,7 +1628,13 @@ function settingsMain() {
 function notesPage() {
   return h('div', { class: 'notes' },
     h('div', { class: 'nh' }, h('small', null, 'BUILD ' + APP_BUILD), h('strong', null, PATCH.title), h('span', null, 'Last updated ' + fmtLong(APP_DATE))),
-    h('ul', null, PATCH.items.map(t => h('li', null, t))));
+    h('ul', null, PATCH.items.map(t => h('li', null, t))),
+    h('button', { class: 'btn wide', onclick: () => openSettings('oldnotes') }, 'Previous Patch Notes'));
+}
+function oldNotesPage() {
+  return h('div', { class: 'notes old' }, PATCH_HISTORY.map(p => h('section', { class: 'oldp' },
+    h('div', { class: 'nh' }, h('small', null, 'BUILD ' + p.build + ' · VERSION ' + p.version), h('strong', null, p.title), h('span', null, fmtLong(p.date))),
+    h('ul', null, p.items.map(t => h('li', null, t))))));
 }
 function creditsPage() {
   return h('div', { class: 'credits' },
@@ -3742,6 +3796,13 @@ const arcaniaPoints = (base, n) => Math.round(base * (10 + (n - 1)) / 10);  /* b
 const arcaniaTime = n => Math.max(4, 30 - 2 * Math.floor((n - 1) / 5));     /* 30 s, 2 s less every 5 questions, never under 4 s */
 const arcaniaTarget = n => Math.min(10, 1 + 0.2 * (n - 1));                 /* the level we aim for at question n */
 function arcaniaStage(level) { return level < 4.3 ? 'Easy' : level < 7 ? 'Difficult' : 'Brutal'; }
+/* Glow colour (hue) and heartbeat period for a question level. Green up to 3, blends to orange by 5.5, blends to red by 8. */
+function arcaniaGlow(level) {
+  const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+  const hue = level <= 3 ? 140 : level <= 5.5 ? lerp(140, 30, (level - 3) / 2.5) : lerp(30, 0, (level - 5.5) / 2.5);
+  const period = level <= 3 ? 3.4 : level <= 5.5 ? lerp(3.4, 2.0, (level - 3) / 2.5) : lerp(2.0, 0.85, (level - 5.5) / 2.5);
+  return { hue: Math.round(hue), period: +period.toFixed(2) };
+}
 function arcaniaPool() {
   const out = [];
   ['easy', 'difficult', 'brutal'].forEach(d => arcBuild(d).forEach(q => {
@@ -3786,6 +3847,9 @@ register({
       h('div', { class: 'amode' }, h('span', null, 'Mode'), h('b', null, 'ARCANIA')),
       h('div', { class: 'amult' }, h('span', null, 'Multiplier'), mEl),
       h('div', { class: 'astage' }, h('span', null, 'Stage'), h('b', null, stEl, lvEl)));
+    /* Heartbeat glow around the screen edge: green (Easy) -> orange (Difficult) -> red (Brutal), faster as it gets harder. */
+    const glow = h('div', { class: 'amglow', 'aria-hidden': 'true' });
+    document.body.appendChild(glow); ctx.off.push(() => glow.remove());
     const bar = barEl();
     const cat = h('div', { class: 'qcat' }), qt = h('div', { class: 'qtext' }), sub = h('div', { class: 'qsub' });
     const card = h('div', { class: 'qcard' }, cat, qt, sub);
@@ -3803,6 +3867,7 @@ register({
       n++; locked = false; hold = null; row.replaceChildren(input, go);
       q = arcaniaPick(left, n); left.splice(left.indexOf(q), 1);
       nEl.textContent = n; mEl.textContent = 'x' + arcaniaMult(n).toFixed(1);
+      const gl = arcaniaGlow(q.level); glow.style.setProperty('--ah', gl.hue); glow.style.setProperty('--ap', gl.period + 's');
       stEl.textContent = arcaniaStage(q.level); lvEl.textContent = ' · Lv ' + q.level.toFixed(1);
       stEl.parentNode.parentNode.className = 'astage s-' + arcaniaStage(q.level).toLowerCase();
       cat.textContent = q.cat; qt.textContent = q.q;
@@ -3848,7 +3913,7 @@ register({
     }
     function finish(cleared) {
       if (ctx.over) return;
-      locked = true; input.disabled = true; go.disabled = true; if (tm) tm.stop();
+      locked = true; input.disabled = true; go.disabled = true; if (tm) tm.stop(); glow.remove();
       const reached = n, prev = peek('arcania', 'challenge').best;
       const rb = noteRound('arcania', 'challenge', reached);
       ctx.root.replaceChildren(h('div', { class: 'analyzing' }, h('div', { class: 'spin' }), h('strong', null, 'Analyzing your answers'), h('small', null, 'Crunching ' + runLog.length + ' answer' + (runLog.length === 1 ? '' : 's') + '...')));
