@@ -46,7 +46,7 @@ small { color: var(--mute); }
 .cap { text-align: center; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .rule { color: var(--mute); font-size: .88rem; margin: 2px 2px 14px; }
 .bar { height: 8px; border-radius: 99px; background: var(--bg3); overflow: hidden; }
-.bar i { display: block; height: 100%; width: calc(var(--p, 1) * 100%); background: var(--mint); border-radius: 99px; }
+.bar i { display: block; height: 100%; width: 100%; transform: scaleX(var(--p, 1)); transform-origin: left center; will-change: transform; background: var(--mint); border-radius: 99px; }
 .bar.low i { background: var(--bad); }
 .pips { display: inline-flex; gap: 5px; }
 .pips i { width: 14px; height: 14px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--line); }
@@ -84,7 +84,7 @@ small { color: var(--mute); }
 
 /* ---------- difficulty sheet ---------- */
 #sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
-#sheet .backdrop { position: absolute; inset: 0; background: rgba(2, 8, 5, .72); backdrop-filter: blur(3px); animation: fade .2s both; }
+#sheet .backdrop { position: absolute; inset: 0; background: rgba(2, 8, 5, .8); animation: fade .2s both; }
 #sheet .panel { position: relative; width: min(100%, 560px); max-height: 92vh; overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 26px 26px 0 0; padding: 18px 16px max(20px, env(safe-area-inset-bottom, 0px)); animation: rise .25s cubic-bezier(.2, .9, .3, 1) both; }
 @media (min-width: 640px) { #sheet { align-items: center; } #sheet .panel { border-radius: 26px; } }
 .phead { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
@@ -109,7 +109,7 @@ small { color: var(--mute); }
 .gscore small { display: block; font-size: .64rem; letter-spacing: .12em; }
 .score { font-size: 1.5rem; color: var(--mint); font-variant-numeric: tabular-nums; }
 .arena { position: relative; min-width: 0; }
-.result { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(3, 9, 6, .82); backdrop-filter: blur(4px); animation: fade .25s both; }
+.result { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(3, 9, 6, .9); animation: fade .25s both; }
 .rcard { width: min(100%, 400px); background: var(--bg2); border: 1px solid var(--line); border-radius: 28px; padding: 26px 20px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; animation: pop .35s cubic-bezier(.2, .9, .3, 1.3) both; }
 .rtitle { font-size: 1.3rem; font-weight: 800; } .rtitle.win { color: var(--mint); } .rtitle.lose { color: var(--warn); }
 .rscore { font-size: 3.4rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -501,19 +501,14 @@ button.setrow:active { transform: scale(.985); }
 .plink { color: var(--fg) !important; }
 @property --ah { syntax: '<number>'; inherits: true; initial-value: 140; }
 .amglow { --ah: 140; --ap: 3.4s; position: fixed; inset: 0; pointer-events: none; z-index: 40; transition: --ah 2.4s ease;
-  box-shadow: inset 0 0 26px 1px hsl(var(--ah) 90% 45% / .38), inset 0 0 64px 2px hsl(var(--ah) 90% 45% / .12);
-  animation: amBeat var(--ap) ease-in-out infinite; }
-@keyframes amBeat {
-  0%, 100% { box-shadow: inset 0 0 26px 1px hsl(var(--ah) 90% 45% / .38), inset 0 0 64px 2px hsl(var(--ah) 90% 45% / .12); }
-  14% { box-shadow: inset 0 0 36px 3px hsl(var(--ah) 100% 62% / .6), inset 0 0 80px 5px hsl(var(--ah) 100% 60% / .2); }
-  28% { box-shadow: inset 0 0 26px 1px hsl(var(--ah) 90% 45% / .38), inset 0 0 64px 2px hsl(var(--ah) 90% 45% / .12); }
-  42% { box-shadow: inset 0 0 30px 2px hsl(var(--ah) 100% 58% / .5), inset 0 0 70px 3px hsl(var(--ah) 100% 56% / .16); }
-  60% { box-shadow: inset 0 0 26px 1px hsl(var(--ah) 90% 45% / .38), inset 0 0 64px 2px hsl(var(--ah) 90% 45% / .12); }
-}
+  background: radial-gradient(ellipse at center, transparent 62%, hsl(var(--ah) 90% 48% / .34) 88%, hsl(var(--ah) 95% 55% / .62) 100%);
+  opacity: .8; will-change: opacity; animation: amBeat var(--ap) ease-in-out infinite; }
+@keyframes amBeat { 0%, 100% { opacity: .62; } 14% { opacity: 1; } 28% { opacity: .66; } 42% { opacity: .88; } 60% { opacity: .62; } }
 @media (prefers-reduced-motion: reduce) { .amglow { animation: none; transition: none; } }
 .notes .btn.wide { margin-top: 14px; width: 100%; }
 .notes.old { display: flex; flex-direction: column; gap: 18px; }
 .oldp { border-top: 1px solid var(--line); padding-top: 12px; } .oldp:first-child { border-top: 0; padding-top: 0; }
+.rbest.all { font-size: .8rem; opacity: .85; } .rbest.all.on { color: var(--mint); opacity: 1; font-weight: 700; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -603,7 +598,9 @@ const typoAllowance = len => len <= 4 ? 0 : len <= 7 ? 1 : len <= 12 ? 2 : 3;
    Exact match wins. A typo match only counts when it is within the allowance AND one id is clearly the closest. */
 function matchAnswer(text, keys) {
   const t = normAns(text); if (t.length < 1) return null;
-  const exact = new Set(keys.filter(x => x.k === t).map(x => x.id));
+  if (!keys._ix) { const ix = new Map(); keys.forEach(x => { if (!ix.has(x.k)) ix.set(x.k, new Set()); ix.get(x.k).add(x.id); }); Object.defineProperty(keys, '_ix', { value: ix }); }
+  const exact = keys._ix.get(t) || new Set();
+  if (exact.has(-1)) return null;                        /* a removed answer: never accept it, never typo-match it to another */
   if (exact.size === 1) return [...exact][0];
   if (exact.size > 1) return null;
   const allow = typoAllowance(t.length); if (!allow) return null;
@@ -615,14 +612,14 @@ function matchAnswer(text, keys) {
     if (dd > lim) continue;
     if (dd < best) { best = dd; ids = new Set([x.id]); } else if (dd === best) ids.add(x.id);
   }
-  return ids.size === 1 ? [...ids][0] : null;
+  if (ids.size !== 1) return null; const only = [...ids][0]; return only === -1 ? null : only;
 }
 const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.6';
-const APP_BUILD = 26;
+const APP_BUILD = 27;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -640,12 +637,14 @@ function record(g, d, score, win) {
   const s = load().stats;
   s[g] = s[g] || {};
   const r = s[g][d] = s[g][d] || { plays: 0, wins: 0, best: 0, total: 0, last: 0 };
+  const wBefore = weeklyBest(g, d);                       /* this week's best before this play: the high score resets every Monday */
   r.plays++; if (win) r.wins++; r.total += score; r.last = score;
-  const isBest = score > r.best && score > 0;
-  if (isBest) r.best = score;
+  const isAllTime = score > r.best && score > 0;
+  if (isAllTime) r.best = score;                          /* all-time best never resets */
+  const isBest = score > wBefore && score > 0;
   save();
   if (score > 0) noteWeekly(g, d, score);
-  return { isBest, rec: r };
+  return { isBest, isAllTime, prev: wBefore, rec: r };
 }
 /* Endless games also keep the furthest round ever reached. */
 function noteRound(g, d, round) {
@@ -802,10 +801,13 @@ function timerFor(ctx) {
     const tick = () => {
       if (stopped || ctx.dead) return;
       const left = api.left();
-      if (bar) bar.style.setProperty('--p', left / sec);
-      if (bar) bar.classList.toggle('low', left / sec < 0.25);
+      if (bar) {
+        const p = Math.round(left / sec * 400) / 400;   /* about 400 steps: no visible change, far fewer style updates */
+        if (p !== api.lastP) { api.lastP = p; bar.style.setProperty('--p', p); }
+        const low = left / sec < 0.25; if (low !== api.lastLow) { api.lastLow = low; bar.classList.toggle('low', low); }
+      }
       if (left <= 0) { stopped = true; if (!ctx.over) onEnd(); return; }
-      id = requestAnimationFrame(tick); ctx.raf.push(id);
+      id = requestAnimationFrame(tick); ctx.raf.push(id); if (ctx.raf.length > 12) ctx.raf.splice(0, ctx.raf.length - 12);
     };
     id = requestAnimationFrame(tick); ctx.raf.push(id);
     return api;
@@ -853,7 +855,7 @@ function play(g, diff) {
       ctx.over = true;
       const score = Math.max(0, Math.round(r.score != null ? r.score : ctx.score));
       ctx.setScore(score);
-      const before = peek(g.id, diff).best, res = record(g.id, diff, score, !!r.win); res.prev = before;
+      const res = record(g.id, diff, score, !!r.win);
       if (r.win) sfx.win(); else sfx.lose();
       ctx.later(() => {
         if (r.panel) { overlay.replaceChildren(r.panel(res, score)); overlay.hidden = false; return; }
@@ -861,7 +863,8 @@ function play(g, diff) {
           h('div', { class: 'rtitle ' + (r.win ? 'win' : 'lose') }, r.title || (r.win ? 'Well played' : 'Game over')),
           h('div', { class: 'rscore' }, String(score)),
           r.scoreLabel ? h('div', { class: 'rlabel' }, r.scoreLabel) : null,
-          res.isBest ? [h('div', { class: 'badge' }, 'New best'), res.prev > 0 ? h('div', { class: 'rbest' }, 'Previous best ' + res.prev) : null] : h('div', { class: 'rbest' }, 'Best ' + res.rec.best),
+          res.isBest ? [h('div', { class: 'badge' }, 'New best'), res.prev > 0 ? h('div', { class: 'rbest' }, 'Previous best this week ' + res.prev) : null] : h('div', { class: 'rbest' }, 'Best this week ' + res.prev),
+          h('div', { class: 'rbest all' + (res.isAllTime ? ' on' : '') }, (res.isAllTime ? 'New all-time best ' : 'All-time best ') + res.rec.best),
           r.detail ? h('p', { class: 'rdetail' }, r.detail) : null,
           h('div', { class: 'rbtns' },
             h('button', { class: 'btn primary', onclick: () => play(g, diff) }, 'Play again'),
@@ -1249,17 +1252,25 @@ async function fetchBoard(board) {
 
 /* Patch notes. PATCH = the CURRENT build only (shown on the Patch Notes page). APP_DATE is stamped by build.py.
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
-const APP_DATE = '2026-12-12';
+const APP_DATE = '2026-12-14';
 const PATCH = {
-  title: 'Softer glow, previous best, real words only in Wordie',
+  title: 'Question updates, weekly high scores and a smoother Arcadia',
   items: [
-    'The Arcania edge glow is thinner and softer.',
-    'When you set a new best, the result screen now also shows your previous best.',
-    'Wordie only accepts real English words as guesses, so letter-checking tricks like AEIOU no longer work. A wrong guess says "Not in word list" and does not use up a try.',
-    'Version 2.6, build 26.'
+    'Detective question cleaned up: Eliot Ness, Moriarty, Arsène Lupin, Irene Adler and Mycroft Holmes were removed because they are not detectives, and names that were listed twice (like Holmes and Sherlock Holmes) are now one answer with aliases. New: Benoit Blanc, Shawn Spencer, Patrick Jane, Jake Peralta, L, Detective Pikachu, Houtarou Oreki and Kogoro Akechi.',
+    'New Difficult question: Name an anime film (38 answers). Marvel movies added to Name a movie, and new answers in Name a science concept.',
+    'Name a mathematical theory is now Name a scientific or mathematical theory, with 33 new scientific theories. The existing math ones are untouched.',
+    'Arcadia and Arcania: typing an answer you already used now costs 4 seconds, like a wrong answer.',
+    'High scores now reset every Monday too: New best and Best on the result screen are this week\'s. Your all-time best is still shown and kept, and Stats shows both.',
+    'Smoother Arcadia and Arcania: the timer bar, the Arcania glow and the result screens are lighter on your phone.',
+    'ChatGPT added to Credits. The privacy policy now mentions player profiles.',
+    'Version 2.6, build 27.'
   ]
 };
 const PATCH_HISTORY = [
+  { build: 26, version: '2.6', date: '2026-12-12', title: 'Softer glow, previous best, real words only in Wordie', items: [
+    'The Arcania edge glow became thinner and softer.',
+    'A new best now also shows your previous best.',
+    'Wordie only accepts real English words as guesses. A wrong guess says "Not in word list" and does not use up a try.'] },
   { build: 25, version: '2.6', date: '2026-12-12', title: 'Arcania glow and patch history', items: [
     'Arcania now glows around the edge of the screen: green on Easy questions, slowly turning orange on Difficult ones, then red on Brutal ones, pulsing like a heartbeat that gets faster.',
     'Patch Notes now has a Previous Patch Notes button with every earlier update.',
@@ -1305,10 +1316,10 @@ const INTRO = {
       'Questions get steadily harder. The easy ones at the start are free points, do not waste time on them.'
     ],
     facts: [
-      'Arcania uses every Arcadia question, 124 of them, and never asks the same one twice in a run.',
+      'Arcania uses every Arcadia question, well over a hundred of them, and never asks the same one twice in a run.',
       'Your Arcania score is called HPS, the Highest Possible Score, and it has its own leaderboard.',
       'At question 60 your multiplier is 6.9x, but your clock is only 8 seconds.',
-      'If you answer all 124 questions, the run ends as cleared.'
+      'If you answer every single question, the run ends as cleared.'
     ]
   },
   arcadia: {
@@ -1643,6 +1654,7 @@ function creditsPage() {
   return h('div', { class: 'credits' },
     h('div', { class: 'cr' }, h('small', null, 'DEVELOPER'), h('strong', null, 'Yoruu'), h('span', null, 'GitHub')),
     h('div', { class: 'cr' }, h('small', null, 'ASSISTED BY'), h('strong', null, 'Claude'), h('span', null, 'AI assistant by Anthropic: code, content and testing')),
+    h('div', { class: 'cr' }, h('small', null, 'ASSISTED BY'), h('strong', null, 'ChatGPT'), h('span', null, 'AI assistant by OpenAI: research, file checks and securing ideas')),
     h('p', { class: 'setfoot' }, 'Made for fun. Thank you for playing Arcadius.'));
 }
 function privacyPage() {
@@ -1650,7 +1662,7 @@ function privacyPage() {
   return h('div', { class: 'policy' },
     P('What stays on your device', 'Your game scores, statistics and settings are saved on your device. If you never create an account, nothing leaves it.'),
     P('What an account stores', 'A username you choose, your password (the sign-in service keeps only a scrambled version, nobody can read it), your weekly scores and your statistics. No email, phone number, location or contacts are asked for.'),
-    P('What others can see', 'The weekly leaderboards show your username and your best scores for the week. Nothing else about you is shown.'),
+    P('What others can see', 'The weekly leaderboards show your username and your best scores for the week. Tapping your name opens a profile with your join date, this week\'s and recent weeks\' scores, and the best scores and play counts you last synced. Nothing else about you is shown.'),
     P('Weekly reset', 'Leaderboards and the weekly bests on your device reset every Monday. Your history is kept.'),
     P('No tracking', 'Arcadius has no ads and no analytics, and does not sell or share your data.'),
     P('Where data is kept', 'Account data is stored with Supabase, a hosted database service. Scores sync when you are online and wait on your device when you are not.'),
@@ -2908,13 +2920,18 @@ register({
    Tier 6 is a hidden Secret tier (500 pts, never named in the UI). An alias of the form =N overrides the points (e.g. Mert~5~=0 scores 0). */
 const ARC_TIERS = [null, { name: 'Common', pts: 10 }, { name: 'Uncommon', pts: 25 }, { name: 'Rare', pts: 50 }, { name: 'Very Rare', pts: 100 }, { name: 'Extremely Rare', pts: 250 }, { name: 'Secret', pts: 500, secret: true }];
 const ARC_RAW = { easy: [], difficult: [], brutal: [] };
+const ARC_CACHE = {};
 function arcBuild(diff) {
-  return ARC_RAW[diff].map(([q, cat, list]) => {
+  if (ARC_CACHE[diff] && ARC_CACHE[diff].n === ARC_RAW[diff].length) return ARC_CACHE[diff].v;
+  const v = ARC_RAW[diff].map(([q, cat, list, deny]) => {
     const answers = list.split('|').map(t => { const p = t.trim().split('~'); const ov = p.slice(2).find(x => x.charAt(0) === '='); return { name: p[0], tier: +p[1], aliases: p.slice(2).filter(x => x.charAt(0) !== '='), pts: ov ? +ov.slice(1) : ARC_TIERS[+p[1]].pts }; });
     const keys = [];
     answers.forEach((a, i) => [a.name].concat(a.aliases).forEach(n => keys.push({ k: normAns(n), id: i })));
+    (deny || []).forEach(n => keys.push({ k: normAns(n), id: -1 }));
     return { q, cat, answers, keys };
   });
+  ARC_CACHE[diff] = { n: ARC_RAW[diff].length, v };
+  return v;
 }
 
 /* Arcadia: EASY prompts (familiar, straightforward) */
@@ -3109,6 +3126,68 @@ ARC_RAW.brutal.push(['Name an ancient writing system', 'History & Language', `Cu
 ARC_RAW.brutal.push(['Name a philosophical school', 'Philosophy', `Stoicism~1|Epicureanism~1|Platonism~1|Aristotelianism~1|Cynicism~2|Skepticism~2|Existentialism~2|Nihilism~2|Rationalism~2|Empiricism~2|Absurdism~3|Pragmatism~3|Idealism~3|Materialism~3|Phenomenology~3|Utilitarianism~3|Pyrrhonism~4|Eleatic school~4|Megarian school~4|Cyrenaicism~4|Neoplatonism~4|Peripatetic school~5|Academic skepticism~5|Atomism~5|Emanationism~5`]);
 ARC_RAW.brutal.push(['Name a type of gemstone cut', 'Gemology', `Round brilliant~1|Princess~1|Emerald~1|Oval~1|Pear~1|Cushion~1|Marquise~2|Asscher~2|Radiant~2|Heart~2|Baguette~2|Trillion~2|Rose cut~3|Old mine cut~3|Cabochon~3|Checkerboard cut~3|Briolette~3|Portuguese cut~3|Ceylon cut~4|Sugarloaf cut~4|Fantasy cut~4|Portrait cut~4|Barion cut~4|Mogul cut~5|Scissor cut~5|Pendeloque cut~5`]);
 
+/* Arcadia patch 5. Edits existing questions in place (adds answers, removes a few, merges duplicate identities into one answer with aliases),
+   renames one question and adds one new Difficult question. Runs once when the app loads, before any question is built. */
+(function () {
+  const log = (globalThis.ARC_PATCH_LOG = globalThis.ARC_PATCH_LOG || []);
+  const nk = s => normAns(s);
+  const parse = list => list.split('|').map(t => { const p = t.split('~'); return { name: p[0], tier: +p[1], al: p.slice(2) }; });
+  const join = es => es.map(e => [e.name, e.tier].concat(e.al).join('~')).join('|');
+  const keysOf = e => [e.name].concat(e.al.filter(a => a.charAt(0) !== '=')).map(nk);
+  function apply(diff, q, spec) {
+    const row = ARC_RAW[diff].find(r => r[0] === q);
+    if (!row) { log.push('MISSING QUESTION ' + q); return; }
+    let es = parse(row[2]);
+    const idx = n => es.findIndex(e => keysOf(e).indexOf(nk(n)) >= 0);
+    (spec.remove || []).forEach(n => { let i; while ((i = idx(n)) >= 0) es.splice(i, 1); });
+    (spec.merge || []).forEach(m => {
+      const c = es[idx(m[0])]; if (!c) { log.push('MERGE: missing canonical ' + m[0]); return; }
+      m.slice(1).forEach(n => { const i = idx(n); if (i < 0) { log.push('MERGE: missing duplicate ' + n); return; }
+        const d = es[i]; if (d === c) return; es.splice(i, 1);
+        [d.name].concat(d.al).forEach(a => { if (a.charAt(0) !== '=' && keysOf(c).indexOf(nk(a)) < 0) c.al.push(a); }); });
+    });
+    Object.keys(spec.add || {}).forEach(t => spec.add[t].forEach(s => {
+      const p = s.split('~'), e = { name: p[0], tier: +t, al: [] };
+      if (idx(e.name) >= 0) { log.push('SKIP existing answer ' + e.name + ' in ' + q); return; }
+      p.slice(1).forEach(a => { if (idx(a) >= 0 || nk(a) === nk(e.name) || e.al.some(x => nk(x) === nk(a))) log.push('SKIP alias ' + a + ' (clash) for ' + e.name); else e.al.push(a); });
+      es.push(e);
+    }));
+    row[2] = join(es);
+    if (spec.rename) row[0] = spec.rename;
+    if (spec.deny) row[3] = (row[3] || []).concat(spec.deny);   /* removed answers stay rejected, even by typo matching */
+  }
+  apply('easy', 'Name a science concept', { add: {
+    3: ['Phase Transition~Phase Change'], 4: ['Triple Point', 'Critical Point'], 5: ['Supercritical Fluid'] } });
+  apply('easy', 'Name a movie', { add: {
+    1: ['The Avengers~Avengers', 'Avengers: Infinity War~Infinity War'],
+    2: ['Avengers: Age of Ultron~Age of Ultron', 'Captain America: Civil War~Civil War', 'Thor: Ragnarok~Ragnarok', 'Spider-Man: No Way Home~No Way Home', 'Spider-Man: Far From Home~Far From Home', 'Spider-Man: Homecoming~Homecoming', 'Shang-Chi and the Legend of the Ten Rings~Shang-Chi'],
+    3: ['Black Widow', 'Eternals~The Eternals', 'Doctor Strange in the Multiverse of Madness~Multiverse of Madness', 'Black Panther: Wakanda Forever~Wakanda Forever', 'Guardians of the Galaxy Vol. 3~Guardians of the Galaxy 3~Guardians of the Galaxy Volume 3', 'Ant-Man and the Wasp', 'Deadpool & Wolverine~Deadpool and Wolverine', 'Steins;Gate: The Movie — Load Region of Déjà Vu~Steins;Gate The Movie~Load Region of Deja Vu'] } });
+  apply('difficult', 'Name a fictional detective', {
+    remove: ['Eliot Ness', 'Moriarty', 'Professor Moriarty', 'Arsene Lupin', 'Lupin', 'Irene Adler', 'Mycroft Holmes', 'Mycroft'],
+    merge: [['Sherlock Holmes', 'Holmes'], ['Hercule Poirot', 'Poirot'], ['Miss Marple', 'Jane Marple'], ['Detective Conan', 'Conan Edogawa'], ['Columbo', 'Frank Columbo'],
+      ['Inspector Clouseau', 'Clouseau'], ['Lord Peter Wimsey', 'Wimsey'], ['Inspector Morse', 'Morse'], ['Adrian Monk', 'Monk'], ['Dr Watson', 'Watson'],
+      ['Precious Ramotswe', 'Mma Ramotswe'], ['Kurt Wallander', 'Wallander'], ['Jules Maigret', 'Maigret'], ['Auguste Dupin', 'Dupin'], ['Harry Bosch', 'Bosch'],
+      ['Magnum PI', 'Magnum'], ['Jim Rockford', 'Rockford'], ['Inspector Japp', 'Japp'], ['Inspector Lestrade', 'Lestrade'], ['Dr Thorndyke', 'Thorndyke'],
+      ['Gideon Fell', 'Dr Fell'], ['Brother Cadfael', 'Cadfael'], ['John Luther', 'Luther'], ['Inspector Rebus', 'Rebus'], ['Adam Dalgliesh', 'Dalgliesh'],
+      ['Inspector Barnaby', 'Barnaby'], ['Jack Frost', 'Frost'], ['Cormoran Strike', 'Strike'], ['Kay Scarpetta', 'Scarpetta']],
+    deny: ['Eliot Ness', 'Moriarty', 'Professor Moriarty', 'Arsene Lupin', 'Lupin', 'Irene Adler', 'Mycroft Holmes', 'Mycroft'],
+    add: { 2: ['Benoit Blanc~Blanc', 'Shawn Spencer', 'Patrick Jane', 'Jake Peralta~Peralta'], 3: ['L (Death Note)~L~L Lawliet~Lawliet', 'Detective Pikachu'], 4: ['Houtarou Oreki~Oreki~Oreki Houtarou', 'Kogoro Akechi~Akechi'] } });
+  apply('brutal', 'Name a mathematical theory', { rename: 'Name a scientific or mathematical theory', add: {
+    1: ['Cell Theory', 'Germ Theory~Germ Theory of Disease', 'Atomic Theory', 'Big Bang Theory~Big Bang', 'Heliocentric Theory~Heliocentrism~Heliocentric Model', 'Theory of Evolution~Evolution~Evolutionary Theory~Theory of Evolution by Natural Selection', 'Theory of Relativity~Relativity', 'Plate Tectonics Theory~Plate Tectonics'],
+    2: ['Kinetic Theory of Gases~Kinetic Theory', 'Quantum Theory', 'Chromosomal Theory of Inheritance', 'Endosymbiotic Theory~Endosymbiosis', 'Collision Theory', 'Nebular Theory~Nebular Hypothesis', 'Continental Drift Theory~Continental Drift'],
+    3: ['Quantum Field Theory', 'Molecular Orbital Theory', 'Valence Bond Theory', 'Transition State Theory', 'Electroweak Theory', 'Dynamo Theory', 'Kinetic Theory of Matter'],
+    4: ['Steady State Theory~Steady State', 'Inflationary Universe Theory~Inflation Theory~Cosmic Inflation', 'Oscillating Universe Theory', 'BCS Theory~Bardeen-Cooper-Schrieffer Theory', 'Fermi Liquid Theory', 'Landau Theory of Phase Transitions'],
+    5: ['Modified Newtonian Dynamics~MOND', 'Phlogiston Theory~Phlogiston', 'Caloric Theory~Caloric', 'Miasma Theory~Miasma', 'Luminiferous Aether Theory~Luminiferous Aether~Aether Theory'] } });
+  ARC_RAW.difficult.push(['Name an anime film', 'Anime', [
+    'Spirited Away~1', 'Your Name~1~Kimi no Na wa', 'A Silent Voice~1~Koe no Katachi', 'Akira~1', 'My Neighbor Totoro~1~Totoro~My Neighbour Totoro',
+    'Howl\'s Moving Castle~2', 'Princess Mononoke~2~Mononoke', 'Weathering with You~2~Tenki no Ko', 'Demon Slayer: Mugen Train~2~Mugen Train~Demon Slayer the Movie Mugen Train~Kimetsu no Yaiba Mugen Train', 'Suzume~2~Suzume no Tojimari', 'The Boy and the Heron~2~How Do You Live',
+    'Ghost in the Shell~3', 'Perfect Blue~3', 'Paprika~3', 'Grave of the Fireflies~3', 'Wolf Children~3~Wolf Children Ame and Yuki', 'The Wind Rises~3~Kaze Tachinu', 'The Girl Who Leapt Through Time~3~Toki wo Kakeru Shoujo', 'The End of Evangelion~3~End of Evangelion',
+    'Steins;Gate: The Movie — Load Region of Déjà Vu~3~Steins;Gate The Movie~Load Region of Deja Vu', 'Summer Wars~3', 'Tokyo Godfathers~3',
+    'Millennium Actress~4', 'The Disappearance of Haruhi Suzumiya~4~Disappearance of Haruhi Suzumiya', 'Maquia: When the Promised Flower Blooms~4~Maquia', 'The Tale of the Princess Kaguya~4~Princess Kaguya', 'Redline~4', 'Mind Game~4', 'Promare~4', 'Belle~4~Belle the Dragon and the Freckled Princess',
+    'Angel\'s Egg~5', 'Memories~5', 'Patema Inverted~5~Patema', 'The Sky Crawlers~5', 'In This Corner of the World~5~Kono Sekai no Katasumi ni', 'Penguin Highway~5', 'Giovanni\'s Island~5', 'The Night Is Short, Walk On Girl~5~Night Is Short Walk on Girl'
+  ].join('|')]);
+})();
+
 /* ===================== COUNTRY CHALLENGE DATA ===================== */
 const CT_LIST = [["AF","Afghanistan",[],"AS"],["AL","Albania",[],"EU"],["DZ","Algeria",[],"AF"],["AD","Andorra",[],"EU"],["AO","Angola",[],"AF"],["AG","Antigua and Barbuda",["Antigua","Barbuda"],"NA"],["AR","Argentina",[],"SA"],["AM","Armenia",[],"AS"],["AU","Australia",[],"OC"],["AT","Austria",[],"EU"],["AZ","Azerbaijan",[],"AS"],["BS","Bahamas",["The Bahamas"],"NA"],["BH","Bahrain",[],"AS"],["BD","Bangladesh",[],"AS"],["BB","Barbados",[],"NA"],["BY","Belarus",["Byelorussia","White Russia"],"EU"],["BE","Belgium",[],"EU"],["BZ","Belize",[],"NA"],["BJ","Benin",[],"AF"],["BT","Bhutan",[],"AS"],["BO","Bolivia",[],"SA"],["BA","Bosnia and Herzegovina",["Bosnia","Herzegovina","Bosnia Herzegovina"],"EU"],["BW","Botswana",[],"AF"],["BR","Brazil",["Brasil"],"SA"],["BN","Brunei",["Brunei Darussalam"],"AS"],["BG","Bulgaria",[],"EU"],["BF","Burkina Faso",["Burkina"],"AF"],["BI","Burundi",[],"AF"],["CV","Cape Verde",["Cabo Verde"],"AF"],["KH","Cambodia",["Kampuchea"],"AS"],["CM","Cameroon",[],"AF"],["CA","Canada",[],"NA"],["CF","Central African Republic",["CAR"],"AF"],["TD","Chad",[],"AF"],["CL","Chile",[],"SA"],["CN","China",["PRC","Peoples Republic of China"],"AS"],["CO","Colombia",[],"SA"],["KM","Comoros",[],"AF"],["CG","Republic of the Congo",["Congo Brazzaville","Congo-Brazzaville","Congo Republic","Republic of Congo"],"AF"],["CD","Democratic Republic of the Congo",["DRC","DR Congo","DRCongo","Congo Kinshasa","Congo-Kinshasa","Zaire"],"AF"],["CR","Costa Rica",[],"NA"],["CI","Ivory Coast",["Cote d'Ivoire","Cote dIvoire"],"AF"],["HR","Croatia",[],"EU"],["CU","Cuba",[],"NA"],["CY","Cyprus",[],"AS"],["CZ","Czech Republic",["Czechia"],"EU"],["DK","Denmark",[],"EU"],["DJ","Djibouti",[],"AF"],["DM","Dominica",[],"NA"],["DO","Dominican Republic",["Dominican"],"NA"],["EC","Ecuador",[],"SA"],["EG","Egypt",[],"AF"],["SV","El Salvador",[],"NA"],["GQ","Equatorial Guinea",[],"AF"],["ER","Eritrea",[],"AF"],["EE","Estonia",[],"EU"],["SZ","Eswatini",["Swaziland"],"AF"],["ET","Ethiopia",[],"AF"],["FJ","Fiji",[],"OC"],["FI","Finland",[],"EU"],["FR","France",[],"EU"],["GA","Gabon",[],"AF"],["GM","Gambia",["The Gambia"],"AF"],["GE","Georgia",[],"AS"],["DE","Germany",["Deutschland"],"EU"],["GH","Ghana",[],"AF"],["GR","Greece",[],"EU"],["GD","Grenada",[],"NA"],["GT","Guatemala",[],"NA"],["GN","Guinea",[],"AF"],["GW","Guinea-Bissau",["Guinea Bissau"],"AF"],["GY","Guyana",[],"SA"],["HT","Haiti",[],"NA"],["HN","Honduras",[],"NA"],["HU","Hungary",[],"EU"],["IS","Iceland",[],"EU"],["IN","India",[],"AS"],["ID","Indonesia",[],"AS"],["IR","Iran",[],"AS"],["IQ","Iraq",[],"AS"],["IE","Ireland",["Republic of Ireland","Eire"],"EU"],["IL","Israel",[],"AS"],["IT","Italy",[],"EU"],["JM","Jamaica",[],"NA"],["JP","Japan",[],"AS"],["JO","Jordan",[],"AS"],["KZ","Kazakhstan",[],"AS"],["KE","Kenya",[],"AF"],["KI","Kiribati",[],"OC"],["XK","Kosovo",[],"EU"],["KW","Kuwait",[],"AS"],["KG","Kyrgyzstan",["Kirghizia"],"AS"],["LA","Laos",[],"AS"],["LV","Latvia",[],"EU"],["LB","Lebanon",[],"AS"],["LS","Lesotho",[],"AF"],["LR","Liberia",[],"AF"],["LY","Libya",[],"AF"],["LI","Liechtenstein",[],"EU"],["LT","Lithuania",[],"EU"],["LU","Luxembourg",[],"EU"],["MG","Madagascar",[],"AF"],["MW","Malawi",[],"AF"],["MY","Malaysia",[],"AS"],["MV","Maldives",[],"AS"],["ML","Mali",[],"AF"],["MT","Malta",[],"EU"],["MH","Marshall Islands",[],"OC"],["MR","Mauritania",[],"AF"],["MU","Mauritius",[],"AF"],["MX","Mexico",[],"NA"],["FM","Micronesia",[],"OC"],["MD","Moldova",[],"EU"],["MC","Monaco",[],"EU"],["MN","Mongolia",[],"AS"],["ME","Montenegro",[],"EU"],["MA","Morocco",[],"AF"],["MZ","Mozambique",[],"AF"],["MM","Myanmar",["Burma"],"AS"],["NA","Namibia",[],"AF"],["NR","Nauru",[],"OC"],["NP","Nepal",[],"AS"],["NL","Netherlands",["Holland","The Netherlands"],"EU"],["NZ","New Zealand",[],"OC"],["NI","Nicaragua",[],"NA"],["NE","Niger",[],"AF"],["NG","Nigeria",[],"AF"],["KP","North Korea",["DPRK","Korea North","Democratic Peoples Republic of Korea"],"AS"],["MK","North Macedonia",["Macedonia"],"EU"],["NO","Norway",[],"EU"],["OM","Oman",[],"AS"],["PK","Pakistan",[],"AS"],["PW","Palau",[],"OC"],["PS","Palestine",["State of Palestine"],"AS"],["PA","Panama",[],"NA"],["PG","Papua New Guinea",["PNG"],"OC"],["PY","Paraguay",[],"SA"],["PE","Peru",[],"SA"],["PH","Philippines",["The Philippines"],"AS"],["PL","Poland",[],"EU"],["PT","Portugal",[],"EU"],["QA","Qatar",[],"AS"],["RO","Romania",[],"EU"],["RU","Russia",["Russian Federation"],"EU"],["RW","Rwanda",[],"AF"],["KN","Saint Kitts and Nevis",["St Kitts and Nevis","St Kitts","Saint Kitts"],"NA"],["LC","Saint Lucia",["St Lucia"],"NA"],["VC","Saint Vincent and the Grenadines",["St Vincent and the Grenadines","Saint Vincent","St Vincent"],"NA"],["WS","Samoa",[],"OC"],["SM","San Marino",[],"EU"],["ST","Sao Tome and Principe",["Sao Tome"],"AF"],["SA","Saudi Arabia",["KSA"],"AS"],["SN","Senegal",[],"AF"],["RS","Serbia",[],"EU"],["SC","Seychelles",[],"AF"],["SL","Sierra Leone",[],"AF"],["SG","Singapore",[],"AS"],["SK","Slovakia",["Slovak Republic"],"EU"],["SI","Slovenia",[],"EU"],["SB","Solomon Islands",[],"OC"],["SO","Somalia",[],"AF"],["ZA","South Africa",[],"AF"],["KR","South Korea",["Korea South","Republic of Korea","Korea"],"AS"],["SS","South Sudan",[],"AF"],["ES","Spain",[],"EU"],["LK","Sri Lanka",["Ceylon"],"AS"],["SD","Sudan",[],"AF"],["SR","Suriname",[],"SA"],["SE","Sweden",[],"EU"],["CH","Switzerland",[],"EU"],["SY","Syria",[],"AS"],["TW","Taiwan",["Republic of China"],"AS"],["TJ","Tajikistan",[],"AS"],["TZ","Tanzania",[],"AF"],["TH","Thailand",["Siam"],"AS"],["TL","Timor-Leste",["East Timor","Timor Leste"],"AS"],["TG","Togo",[],"AF"],["TO","Tonga",[],"OC"],["TT","Trinidad and Tobago",["Trinidad","Tobago"],"NA"],["TN","Tunisia",[],"AF"],["TR","Turkey",["Turkiye"],"AS"],["TM","Turkmenistan",[],"AS"],["TV","Tuvalu",[],"OC"],["UG","Uganda",[],"AF"],["UA","Ukraine",[],"EU"],["AE","United Arab Emirates",["UAE","Emirates"],"AS"],["GB","United Kingdom",["UK","Great Britain","Britain","England"],"EU"],["US","United States",["USA","US","United States of America","America"],"NA"],["UY","Uruguay",[],"SA"],["UZ","Uzbekistan",[],"AS"],["VU","Vanuatu",[],"OC"],["VA","Vatican City",["Vatican","Holy See"],"EU"],["VE","Venezuela",[],"SA"],["VN","Vietnam",["Viet Nam"],"AS"],["YE","Yemen",[],"AS"],["ZM","Zambia",[],"AF"],["ZW","Zimbabwe",[],"AF"]];
 const CT_CLUES = [["Kiitos","thank you",["FI"],[]],["Köszönöm","thank you",["HU"],[]],["Takk fyrir","thanks",["IS"],[]],["Þetta reddast","it will all work out",["IS"],[]],["Faleminderit","thank you",["AL","XK"],[]],["Ευχαριστώ","thank you",["GR","CY"],[]],["Teşekkür ederim","thank you",["TR","CY"],[]],["Dhanyavaad","thank you",["IN"],[]],["Khop khun","thank you",["TH"],[]],["Sawasdee","hello",["TH"],[]],["Cảm ơn","thank you",["VN"],[]],["Xin chào","hello",["VN"],[]],["Orkun","thank you",["KH"],[]],["Sabaidee","hello",["LA"],[]],["Mingalaba","hello",["MM"],[]],["Sain baina uu","hello",["MN"],[]],["Ayubowan","hello and long life",["LK"],[]],["Kuzuzangpo la","hello",["BT"],[]],["Ameseginalehu","thank you",["ET"],[]],["Yekenyeley","thank you",["ER","ET"],[]],["Sawubona","hello",["ZA"],[]],["Molo","hello",["ZA"],[]],["Mangwanani","good morning",["ZW"],[]],["Grazzi","thank you",["MT"],[]],["Go raibh maith agat","thank you",["IE"],[]],["Diolch","thank you",["GB"],["wales"]],["Eskerrik asko","thank you",["ES"],["basque country"]],["Moltes gràcies","thank you very much",["ES","AD"],["catalonia"]],["Madloba","thank you",["GE"],[]],["Shnorhakalutyun","thank you",["AM"],[]],["Sağ ol","thanks",["AZ"],[]],["Rahmet","thank you",["KZ"],[]],["Yaxshimisiz","how are you",["UZ"],[]],["Khoda hafez","goodbye",["IR","AF","TJ"],[]],["Manana","thank you",["AF"],[]],["Ami tomake bhalobashi","I love you",["BD","IN"],[]],["Terima kasih","thank you",["MY","ID","BN","SG"],[]],["Arigatou gozaimasu","thank you very much",["JP"],[]],["Kamsahamnida","thank you",["KR","KP"],[]],["Toda raba","thank you very much",["IL"],[]],["Ačiū","thank you",["LT"],[]],["Paldies","thank you",["LV"],[]],["Aitäh","thank you",["EE"],[]],["Dziękuję","thank you",["PL"],[]],["Děkuji","thank you",["CZ"],[]],["Ďakujem","thank you",["SK"],[]],["Živjo","hi",["SI"],[]],["Hvala","thank you",["HR","BA","RS","ME"],[]],["Blagodarya","thank you",["BG"],[]],["Ve molam","please",["MK"],[]],["Mulțumesc","thank you",["RO","MD"],[]],["Dyakuyu","thank you",["UA"],[]],["Dziakuj","thank you",["BY"],[]],["Tack","thanks",["SE","FI"],[]],["Tusen takk","a thousand thanks",["NO"],[]],["Rødgrød med fløde","red berry pudding with cream",["DK"],[]],["Merci villmools","thank you very much",["LU"],[]],["Fa'afetai","thank you",["WS"],[]],["Malo e lelei","hello",["TO"],[]],["Bula","hello",["FJ"],[]],["Kia ora","hello",["NZ"],[]],["Tenkyu tru","thank you very much",["PG"],[]],["Tankyu tumas","thank you very much",["VU"],[]],["Mèsi anpil","thank you very much",["HT"],[]],["Mba'éichapa","how are you",["PY","BO"],[]],["Sulpayki","thank you",["PE","BO"],[]],["Kamisaraki","hello",["BO","PE"],[]],["Mahadsanid","thank you",["SO","DJ"],[]],["Muraho","hello",["RW"],[]],["Misaotra","thank you",["MG"],[]],["Dumela","hello",["LS","BW","ZA"],[]],["Zikomo","thank you",["MW","ZM"],[]],["Jërëjëf","thank you",["SN","GM"],[]],["Sannu","hello",["NG","NE"],[]],["E kaaro","good morning",["NG","BJ"],[]],["Medaase","thank you",["GH"],[]],["Shukuriyaa","thank you",["MV"],[]],["Obrigadu","thank you",["TL"],[]],["Singila","thank you",["CF"],[]],["Mbote","hello",["CD","CG"],[]],["Asante sana","thank you very much",["KE","TZ","UG","CD"],[]],["Grazie mille","thanks a lot",["IT","CH","SM","VA"],[]],["Danke schön","thank you very much",["DE","AT","CH","LI","LU","BE"],[]],["Dank u wel","thank you",["NL","BE","SR"],[]],["Obrigado","thank you",["PT","BR","AO","MZ","CV","GW","ST","TL","GQ"],[]],["Che boludo","hey mate",["AR","UY"],[]],["¿Qué onda, güey?","what's up, dude?",["MX"],[]],["G'day mate","hello friend",["AU"],[]],["Wah gwaan","what's going on",["JM"],[]],["Tabarnak","an expletive",["CA"],[]],["Saudade","longing",["BR","PT"],[]],["Grüezi","hello",["CH"],[]],["Ezzayak","how are you",["EG"],[]],["Dankie","thank you",["ZA","NA"],[]],["Maraming salamat po","thank you very much",["PH"],[]],["Nandri","thank you",["IN","LK","SG"],[]],["Xièxie","thank you",["CN","TW","SG"],[]],["Spasibo","thank you",["RU","BY","KZ","KG"],[]],["Kandaisyz","how are you",["KG"],[]],["Yokwe","hello",["MH"],[]],["Alii","hello",["PW"],[]],["Ekamawir omo","welcome",["NR"],[]],["Mauri","hello",["KI"],[]],["Habemus papam","we have a pope",["VA"],[]],["Spas","thank you",["IQ"],[]]];
@@ -3298,9 +3377,9 @@ const arcTime = round => Math.max(4, 30 - 2 * Math.floor((round - 1) / 5));
 register({
   id: 'arcadia', name: 'Arcadia', cat: 'main', blurb: 'The rarer your answer, the more it scores. Endless rounds, shrinking clock.',
   rules: {
-    easy: 'Endless. Answer familiar prompts with the RAREST thing you can think of. 30 s per round, 2 s less every 5 rounds (never under 4 s). A wrong answer costs 4 s.',
-    difficult: 'Endless. Less familiar prompts. Rare answers pay far more than common ones. 30 s, shrinking 2 s every 5 rounds. A wrong answer costs 4 s.',
-    brutal: 'Endless. Obscure, highly specific prompts. Only the deepest answers pay big. 30 s, shrinking 2 s every 5 rounds. A wrong answer costs 4 s.'
+    easy: 'Endless. Answer familiar prompts with the RAREST thing you can think of. 30 s per round, 2 s less every 5 rounds (never under 4 s). A wrong or repeated answer costs 4 s.',
+    difficult: 'Endless. Less familiar prompts. Rare answers pay far more than common ones. 30 s, shrinking 2 s every 5 rounds. A wrong or repeated answer costs 4 s.',
+    brutal: 'Endless. Obscure, highly specific prompts. Only the deepest answers pay big. 30 s, shrinking 2 s every 5 rounds. A wrong or repeated answer costs 4 s.'
   },
   start(ctx, diff) {
     const prompts = arcBuild(diff), bag = makeBag(prompts, ctx.mix ? null : 'arc.' + diff, p => p.q), usedBy = {};
@@ -3349,7 +3428,7 @@ register({
       const id = matchAnswer(txt, q.keys);
       if (id === null) { if (tm) tm.penalize(4); feed.textContent = '"' + txt + '" is not an answer here. -4 s. Try again.'; feed.className = 'feed bad'; input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); sfx.bad(); input.select(); return; }
       const us = usedBy[q.q] || (usedBy[q.q] = new Set());
-      if (us.has(id)) { feed.textContent = 'You already used ' + q.answers[id].name + ' earlier. Try another.'; feed.className = 'feed bad'; input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); sfx.bad(); input.select(); return; }
+      if (us.has(id)) { if (tm) tm.penalize(4); feed.textContent = 'You already used ' + q.answers[id].name + ' earlier. -4 s. Try another.'; feed.className = 'feed bad'; input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); sfx.bad(); input.select(); return; }
       locked = true; us.add(id);
       const a = q.answers[id], pts = a.pts, lab = ' · ' + ARC_TIERS[a.tier].name;
       total += pts; done++;
@@ -3780,7 +3859,7 @@ const ARCANIA_LEVEL = {
   'Name a gemstone or mineral': 5.8, 'Name a bone in the human body': 6.0, 'Name a Shakespeare play': 6.0,
   'Name a Greek god, goddess or Titan': 6.2, 'Name a chemical element': 6.2, 'Name a type of cloud': 6.6,
   'Name a Roman emperor': 6.8, 'Name a constellation': 7.0,
-  'Name a Japanese dish, snack or drink': 4.4, 'Name a Chinese dish, snack or drink': 4.6, 'Name a French dish, snack or drink': 5.0, 'Name an architectural style': 5.6,
+  'Name an anime film': 5.0, 'Name a Japanese dish, snack or drink': 4.4, 'Name a Chinese dish, snack or drink': 4.6, 'Name a French dish, snack or drink': 5.0, 'Name an architectural style': 5.6,
   /* Brutal pool */
   'Name a type of tea': 7.0, 'Name a coffee drink': 7.0, 'Name a cocktail': 7.2, 'Name an English or British monarch': 7.2,
   'Name a spice or herb': 7.3, 'Name an ancient civilization or empire': 7.4, 'Name a volcano': 7.5, 'Name a Beatles song': 7.6,
@@ -3790,7 +3869,7 @@ const ARCANIA_LEVEL = {
   'Name a mathematician': 8.4, 'Name a cognitive illusion': 8.4, 'Name a Norse god or goddess': 8.5, 'Name an Egyptian deity': 8.6,
   'Name a capital city in Africa': 8.6, 'Name a geological period': 8.8, 'Name an opera by Verdi': 8.8, 'Name a major arcana tarot card': 8.8,
   'Name a novel by Charles Dickens': 8.9, 'Name a paradox': 9.0, 'Name a chess opening or defence': 9.0, 'Name a degree of a polynomial': 9.0,
-  'Name a mathematical theory': 9.2, 'Name a mineral on the Mohs hardness scale': 9.2, 'Name a moon of Jupiter': 9.3,
+  'Name a scientific or mathematical theory': 8.0, 'Name a mineral on the Mohs hardness scale': 9.2, 'Name a moon of Jupiter': 9.3,
   'Name a bone of the foot': 9.5, 'Name a moon of Saturn': 9.6, 'Name a moon of Uranus': 9.7, 'Name a bone of the wrist (carpal)': 9.8,
   'Name a philosophical school': 7.8, 'Name an ancient writing system': 8.2, 'Name a mathematical constant': 8.6, 'Name a type of gemstone cut': 9.0
 };
@@ -3841,7 +3920,7 @@ register({
   id: 'arcania', name: 'Arcania', cat: 'main', diffs: ['challenge'], icon: 'arcania', locked: () => !arcaniaUnlocked(),
   blurb: 'Arcadia, but every question is worth more than the last. Scored as HPS.',
   rules: {
-    challenge: 'Same prompts as Arcadia, from easy to brutal. The multiplier starts at 1.0x and rises 0.1x every question, and never resets. 30 s per question, 2 s less every 5 (never under 4 s). A wrong answer costs 4 s. The run ends when time runs out. Your score is your HPS.'
+    challenge: 'Same prompts as Arcadia, from easy to brutal. The multiplier starts at 1.0x and rises 0.1x every question, and never resets. 30 s per question, 2 s less every 5 (never under 4 s). A wrong or repeated answer costs 4 s. The run ends when time runs out. Your score is your HPS.'
   },
   start(ctx) {
     const pool = arcaniaPool(), usedBy = {};
@@ -3903,7 +3982,7 @@ register({
       const id = matchAnswer(txt, q.keys);
       if (id === null) { wrongs++; if (tm) tm.penalize(4); return bad('"' + txt + '" is not an answer here. -4 s. Try again.'); }
       const us = usedBy[n] || (usedBy[n] = new Set());
-      if (us.has(id)) return bad('You already used ' + q.answers[id].name + '. Try another.');
+      if (us.has(id)) { wrongs++; if (tm) tm.penalize(4); return bad('You already used ' + q.answers[id].name + '. -4 s. Try another.'); }
       locked = true; us.add(id);
       const a = q.answers[id], pts = arcaniaPoints(a.pts, n);
       total += pts; done++;
@@ -3924,7 +4003,7 @@ register({
       const reached = n, prev = peek('arcania', 'challenge').best;
       const rb = noteRound('arcania', 'challenge', reached);
       ctx.root.replaceChildren(h('div', { class: 'analyzing' }, h('div', { class: 'spin' }), h('strong', null, 'Analyzing your answers'), h('small', null, 'Crunching ' + runLog.length + ' answer' + (runLog.length === 1 ? '' : 's') + '...')));
-      ctx.end({ win: cleared || done >= 10, score: total, delay: ANALYZE_MS, panel: (res, score) => arcaniaPanel({ ctx, log: runLog, total: score, reached, wrongs, cleared, isBest: res.isBest, prev: res.prev, best: res.rec.best, recordRound: rb }) });
+      ctx.end({ win: cleared || done >= 10, score: total, delay: ANALYZE_MS, panel: (res, score) => arcaniaPanel({ ctx, log: runLog, total: score, reached, wrongs, cleared, isBest: res.isBest, isAllTime: res.isAllTime, prev: res.prev, best: res.rec.best, recordRound: rb }) });
     }
     function timeUp() { finish(false); }
     nextQ();
@@ -3955,11 +4034,12 @@ function arcaniaPanel(d) {
   return h('div', { class: 'rcard an' },
     h('div', { class: 'rtitle ' + (d.cleared || d.log.length >= 10 ? 'win' : 'lose') }, d.cleared ? 'Arcania cleared' : 'Time is up'),
     h('div', { class: 'rscore' }, String(d.total)), h('div', { class: 'rlabel' }, 'HPS · Highest Possible Score'),
-    d.isBest ? [h('div', { class: 'badge' }, 'New personal best'), d.prev > 0 ? h('div', { class: 'rbest' }, 'Previous best ' + d.prev) : null] : h('div', { class: 'rbest' }, 'Personal best ' + d.best),
+    d.isBest ? [h('div', { class: 'badge' }, 'New best this week'), d.prev > 0 ? h('div', { class: 'rbest' }, 'Previous best this week ' + d.prev) : null] : h('div', { class: 'rbest' }, 'Best this week ' + d.prev),
+    h('div', { class: 'rbest all' + (d.isAllTime ? ' on' : '') }, (d.isAllTime ? 'New all-time best ' : 'All-time best ') + d.best),
     h('p', { class: 'rdetail' }, 'Question ' + st.reached + (d.recordRound.isBest ? ' (new record)' : ' · record ' + d.recordRound.best) + ' · final multiplier x' + arcaniaMult(Math.max(1, st.reached)).toFixed(1)),
     h('h4', { class: 'an-h' }, 'Analytics'),
     h('div', { class: 'an-tiles' },
-      tile('Accuracy', st.acc + '%', st.answered + ' right · ' + st.wrongs + ' wrong'),
+      tile('Accuracy', st.acc + '%', st.answered + ' right · ' + st.wrongs + ' wrong or repeated'),
       tile('Time lost', st.lost + ' s', 'to wrong answers'),
       tile('Avg answer', st.avg.toFixed(1) + ' s', st.answered ? 'fastest ' + st.fast.toFixed(1) + ' · slowest ' + st.slow.toFixed(1) : ''),
       tile('Rarest', st.rarest ? ARC_TIERS[st.rarest.tier].name : '–', st.rarest ? st.rarest.name : '')),
