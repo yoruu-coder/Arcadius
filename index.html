@@ -679,7 +679,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.8';
-const APP_BUILD = 30;
+const APP_BUILD = 31;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -1322,17 +1322,19 @@ async function fetchBoard(board) {
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
 const APP_DATE = '2026-12-18';
 const PATCH = {
-  title: 'Easier ARCADIUS, kinder Guess RNG and a restart button',
+  title: 'Easier Sequence goals for ARCADIUS',
   items: [
+    'ARCADIUS unlock, everything-else route: the Sequence points marks are lower. Easy 200 (was 300), Difficult 150 (was 200), Brutal 100 (unchanged).',
+    'Version 2.8, build 31.'
+  ]
+};
+const PATCH_HISTORY = [
+  { build: 30, version: '2.8', date: '2026-12-18', title: 'Easier ARCADIUS, kinder Guess RNG and a restart button', items: [
     'ARCADIUS is easier to unlock. Route 1: finish Easy and Difficult Challenge and score 5,000 (was 10,000) in Brutal Challenge. Route 2: complete every other game on every difficulty (except Challenge and Arcania). Either one opens it.',
     'Games that never end by winning use a points mark instead of a win: Arcadia 1,000 Easy / 750 Difficult / 500 Brutal, Rhyme It 2,000 Brutal, Colorblind 300 / 200 / 100, Odd One Out 1,000 Brutal, Sequence 300 / 200 / 100.',
     'The ARCADIUS lock screen shows both routes with your progress and the goals that are left.',
     'Guess RNG Brutal: at 100 pity, drop-outs, recalibrations and other tricks fall to 1%. At 200 pity the number you type is a guaranteed hit with no tricks. A clean hit before 200 resets pity to 0.',
-    'Every game now has a restart button next to its name at the top. It starts a fresh run right away, skipping the tip card and the menu.',
-    'Version 2.8, build 30.'
-  ]
-};
-const PATCH_HISTORY = [
+    'Every game now has a restart button next to its name at the top. It starts a fresh run right away, skipping the tip card and the menu.'] },
   { build: 29, version: '2.8', date: '2026-12-17', title: 'ARCADIUS: the true endgame', items: [
     'New endgame mode: ARCADIUS (HELLMODE), in dark red under Challenge. It is locked until you finish Easy Challenge, finish Difficult Challenge and score 10,000 in Brutal Challenge.',
     'Seven hybrid games in random order, each played once per cycle: Tower of Words, Eyes, Death Sounds, Devil\'s Game, Butterfly Game, Country Culture and Arcadia Quiz. Then the cycle reshuffles and every game returns harder. It never ends until you fail.',
@@ -4369,7 +4371,7 @@ const HELL_MARKS = {
   rhyme: { brutal: 2000 },
   colorblind: { easy: 300, difficult: 200, brutal: 100 },
   oddone: { brutal: 1000 },
-  sequence: { easy: 300, difficult: 200, brutal: 100 }
+  sequence: { easy: 200, difficult: 150, brutal: 100 }
 };
 function hellProgress() {
   const c = (load().stats || {}).challenge || {}, w = d => !!(c[d] && c[d].wins > 0);
