@@ -509,6 +509,58 @@ button.setrow:active { transform: scale(.985); }
 .notes.old { display: flex; flex-direction: column; gap: 18px; }
 .oldp { border-top: 1px solid var(--line); padding-top: 12px; } .oldp:first-child { border-top: 0; padding-top: 0; }
 .rbest.all { font-size: .8rem; opacity: .85; } .rbest.all.on { color: var(--mint); opacity: 1; font-weight: 700; }
+
+/* ---------- ARCADIUS (HELLMODE): dark red ---------- */
+:root { --hell: #b3121f; --hell2: #ff3d4d; --hellbg: #1a0507; }
+.ctag { display: block; margin-top: 6px; font-style: normal; font-weight: 800; font-size: .8rem; line-height: 1.3; color: #ffd9dd; background: rgba(255, 59, 59, .16); border-left: 3px solid #ff3b3b; border-radius: 6px; padding: 4px 8px; }
+.card.hell { border-color: var(--hell); background: linear-gradient(135deg, #1d0508, #0d0204); box-shadow: 0 0 0 1px rgba(179, 18, 31, .6), 0 0 22px rgba(179, 18, 31, .35); }
+.card.hell .ico { color: var(--hell2); }
+.card.hell strong { color: #ff6b77; letter-spacing: .12em; }
+.card.hell .ctag { background: rgba(179, 18, 31, .3); border-left-color: var(--hell2); color: #ffe3e5; }
+.card.hell .lockbadge { background: var(--hell); color: #fff; }
+.seg button.hellt.on { background: var(--hell); color: #fff; }
+.hell-req { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; display: grid; gap: 6px; }
+.hell-req li { display: flex; gap: 8px; color: var(--mute); font-size: .9rem; } .hell-req li.ok { color: #7be8b8; } .hell-req li span { width: 1.2em; font-weight: 800; }
+#view-game.hellmode { background: radial-gradient(700px 380px at 50% -80px, rgba(179, 18, 31, .28), transparent 70%); }
+.hellmode .ghud .gtitle strong { color: #ff6b77; letter-spacing: .14em; } .hellmode .pill { background: var(--hell); color: #fff; }
+.hhud div { border-color: rgba(179, 18, 31, .55); } .hhud b { color: #ffb3ba; }
+.hpips { display: flex; gap: 6px; justify-content: center; margin: 8px 0; } .hpips i { width: 26px; height: 6px; border-radius: 4px; background: #2a0d10; } .hpips i.done { background: var(--hell2); } .hpips i.now { background: #ffd0d4; box-shadow: 0 0 8px var(--hell2); }
+.hname { text-align: center; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ff8a93; font-size: .85rem; min-height: 1.1em; }
+.hobj { text-align: center; color: var(--mute); font-size: .82rem; margin: 2px 4px 8px; }
+.hbar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .hbar .bar { flex: 1; } .hbar .bar i { background: var(--hell2); }
+.htime { display: flex; align-items: baseline; gap: 6px; min-width: 70px; justify-content: flex-end; } .htime span { font-size: .62rem; letter-spacing: .1em; color: var(--mute); } .htime b { font: 800 1.1rem ui-monospace, Menlo, monospace; } .htime b.low { color: var(--bad); }
+.hsplash { border-color: var(--hell); background: rgba(179, 18, 31, .1); } .hsplash .cnext { color: #ff8a93; }
+.hkind { color: var(--mute); font-size: .8rem; margin-bottom: 10px; } .hstat { display: flex; gap: 14px; justify-content: center; margin: 0 0 14px; color: var(--mute); font-size: .85rem; } .hstat b { color: #ffd0d4; } .hlast { display: block; margin-bottom: 10px; color: #7be8b8; }
+.hint { color: var(--mute); font-size: .82rem; margin: 0 2px 10px; text-align: center; }
+/* Tower of Words */
+.tw-tower { display: grid; gap: 6px; margin-bottom: 10px; } .tw-row { display: flex; gap: 5px; align-items: center; justify-content: center; opacity: .55; } .tw-row.act { opacity: 1; } .tw-row.ok { opacity: 1; }
+.tw-n { width: 1.2em; color: var(--mute); font-size: .75rem; text-align: right; }
+.tw-slot { width: 38px; height: 38px; border-radius: 9px; border: 2px solid var(--line); background: var(--bg2); font: 800 1.1rem var(--font); color: var(--fg); padding: 0; }
+.tw-slot.sel { border-color: var(--hell2); box-shadow: 0 0 8px rgba(255, 61, 77, .6); } .tw-slot.g { background: #1f7a4d; border-color: #2fd68c; } .tw-slot.y { background: #8a6a12; border-color: #e0b13a; } .tw-slot.n { background: #2b2b30; color: #888; }
+.tw-pool { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; } .tw-key { min-width: 42px; height: 44px; border-radius: 10px; border: 1px solid #5a1a20; background: #240a0d; font: 800 1.05rem var(--font); }
+.tw-ctl { display: flex; gap: 8px; justify-content: center; margin: 8px 0; }
+/* Eyes */
+.eyes-box { width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto 10px; border: 2px solid #5a1a20; border-radius: 14px; background: #0a0305; overflow: hidden; } .eyes-cv { width: 100%; height: 100%; display: block; }
+/* Death Sounds */
+.ds-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 10px; width: min(100%, 420px); margin: 0 auto 10px; }
+.ds-pad { aspect-ratio: 1.15; border-radius: 16px; border: 2px solid #5a1a20; background: #240a0d; color: #6a3a40; font: 800 1.2rem var(--font); transition: background .08s, transform .08s; }
+.ds-pad.lit { background: #ff3d4d; color: #fff; transform: scale(1.04); box-shadow: 0 0 20px #ff3d4d; } .ds-pad.done { background: #1f7a4d; border-color: #2fd68c; color: #fff; } .ds-pad.wrong { background: #7a1020; } .ds-pad.want { border-color: #ffd34d; box-shadow: 0 0 14px #ffd34d; }
+.ds-pad:not(:disabled):active { transform: scale(.96); }
+/* Devil's Game */
+.dv-target { text-align: center; margin-bottom: 10px; } .dv-target b { display: block; font: 800 2.6rem ui-monospace, Menlo, monospace; color: #ff6b77; line-height: 1; }
+.dv-tiles, .dv-ops { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.dv-tile { min-width: 64px; height: 54px; border-radius: 12px; border: 2px solid #5a1a20; background: #240a0d; font: 800 1.3rem ui-monospace, Menlo, monospace; } .dv-tile.sel, .dv-op.sel { border-color: #ffd34d; box-shadow: 0 0 10px rgba(255, 211, 77, .5); }
+.dv-op { width: 56px; height: 48px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg3); font: 800 1.3rem var(--font); }
+/* Butterfly Game */
+.bf-board { position: relative; width: min(100%, 480px); aspect-ratio: 12 / 6; margin: 0 auto 8px; border: 2px solid #5a1a20; border-radius: 12px; background-color: #0a0305; touch-action: none; overflow: hidden; background-image: linear-gradient(#1c0a0d 1px, transparent 1px), linear-gradient(90deg, #1c0a0d 1px, transparent 1px); background-size: calc(100% / var(--w)) calc(100% / var(--h)); }
+.bf-b { position: absolute; border-radius: 7px; display: grid; place-items: center; font: 800 .85rem var(--font); color: #fff; border: 2px solid rgba(0, 0, 0, .35); box-sizing: border-box; transition: left .12s, top .12s; cursor: pointer; }
+.bf-b.sel { outline: 3px solid #ffd34d; z-index: 2; } .bf-b.linked { outline: 3px dashed #fff; } .bf-b.nope { animation: rngshake .09s linear 4; }
+.bf-exit { position: absolute; width: 7px; height: calc(100% / 6 - 4px); z-index: 3; border-radius: 4px; } .bf-exit.r { right: 0; background: #ff4d5e; box-shadow: 0 0 12px #ff4d5e; } .bf-exit.l { left: 0; background: #4d8dff; box-shadow: 0 0 12px #4d8dff; }
+.bf-info { min-height: 3.2em; text-align: center; font-size: .82rem; color: var(--mute); margin-bottom: 6px; } .bf-info strong { color: #ffd0d4; }
+.bf-pad { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; } .bf-arrow { min-width: 52px; } .bf-arrow:disabled { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .ds-pad, .bf-b { transition: none; } }
+
+.hellmode .rule { display: none; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -517,6 +569,7 @@ button.setrow:active { transform: scale(.985); }
 const DIFFS = ['easy', 'difficult', 'brutal'];
 const DNAME = { easy: 'Easy', difficult: 'Difficult', brutal: 'Brutal', challenge: 'Challenge' };
 const diffsOf = g => g.diffs || DIFFS;
+const dn = (g, d) => (g.dname && g.dname[d]) || DNAME[d];
 const CATS = [
   { id: 'main', name: 'Main Game', note: 'The heart of Arcadius' },
   { id: 'words', name: 'Words & Codes', note: 'Letters, digits, secrets' },
@@ -578,7 +631,7 @@ function makeBag(items, key, idFn, opts) {
 }
 /* Answer matching: ignores case, accents, punctuation and spaces; forgives small typos but never turns one real answer into another. */
 function normAns(s) {
-  s = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/\+/g, ' plus ').replace(/#/g, ' sharp ').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
+  s = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/♀/g, 'f').replace(/♂/g, 'm').replace(/&/g, ' and ').replace(/\+/g, ' plus ').replace(/#/g, ' sharp ').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
   s = s.replace(/^(the|a|an) /, '');
   return s.replace(/ /g, '');
 }
@@ -618,8 +671,8 @@ const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padSt
 const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
-const APP_VERSION = '2.6';
-const APP_BUILD = 27;
+const APP_VERSION = '2.8';
+const APP_BUILD = 29;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -749,6 +802,7 @@ const ICONS = {
   trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M10 18h4"/>',
   rhyme: '<path d="M4 6h7M4 12h7M4 18h7"/><path d="M14 6l6 6-6 6"/>',
   country: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  arcadius: '<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/><path d="M5 21h14"/>',
   arcania: '<path d="M3 20h5v-5h5v-5h5V6"/><path d="M15 6l3-3 3 3"/><path d="M3 20h18"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   tune: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
@@ -835,7 +889,7 @@ function play(g, diff) {
   const overlay = h('div', { class: 'result', hidden: true });
   const hud = h('header', { class: 'ghud' },
     h('button', { class: 'icon-btn', 'aria-label': 'Back to menu', onclick: leaveGame }, '‹'),
-    h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, DNAME[diff])),
+    h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, dn(g, diff))),
     h('div', { class: 'gscore' }, h('small', null, 'SCORE'), scoreEl));
   const view = $('#view-game');
   view.replaceChildren(hud, h('p', { class: 'rule' }, g.rules[diff]), arena, overlay);
@@ -885,7 +939,7 @@ function play(g, diff) {
   const card = h('div', { class: 'intro' },
     h('small', { class: 'ik' + (pick.kind === 'TIP' ? ' tip' : ' fact') }, pick.kind),
     h('p', { class: 'it' }, pick.text),
-    h('div', { class: 'ig' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, DNAME[diff])));
+    h('div', { class: 'ig' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, dn(g, diff))));
   arena.style.display = 'none'; ruleEl.style.display = 'none';
   view.insertBefore(card, arena);
   ctx.later(() => { card.remove(); arena.style.display = ''; ruleEl.style.display = ''; g.start(ctx, diff); }, INTRO_MS);
@@ -903,13 +957,13 @@ function openSheet(g) {
           h('span', { class: 'ico big', html: icon(g.icon || g.id) }),
           h('div', null, h('h2', null, g.name)),
           h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: closeSheet }, '×')),
-        h('div', { class: 'lockbox' }, h('span', { class: 'lockico', html: icon('lock') }), h('strong', null, 'Locked'))));
+        h('div', { class: 'lockbox' }, h('span', { class: 'lockico', html: icon('lock') }), h('strong', null, 'Locked'), g.tag ? h('em', { class: 'ctag' }, g.tag) : null, g.lockNote ? g.lockNote() : null)));
     s.hidden = false; return;
   }
   const rows = diffsOf(g).map(d => {
     const r = peek(g.id, d), wb = weeklyBest(g.id, d);
     return h('button', { class: 'drow d-' + d, onclick: () => play(g, d) },
-      h('span', { class: 'dtop' }, h('strong', null, DNAME[d]), h('em', null, wb ? 'Best ' + wb : r.plays ? 'No score this week' : 'Not played')),
+      h('span', { class: 'dtop' }, h('strong', null, dn(g, d)), h('em', null, wb ? 'Best ' + wb : r.plays ? 'No score this week' : 'Not played')),
       h('span', { class: 'dtxt' }, g.rules[d]));
   });
   s.replaceChildren(
@@ -917,7 +971,7 @@ function openSheet(g) {
     h('div', { class: 'panel', role: 'dialog', 'aria-label': g.name },
       h('div', { class: 'phead' },
         h('span', { class: 'ico big', html: icon(g.icon || g.id) }),
-        h('div', null, h('h2', null, g.name), h('p', null, g.blurb)),
+        h('div', null, h('h2', null, g.name), h('p', null, g.blurb), g.tag ? h('em', { class: 'ctag' }, g.tag) : null),
         h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: closeSheet }, '×')),
       h('div', { class: 'dlist' }, rows)));
   s.hidden = false;
@@ -966,14 +1020,14 @@ function buildHome() {
       return h('section', { class: 'cat ' + c.id },
         h('div', { class: 'cathead' }, h('h2', null, c.name), h('span', null, c.note)),
         h('div', { class: 'cards' }, list.map(g =>
-          h('button', { class: 'card' + (c.id === 'main' ? ' feature' : c.id === 'challenge' ? ' challenge' : ''), 'data-s': (g.name + ' ' + g.blurb + ' ' + c.name).toLowerCase(), onclick: () => openSheet(g) },
+          h('button', { class: 'card' + (c.id === 'main' ? ' feature' : c.id === 'challenge' ? ' challenge' : '') + (g.hell ? ' hell' : ''), 'data-s': (g.name + ' ' + g.blurb + ' ' + c.name).toLowerCase(), onclick: () => openSheet(g) },
             c.id === 'main' && !(g.locked && g.locked()) ? h('span', { class: 'mainbadge' }, 'MAIN GAME') : null,
             g.locked && g.locked() ? h('span', { class: 'lockbadge', html: icon('lock') + 'Locked' }) : null,
             h('span', { class: 'ico', html: icon(g.icon || g.id) }),
-            h('span', { class: 'cbody' }, h('strong', null, g.name), h('small', null, g.locked && g.locked() ? 'Locked' : g.blurb)),
+            h('span', { class: 'cbody' }, h('strong', null, g.name), h('small', null, g.locked && g.locked() ? 'Locked' : g.blurb), g.tag ? h('em', { class: 'ctag' }, g.tag) : null),
             h('span', { class: 'cbest' + (g.locked && g.locked() ? ' dim' : '') }, diffsOf(g).map(d => {
               const b = weeklyBest(g.id, d);
-              if (g.diffs) return h('i', { class: 'd-' + d + (b ? ' got' : '') }, 'HPS ' + (b || '–'));
+              if (g.diffs) return h('i', { class: 'd-' + d + (b ? ' got' : '') }, (g.unit || 'HPS') + ' ' + (b || '–'));
               return h('i', { class: 'd-' + d + (b ? ' got' : '') }, DNAME[d][0] + ' ' + (b || '–'));
             }))))));
     }),
@@ -1012,6 +1066,10 @@ function buildStats() {
     h('div', { class: 'tablewrap' }, h('table', { class: 'stats' },
       h('thead', null, h('tr', null, h('th', null, 'Mode'), h('th', { class: 'd-challenge' }, 'This week'), h('th', { class: 'd-challenge' }, 'All-time'))),
       h('tbody', null, (() => { const r = peek('arcania', 'challenge'); return h('tr', null, h('td', null, h('strong', null, 'Arcania')), h('td', null, h('b', null, weeklyBest('arcania', 'challenge') || '–'), h('small', null, r.plays + ' runs')), h('td', null, h('b', null, r.best || '–'), h('small', null, r.round ? 'best question ' + r.round : 'no runs'))); })()))),
+    h('h3', { class: 'subh' }, 'ARCADIUS (HPS)'),
+    h('div', { class: 'tablewrap' }, h('table', { class: 'stats' },
+      h('thead', null, h('tr', null, h('th', null, 'Mode'), h('th', { class: 'd-challenge' }, 'This week'), h('th', { class: 'd-challenge' }, 'All-time'))),
+      h('tbody', null, (() => { const r = peek('arcadius', 'challenge'); return h('tr', null, h('td', null, h('strong', null, 'ARCADIUS')), h('td', null, h('b', null, weeklyBest('arcadius', 'challenge') || '–'), h('small', null, r.plays + ' runs')), h('td', null, h('b', null, r.best || '–'), h('small', null, r.plays ? 'last ' + r.last : 'no runs'))); })()))),
     h('p', { class: 'weekline left' }, 'Scores shown are this week\'s bests. They reset every Monday (' + untilReset() + ' left). All-time records and past weeks stay in your history.'),
     h('h3', { class: 'subh' }, 'Past weeks'), weeksList(),
     h('div', { class: 'resetrow' },
@@ -1217,6 +1275,7 @@ function mergeRemote(d) {
     m.weeks.sort((a, b) => b.k - a.k); m.weeks = m.weeks.slice(0, 52);
   }
 }
+const SOLO = g => g === 'arcania' || g === 'arcadius';   /* single-score modes travel as diff 'brutal' */
 async function syncNow() {
   if (!cloudOn() || !signedIn() || syncBusy) return;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) { syncState = 'offline'; return; }
@@ -1228,10 +1287,10 @@ async function syncNow() {
     mergeRemote(rd);
     (await rpc('my_week', {}, true) || []).forEach(r => {
       if (r.week !== m.wk.k) return;
-      const key = r.game + '|' + (r.game === 'arcania' ? 'challenge' : r.diff); m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
+      const key = r.game + '|' + (SOLO(r.game) ? 'challenge' : r.diff); m.wk.best[key] = maxN(m.wk.best[key], r.score); c.synced[key] = maxN(c.synced[key], r.score);
     });
-    const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: p[0] === 'arcania' ? 'brutal' : p[1], score: m.wk.best[k], week: m.wk.k }; });   /* Arcania's HPS travels as game 'arcania' + diff 'brutal' */
-    if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + (e.game === 'arcania' ? 'challenge' : e.diff)] = e.score; }); }
+    const entries = Object.keys(m.wk.best).filter(k => m.wk.best[k] > (c.synced[k] || 0)).map(k => { const p = k.split('|'); return { game: p[0], diff: SOLO(p[0]) ? 'brutal' : p[1], score: m.wk.best[k], week: m.wk.k }; });   /* Arcania's HPS travels as game 'arcania' + diff 'brutal' */
+    if (entries.length) { await rpc('submit_scores', { p_entries: entries }, true); entries.forEach(e => { c.synced[e.game + '|' + (SOLO(e.game) ? 'challenge' : e.diff)] = e.score; }); }
     await rpc('save_data', { p_data: Object.assign({}, rd && typeof rd === 'object' ? rd : {}, { v: Math.max(1, (rd && rd.v) || 1), stats: m.stats, weeks: m.weeks || [] }) }, true);
     c.last = Date.now(); syncState = 'idle'; save();
   } catch (e) { syncState = e.offline ? 'offline' : 'error'; cl().lastError = e.message; }
@@ -1252,21 +1311,33 @@ async function fetchBoard(board) {
 
 /* Patch notes. PATCH = the CURRENT build only (shown on the Patch Notes page). APP_DATE is stamped by build.py.
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
-const APP_DATE = '2026-12-14';
+const APP_DATE = '2026-12-18';
 const PATCH = {
-  title: 'Question updates, weekly high scores and a smoother Arcadia',
+  title: 'ARCADIUS: the true endgame',
   items: [
+    'New endgame mode: ARCADIUS (HELLMODE), in dark red under Challenge. It is locked until you finish Easy Challenge, finish Difficult Challenge and score 10,000 in Brutal Challenge.',
+    'Seven hybrid games in random order, each played once per cycle: Tower of Words, Eyes, Death Sounds, Devil\'s Game, Butterfly Game, Country Culture and Arcadia Quiz. Then the cycle reshuffles and every game returns harder. It never ends until you fail.',
+    'Each completed game pays 100 x a multiplier that grows 0.1x per game. ARCADIUS is ranked by HPS and has its own leaderboard tab.',
+    'Challenge and ARCADIUS now carry their own highlighted tagline.',
+    'Version 2.8, build 29.'
+  ]
+};
+const PATCH_HISTORY = [
+  { build: 28, version: '2.8', date: '2026-12-17', title: 'Every Pokemon, anime films and colour movies', items: [
+    'Name a Pokemon now accepts all 1,025 species, Bulbasaur to Pecharunt. The 142 answers that were already there keep their rarity; the new ones are spread across all five tiers by how well known they are.',
+    'Name a movie: new movies from game and music franchises (BanG Dream!, Love Live!, Fate/Grand Order, Umamusume, Project SEKAI and more). Steins;Gate: The Movie is now Very Rare and no longer an answer for "main character is a child or teenager".',
+    'New Easy question: Name an anime film (Spirited Away, Your Name and more, 38 answers).',
+    'Eight new Easy questions about movies with a main character tied to a colour: blue, red, green, yellow, purple, pink, black and white.',
+    'New Difficult question: Name a fictional elemental power, element, or ability type (Fire to Genshin elements, Nen, Devil Fruits, bending, Breathing styles and Naruto releases).',
+    'Arcania asks a question that exists in two pools only once.'] },
+  { build: 27, version: '2.6', date: '2026-12-14', title: 'Question updates, weekly high scores and a smoother Arcadia', items: [
     'Detective question cleaned up: Eliot Ness, Moriarty, Arsène Lupin, Irene Adler and Mycroft Holmes were removed because they are not detectives, and names that were listed twice (like Holmes and Sherlock Holmes) are now one answer with aliases. New: Benoit Blanc, Shawn Spencer, Patrick Jane, Jake Peralta, L, Detective Pikachu, Houtarou Oreki and Kogoro Akechi.',
     'New Difficult question: Name an anime film (38 answers). Marvel movies added to Name a movie, and new answers in Name a science concept.',
     'Name a mathematical theory is now Name a scientific or mathematical theory, with 33 new scientific theories. The existing math ones are untouched.',
     'Arcadia and Arcania: typing an answer you already used now costs 4 seconds, like a wrong answer.',
     'High scores now reset every Monday too: New best and Best on the result screen are this week\'s. Your all-time best is still shown and kept, and Stats shows both.',
     'Smoother Arcadia and Arcania: the timer bar, the Arcania glow and the result screens are lighter on your phone.',
-    'ChatGPT added to Credits. The privacy policy now mentions player profiles.',
-    'Version 2.6, build 27.'
-  ]
-};
-const PATCH_HISTORY = [
+    'ChatGPT added to Credits. The privacy policy now mentions player profiles.'] },
   { build: 26, version: '2.6', date: '2026-12-12', title: 'Softer glow, previous best, real words only in Wordie', items: [
     'The Arcania edge glow became thinner and softer.',
     'A new best now also shows your previous best.',
@@ -1749,14 +1820,14 @@ function buildBoard() {
   else body = h('div', null,
     !signedIn() ? h('div', { class: 'bsign' }, h('span', null, 'Sign in to appear on the board.'), h('button', { class: 'btn small primary', onclick: () => { accMode = 'in'; openSettings('account'); } }, 'Sign in')) : null,
     h('div', { class: 'tablewrap' }, h('table', { class: 'stats board' },
-      boardTab === 'arcania' ? h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-challenge' }, 'HPS'))) :
+      (boardTab === 'arcania' || boardTab === 'arcadius') ? h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-challenge' }, 'HPS'))) :
       h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Player'), h('th', { class: 'd-easy' }, 'Easy'), h('th', { class: 'd-difficult' }, 'Difficult'), h('th', { class: 'd-brutal brut' }, boardTab === 'challenge' ? 'Brutal HPS' : 'Brutal'))),
       h('tbody', null, rows.length ? rows.map(r => h('tr', { class: me && r.username.toLowerCase() === me ? 'me' : '' },
         h('td', { class: 'rk' }, r.rank), h('td', null, h('button', { class: 'plink', onclick: () => openProfile(r.username), 'aria-label': 'View ' + r.username + ' profile' }, r.username)),
-        boardTab === 'arcania' ? h('td', { class: 'hps' }, h('b', null, r.brutal), h('small', null, 'HPS')) : [cell(r.easy, r.easy_game), cell(r.difficult, r.difficult_game), cell(r.brutal, r.brutal_game, true)]))
-        : h('tr', null, h('td', { colspan: boardTab === 'arcania' ? 3 : 5, class: 'empty' }, boardBusy ? 'Loading...' : 'No scores yet this week. Be the first.'))))),
+        (boardTab === 'arcania' || boardTab === 'arcadius') ? h('td', { class: 'hps' }, h('b', null, r.brutal), h('small', null, 'HPS')) : [cell(r.easy, r.easy_game), cell(r.difficult, r.difficult_game), cell(r.brutal, r.brutal_game, true)]))
+        : h('tr', null, h('td', { colspan: (boardTab === 'arcania' || boardTab === 'arcadius') ? 3 : 5, class: 'empty' }, boardBusy ? 'Loading...' : 'No scores yet this week. Be the first.'))))),
     h('p', { class: 'accnote bnote' }, boardMsg || (cache ? 'Updated ' + new Date(cache.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '')),
-    h('p', { class: 'accnote bnote' }, boardTab === 'arcania' ? 'Ranked by HPS (Highest Possible Score): your best Arcania run this week. Arcania scores are separate from every other game.' : 'Ranked by best score. Easy counts half and Difficult three quarters of a Brutal score. Scores shown are real. Tap a name to see that player.'));
+    h('p', { class: 'accnote bnote' }, boardTab === 'arcadius' ? 'Ranked by HPS (Highest Possible Score): your best ARCADIUS (HELLMODE) run this week. These scores are separate from every other mode.' : boardTab === 'arcania' ? 'Ranked by HPS (Highest Possible Score): your best Arcania run this week. Arcania scores are separate from every other game.' : 'Ranked by best score. Easy counts half and Difficult three quarters of a Brutal score. Scores shown are real. Tap a name to see that player.'));
   v.replaceChildren(
     h('header', { class: 'ghud' },
       h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => { showView('home'); buildHome(); try { if (location.hash === '#board') history.back(); } catch (e) { /* ignore */ } } }, '‹'),
@@ -1765,8 +1836,9 @@ function buildBoard() {
     h('div', { class: 'seg boardtabs' },
       h('button', { class: boardTab === 'hypox' ? 'on' : '', onclick: () => { boardTab = 'hypox'; buildBoard(); refreshBoard(); } }, 'Hypox'),
       h('button', { class: 'chal' + (boardTab === 'challenge' ? ' on' : ''), onclick: () => { boardTab = 'challenge'; buildBoard(); refreshBoard(); } }, 'Challenge'),
-      h('button', { class: 'arcn' + (boardTab === 'arcania' ? ' on' : ''), onclick: () => { boardTab = 'arcania'; buildBoard(); refreshBoard(); } }, 'Arcania')),
-    h('p', { class: 'weekline' }, boardTab === 'hypox' ? 'Every game except Challenge and Arcania' : boardTab === 'arcania' ? 'Arcania only · HPS' : 'Challenge only', ' · resets Monday · ', untilReset(), ' left'),
+      h('button', { class: 'arcn' + (boardTab === 'arcania' ? ' on' : ''), onclick: () => { boardTab = 'arcania'; buildBoard(); refreshBoard(); } }, 'Arcania'),
+      h('button', { class: 'hellt' + (boardTab === 'arcadius' ? ' on' : ''), onclick: () => { boardTab = 'arcadius'; buildBoard(); refreshBoard(); } }, 'ARCADIUS')),
+    h('p', { class: 'weekline' }, boardTab === 'hypox' ? 'Every game except Challenge, Arcania and ARCADIUS' : boardTab === 'arcania' ? 'Arcania only · HPS' : boardTab === 'arcadius' ? 'ARCADIUS (HELLMODE) only · HPS' : 'Challenge only', ' · resets Monday · ', untilReset(), ' left'),
     body);
 }
 
@@ -1784,23 +1856,25 @@ async function openProfile(name) {
   try { pr = await rpc('player_profile', { p_name: name }, false); }
   catch (e) { return shell(h('p', { class: 'accnote' }, e.offline ? 'You are offline. Profiles need an internet connection.' : 'Could not load this profile: ' + e.message)); }
   if (!pr) return shell(h('p', { class: 'accnote' }, 'This player was not found. They may have deleted their account.'));
-  const key = (g, d) => g === 'arcania' ? 'arcania|challenge' : g + '|' + d;
+  const key = (g, d) => (g === 'arcania' || g === 'arcadius') ? g + '|challenge' : g + '|' + d;
   const wk = {}; (pr.this_week || []).forEach(x => { wk[key(x.game, x.diff)] = x.score; });
   const games = GAMES.filter(g => !g.diffs), st = pr.stats || {};
   const n = v => v ? String(v) : '–';
   const gridRow = g => { const r = st[g.id] || {};
     return h('tr', null, h('td', null, h('strong', null, g.name)), DIFFS.map(d => { const b = (r[d] || {}).best || 0, w = wk[g.id + '|' + d] || 0, pl = (r[d] || {}).plays || 0;
       return h('td', null, h('b', null, n(b)), h('small', null, pl ? pl + ' play' + (pl === 1 ? '' : 's') : '')); })); };
-  const arc = (st.arcania || {}).challenge || {}, arcWk = wk['arcania|challenge'] || 0;
+  const arc = (st.arcania || {}).challenge || {}, arcWk = wk['arcania|challenge'] || 0, hel = (st.arcadius || {}).challenge || {}, helWk = wk['arcadius|challenge'] || 0;
   const wkRows = games.filter(g => DIFFS.some(d => wk[g.id + '|' + d])).map(g => h('tr', null, h('td', null, h('strong', null, g.name)), DIFFS.map(d => h('td', null, h('b', null, n(wk[g.id + '|' + d]))))));
   const hist = (pr.history || []).map(w => { const sc = (w.scores || []).slice().sort((a, b) => b.score - a.score), top = sc[0];
-    return h('div', { class: 'ph-w' }, h('div', null, h('strong', null, weekLabel(w.week)), h('small', null, sc.length + ' records')), top ? h('div', { class: 'ph-t' }, h('b', null, top.score), h('small', null, (top.game === 'arcania' ? 'Arcania HPS' : gameName(top.game) + ' ' + (DNAME[top.diff] || top.diff)))) : null); });
+    return h('div', { class: 'ph-w' }, h('div', null, h('strong', null, weekLabel(w.week)), h('small', null, sc.length + ' records')), top ? h('div', { class: 'ph-t' }, h('b', null, top.score), h('small', null, (top.game === 'arcania' ? 'Arcania HPS' : top.game === 'arcadius' ? 'ARCADIUS HPS' : gameName(top.game) + ' ' + (DNAME[top.diff] || top.diff)))) : null); });
   const head = (a, b) => h('thead', null, h('tr', null, h('th', null, a), DIFFS.map(d => h('th', { class: 'd-' + d }, DNAME[d]))));
   shell(h('div', { class: 'profbody' },
     h('p', { class: 'accnote' }, 'Joined ' + new Date(pr.joined).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })),
     h('div', { class: 'an-tiles' },
       h('div', { class: 'an-t' }, h('span', null, 'Arcania HPS'), h('b', null, n(arcWk)), h('small', null, 'this week')),
-      h('div', { class: 'an-t' }, h('span', null, 'Arcania best'), h('b', null, n(arc.best)), h('small', null, arc.plays ? arc.plays + ' run' + (arc.plays === 1 ? '' : 's') : 'no runs'))),
+      h('div', { class: 'an-t' }, h('span', null, 'Arcania best'), h('b', null, n(arc.best)), h('small', null, arc.plays ? arc.plays + ' run' + (arc.plays === 1 ? '' : 's') : 'no runs')),
+      h('div', { class: 'an-t' }, h('span', null, 'ARCADIUS HPS'), h('b', null, n(helWk)), h('small', null, 'this week')),
+      h('div', { class: 'an-t' }, h('span', null, 'ARCADIUS best'), h('b', null, n(hel.best)), h('small', null, hel.plays ? hel.plays + ' run' + (hel.plays === 1 ? '' : 's') : 'no runs'))),
     h('h4', { class: 'an-h' }, 'This week'),
     wkRows.length ? h('div', { class: 'tablewrap' }, h('table', { class: 'stats' }, head('Game'), h('tbody', null, wkRows))) : h('p', { class: 'accnote' }, 'No scores yet this week.'),
     h('h4', { class: 'an-h' }, 'All-time bests'),
@@ -3188,6 +3262,75 @@ ARC_RAW.brutal.push(['Name a type of gemstone cut', 'Gemology', `Round brilliant
   ].join('|')]);
 })();
 
+/* Arcadia patch 6 (build 28). Full Pokemon species list, movie additions, Steins;Gate corrections, new Easy anime film question,
+   seven colour-movie questions and a fictional elemental power question. Runs once at load, before questions are built. */
+(function () {
+  const log = (globalThis.ARC_PATCH_LOG = globalThis.ARC_PATCH_LOG || []);
+  const nk = s => normAns(s);
+  const parse = list => list.split('|').map(t => { const p = t.split('~'); return { name: p[0], tier: +p[1], al: p.slice(2) }; });
+  const join = es => es.map(e => [e.name, e.tier].concat(e.al).join('~')).join('|');
+  const keysOf = e => [e.name].concat(e.al.filter(a => a.charAt(0) !== '=')).map(nk);
+  const find = (diff, q) => ARC_RAW[diff].find(r => r[0] === q);
+  function edit(diff, q, spec) {
+    const row = find(diff, q); if (!row) { log.push('MISSING QUESTION ' + q); return; }
+    const es = parse(row[2]); const idx = n => es.findIndex(e => keysOf(e).indexOf(nk(n)) >= 0);
+    (spec.remove || []).forEach(n => { let i; while ((i = idx(n)) >= 0) es.splice(i, 1); });
+    Object.keys(spec.add || {}).forEach(t => spec.add[t].forEach(s => {
+      const p = s.split('~'), e = { name: p[0], tier: +t, al: [] };
+      if (idx(e.name) >= 0) { log.push('SKIP existing answer ' + e.name + ' in ' + q); return; }
+      p.slice(1).forEach(a => { if (idx(a) >= 0 || nk(a) === nk(e.name) || e.al.some(x => nk(x) === nk(a))) log.push('SKIP alias ' + a + ' for ' + e.name); else e.al.push(a); });
+      es.push(e);
+    }));
+    row[2] = join(es);
+  }
+  function addQ(diff, q, cat, tiers) {
+    const out = []; Object.keys(tiers).forEach(t => tiers[t].forEach(s => out.push(s.split('~').length ? [s.split('~')[0], t].concat(s.split('~').slice(1)).join('~') : s)));
+    ARC_RAW[diff].push([q, cat, out.join('|')]);
+  }
+  /* 1. Pokemon: the complete species list (existing tiers and aliases are kept for answers that already existed) */
+  (function () {
+    const row = find('easy', 'Name a Pokemon'); if (!row) { log.push('MISSING Pokemon'); return; }
+    const old = parse(row[2]), fresh = parse("Bulbasaur~4|Ivysaur~2|Venusaur~4|Charmander~4|Charmeleon~2|Charizard~4|Squirtle~4|Wartortle~2|Blastoise~4|Caterpie~2|Metapod~4|Butterfree~2|Weedle~4|Kakuna~4|Beedrill~3|Pidgey~2|Pidgeotto~4|Pidgeot~3|Rattata~2|Raticate~3|Spearow~3|Fearow~3|Ekans~3|Arbok~3|Pikachu~4|Raichu~2|Sandshrew~2|Sandslash~3|Nidoran♀~4~Nidoran Female|Nidorina~4|Nidoqueen~3|Nidoran♂~4~Nidoran Male|Nidorino~4|Nidoking~3|Clefairy~2|Clefable~3|Vulpix~4|Ninetales~4|Jigglypuff~4|Wigglytuff~3|Zubat~4|Golbat~4|Oddish~4|Gloom~4|Vileplume~3|Paras~3|Parasect~4|Venonat~3|Venomoth~4|Diglett~3|Dugtrio~4|Meowth~4|Persian~4|Psyduck~4|Golduck~3|Mankey~3|Primeape~3|Growlithe~4|Arcanine~4|Poliwag~3|Poliwhirl~4|Poliwrath~3|Abra~4|Kadabra~3|Alakazam~4|Machop~4|Machoke~3|Machamp~4|Bellsprout~3|Weepinbell~4|Victreebel~3|Tentacool~3|Tentacruel~3|Geodude~4|Graveler~4|Golem~2|Ponyta~3|Rapidash~3|Slowpoke~4|Slowbro~3|Magnemite~4|Magneton~3|Farfetch'd~4|Doduo~4|Dodrio~3|Seel~4|Dewgong~3|Grimer~4|Muk~3|Shellder~4|Cloyster~4|Gastly~4|Haunter~4|Gengar~4|Onix~4|Drowzee~4|Hypno~4|Krabby~4|Kingler~3|Voltorb~4|Electrode~3|Exeggcute~4|Exeggutor~3|Cubone~4|Marowak~3|Hitmonlee~4|Hitmonchan~4|Lickitung~4|Koffing~4|Weezing~3|Rhyhorn~4|Rhydon~3|Chansey~4|Tangela~4|Kangaskhan~4|Horsea~4|Seadra~4|Goldeen~4|Seaking~3|Staryu~4|Starmie~4|Mr. Mime~4~Mister Mime|Scyther~4|Jynx~4|Electabuzz~4|Magmar~4|Pinsir~4|Tauros~4|Magikarp~4|Gyarados~4|Lapras~4|Ditto~4|Eevee~4|Vaporeon~4|Jolteon~4|Flareon~4|Porygon~4|Omanyte~4|Omastar~4|Kabuto~4|Kabutops~4|Aerodactyl~4|Snorlax~4|Articuno~4|Zapdos~4|Moltres~4|Dratini~4|Dragonair~4|Dragonite~4|Mewtwo~4|Mew~4|Chikorita~2|Bayleef~4|Meganium~2|Cyndaquil~2|Quilava~4|Typhlosion~2|Totodile~2|Croconaw~4|Feraligatr~2|Sentret~3|Furret~4|Hoothoot~3|Noctowl~4|Ledyba~3|Ledian~4|Spinarak~3|Ariados~4|Crobat~3|Chinchou~4|Lanturn~4|Pichu~2|Cleffa~3|Igglybuff~3|Togepi~4|Togetic~3|Natu~3|Xatu~3|Mareep~3|Flaaffy~4|Ampharos~2|Bellossom~3|Marill~4|Azumarill~3|Sudowoodo~4|Politoed~3|Hoppip~4|Skiploom~4|Jumpluff~4|Aipom~4|Sunkern~4|Sunflora~4|Yanma~4|Wooper~4|Quagsire~3|Espeon~4|Umbreon~4|Murkrow~4|Slowking~3|Misdreavus~3|Unown~3|Wobbuffet~4|Girafarig~3|Pineco~4|Forretress~4|Dunsparce~4|Gligar~4|Steelix~3|Snubbull~4|Granbull~4|Qwilfish~4|Scizor~4|Shuckle~3|Heracross~3|Sneasel~3|Teddiursa~4|Ursaring~3|Slugma~4|Magcargo~4|Swinub~4|Piloswine~4|Corsola~4|Remoraid~4|Octillery~4|Delibird~4|Mantine~4|Skarmory~4|Houndour~4|Houndoom~3|Kingdra~3|Phanpy~4|Donphan~4|Porygon2~4|Stantler~4|Smeargle~4|Tyrogue~4|Hitmontop~4|Smoochum~4|Elekid~4|Magby~4|Miltank~4|Blissey~2|Raikou~4|Entei~4|Suicune~4|Larvitar~3|Pupitar~3|Tyranitar~4|Lugia~4|Ho-Oh~4~Ho Oh|Celebi~4|Treecko~4|Grovyle~3|Sceptile~2|Torchic~4|Combusken~3|Blaziken~4|Mudkip~4|Marshtomp~3|Swampert~2|Poochyena~3|Mightyena~3|Zigzagoon~3|Linoone~4|Wurmple~4|Silcoon~4|Beautifly~4|Cascoon~4|Dustox~4|Lotad~4|Lombre~4|Ludicolo~4|Seedot~4|Nuzleaf~4|Shiftry~4|Taillow~4|Swellow~4|Wingull~4|Pelipper~4|Ralts~3|Kirlia~3|Gardevoir~4|Surskit~4|Masquerain~4|Shroomish~4|Breloom~3|Slakoth~4|Vigoroth~4|Slaking~3|Nincada~4|Ninjask~4|Shedinja~3|Whismur~4|Loudred~4|Exploud~3|Makuhita~4|Hariyama~3|Azurill~4|Nosepass~4|Skitty~4|Delcatty~4|Sableye~3|Mawile~3|Aron~3|Lairon~4|Aggron~3|Meditite~4|Medicham~3|Electrike~4|Manectric~3|Plusle~4|Minun~4|Volbeat~4|Illumise~4|Roselia~3|Gulpin~4|Swalot~4|Carvanha~4|Sharpedo~3|Wailmer~3|Wailord~2|Numel~4|Camerupt~3|Torkoal~3|Spoink~4|Grumpig~4|Spinda~3|Trapinch~3|Vibrava~4|Flygon~3|Cacnea~4|Cacturne~3|Swablu~3|Altaria~3|Zangoose~3|Seviper~3|Lunatone~4|Solrock~4|Barboach~4|Whiscash~4|Corphish~4|Crawdaunt~4|Baltoy~4|Claydol~4|Lileep~4|Cradily~4|Anorith~4|Armaldo~4|Feebas~3|Milotic~2|Castform~3|Kecleon~3|Shuppet~3|Banette~3|Duskull~3|Dusclops~3|Tropius~3|Chimecho~4|Absol~4|Wynaut~4|Snorunt~3|Glalie~3|Spheal~4|Sealeo~4|Walrein~4|Clamperl~4|Huntail~4|Gorebyss~4|Relicanth~3|Luvdisc~3|Bagon~3|Shelgon~4|Salamence~2|Beldum~3|Metang~3|Metagross~4|Regirock~3|Regice~3|Registeel~3|Latias~2|Latios~2|Kyogre~4|Groudon~4|Rayquaza~4|Jirachi~2|Deoxys~2|Turtwig~5|Grotle~3|Torterra~2|Chimchar~5|Monferno~3|Infernape~2|Piplup~5|Prinplup~3|Empoleon~2|Starly~5|Staravia~4|Staraptor~3|Bidoof~3|Bibarel~4|Kricketot~4|Kricketune~5|Shinx~4|Luxio~4|Luxray~3|Budew~4|Roserade~3|Cranidos~5|Rampardos~4|Shieldon~4|Bastiodon~5|Burmy~4|Wormadam~4|Mothim~5|Combee~4|Vespiquen~4|Pachirisu~5|Buizel~4|Floatzel~4|Cherubi~5|Cherrim~4|Shellos~4|Gastrodon~5|Ambipom~4|Drifloon~3|Drifblim~5|Buneary~3|Lopunny~4|Mismagius~3|Honchkrow~3|Glameow~4|Purugly~5|Chingling~4|Stunky~4|Skuntank~5|Bronzor~4|Bronzong~4|Bonsly~5|Mime Jr.~4|Happiny~3|Chatot~5|Spiritomb~3|Gible~2|Gabite~5|Garchomp~4|Munchlax~3|Riolu~2|Lucario~4|Hippopotas~4|Hippowdon~5|Skorupi~4|Drapion~4|Croagunk~5|Toxicroak~3|Carnivine~4|Finneon~5|Lumineon~4|Mantyke~4|Snover~5|Abomasnow~3|Weavile~3|Magnezone~3|Lickilicky~4|Rhyperior~3|Tangrowth~5|Electivire~3|Magmortar~3|Togekiss~2|Yanmega~4|Leafeon~4|Glaceon~5|Gliscor~3|Mamoswine~3|Porygon-Z~3|Gallade~2|Probopass~4|Dusknoir~3|Froslass~3|Rotom~3|Uxie~3|Mesprit~3|Azelf~3|Dialga~2|Palkia~2|Heatran~3|Regigigas~3|Giratina~2|Cresselia~3|Phione~5|Manaphy~3|Darkrai~2|Shaymin~3|Arceus~2|Victini~3|Snivy~3|Servine~5|Serperior~2|Tepig~3|Pignite~4|Emboar~2|Oshawott~3|Dewott~5|Samurott~2|Patrat~5|Watchog~4|Lillipup~5|Herdier~4|Stoutland~5|Purrloin~4|Liepard~5|Pansage~4|Simisage~5|Pansear~4|Simisear~5|Panpour~4|Simipour~5|Munna~4|Musharna~5|Pidove~3|Tranquill~5|Unfezant~4|Blitzle~5|Zebstrika~4|Roggenrola~5|Boldore~4|Gigalith~5|Woobat~4|Swoobat~5|Drilbur~4|Excadrill~3|Audino~4|Timburr~5|Gurdurr~4|Conkeldurr~3|Tympole~4|Palpitoad~5|Seismitoad~4|Throh~5|Sawk~4|Sewaddle~5|Swadloon~4|Leavanny~5|Venipede~4|Whirlipede~5|Scolipede~4|Cottonee~5|Whimsicott~3|Petilil~5|Lilligant~3|Basculin~5|Sandile~3|Krokorok~5|Krookodile~3|Darumaka~5|Darmanitan~3|Maractus~5|Dwebble~4|Crustle~5|Scraggy~4|Scrafty~3|Sigilyph~4|Yamask~5|Cofagrigus~4|Tirtouga~5|Carracosta~4|Archen~5|Archeops~4|Trubbish~5|Garbodor~4|Zorua~5|Zoroark~4|Minccino~5|Cinccino~4|Gothita~5|Gothorita~4|Gothitelle~5|Solosis~4|Duosion~5|Reuniclus~3|Ducklett~5|Swanna~4|Vanillite~5|Vanillish~4|Vanilluxe~3|Deerling~4|Sawsbuck~5|Emolga~3|Karrablast~5|Escavalier~4|Foongus~5|Amoonguss~4|Frillish~5|Jellicent~4|Alomomola~5|Joltik~3|Galvantula~5|Ferroseed~4|Ferrothorn~3|Klink~4|Klang~5|Klinklang~4|Tynamo~5|Eelektrik~4|Eelektross~3|Elgyem~4|Beheeyem~5|Litwick~3|Lampent~5|Chandelure~3|Axew~3|Fraxure~4|Haxorus~3|Cubchoo~4|Beartic~3|Cryogonal~4|Shelmet~5|Accelgor~4|Stunfisk~5|Mienfoo~4|Mienshao~3|Druddigon~4|Golett~5|Golurk~3|Pawniard~5|Bisharp~3|Bouffalant~5|Rufflet~4|Braviary~3|Vullaby~4|Mandibuzz~3|Heatmor~4|Durant~5|Deino~3|Zweilous~5|Hydreigon~3|Larvesta~5|Volcarona~3|Cobalion~3|Terrakion~3|Virizion~3|Tornadus~3|Thundurus~3|Reshiram~2|Zekrom~2|Landorus~3|Kyurem~2|Keldeo~3|Meloetta~3|Genesect~3|Chespin~3|Quilladin~4|Chesnaught~2|Fennekin~3|Braixen~3|Delphox~2|Froakie~3|Frogadier~4|Greninja~5|Bunnelby~4|Diggersby~5|Fletchling~4|Fletchinder~5|Talonflame~3|Scatterbug~5|Spewpa~4|Vivillon~5|Litleo~4|Pyroar~3|Flabébé~4~Flabebe|Floette~5|Florges~4|Skiddo~5|Gogoat~4|Pancham~3|Pangoro~3|Furfrou~3|Espurr~3|Meowstic~3|Honedge~3|Doublade~5|Aegislash~3|Spritzee~5|Aromatisse~4|Swirlix~5|Slurpuff~4|Inkay~3|Malamar~4|Binacle~5|Barbaracle~4|Skrelp~5|Dragalge~4|Clauncher~3|Clawitzer~4|Helioptile~5|Heliolisk~4|Tyrunt~5|Tyrantrum~3|Amaura~5|Aurorus~3|Sylveon~5|Hawlucha~3|Dedenne~3|Carbink~4|Goomy~3|Sliggoo~4|Goodra~3|Klefki~3|Phantump~5|Trevenant~3|Pumpkaboo~5|Gourgeist~4|Bergmite~5|Avalugg~4|Noibat~5|Noivern~3|Xerneas~3|Yveltal~3|Zygarde~3|Diancie~3|Hoopa~3|Volcanion~3|Rowlet~5|Dartrix~3|Decidueye~2|Litten~4|Torracat~3|Incineroar~2|Popplio~5|Brionne~3|Primarina~2|Pikipek~4|Trumbeak~5|Toucannon~4|Yungoos~5|Gumshoos~4|Grubbin~5|Charjabug~4|Vikavolt~5|Crabrawler~4|Crabominable~5|Oricorio~3|Cutiefly~3|Ribombee~4|Rockruff~3|Lycanroc~3|Wishiwashi~5|Mareanie~4|Toxapex~3|Mudbray~4|Mudsdale~5|Dewpider~4|Araquanid~5|Fomantis~4|Lurantis~5|Morelull~4|Shiinotic~5|Salandit~4|Salazzle~3|Stufful~3|Bewear~3|Bounsweet~4|Steenee~5|Tsareena~3|Comfey~5|Oranguru~4|Passimian~5|Wimpod~4|Golisopod~5|Sandygast~4|Palossand~5|Pyukumuku~4|Type: Null~3|Silvally~3|Minior~5|Komala~3|Turtonator~3|Togedemaru~3|Mimikyu~5|Bruxish~4|Drampa~5|Dhelmise~4|Jangmo-o~5|Hakamo-o~4|Kommo-o~3|Tapu Koko~3|Tapu Lele~3|Tapu Bulu~3|Tapu Fini~3|Cosmog~3|Cosmoem~5|Solgaleo~2|Lunala~2|Nihilego~4|Buzzwole~5|Pheromosa~4|Xurkitree~5|Celesteela~4|Kartana~5|Guzzlord~4|Necrozma~2|Magearna~3|Marshadow~3|Poipole~4|Naganadel~5|Stakataka~4|Blacephalon~5|Zeraora~3|Meltan~3|Melmetal~3|Grookey~3|Thwackey~4|Rillaboom~2|Scorbunny~3|Raboot~5|Cinderace~4|Sobble~3|Drizzile~4|Inteleon~2|Skwovet~3|Greedent~3|Rookidee~3|Corvisquire~5|Corviknight~2|Blipbug~5|Dottler~4|Orbeetle~3|Nickit~4|Thievul~3|Gossifleur~4|Eldegoss~5|Wooloo~3|Dubwool~3|Chewtle~4|Drednaw~3|Yamper~3|Boltund~3|Rolycoly~4|Carkol~5|Coalossal~4|Applin~5|Flapple~4|Appletun~5|Silicobra~4|Sandaconda~5|Cramorant~4|Arrokuda~5|Barraskewda~4|Toxel~5|Toxtricity~3|Sizzlipede~5|Centiskorch~4|Clobbopus~5|Grapploct~4|Sinistea~5|Polteageist~4|Hatenna~5|Hattrem~4|Hatterene~3|Impidimp~4|Morgrem~5|Grimmsnarl~3|Obstagoon~3|Perrserker~3|Cursola~5|Sirfetch'd~3|Mr. Rime~3~Mister Rime|Runerigus~4|Milcery~5|Alcremie~3|Falinks~3|Pincurchin~4|Snom~5|Frosmoth~4|Stonjourner~5|Eiscue~3|Indeedee~3|Morpeko~3|Cufant~5|Copperajah~4|Dracozolt~5|Arctozolt~4|Dracovish~3|Arctovish~4|Duraludon~3|Dreepy~3|Drakloak~5|Dragapult~2|Zacian~5|Zamazenta~4|Eternatus~5|Kubfu~3|Urshifu~3|Zarude~3|Regieleki~3|Regidrago~3|Glastrier~3|Spectrier~3|Calyrex~3|Wyrdeer~4|Kleavor~5|Ursaluna~3|Basculegion~5|Sneasler~3|Overqwil~5|Enamorus~3|Sprigatito~3|Floragato~3|Meowscarada~2|Fuecoco~3|Crocalor~3|Skeledirge~2|Quaxly~3|Quaxwell~3|Quaquaval~2|Lechonk~3|Oinkologne~5|Tarountula~4|Spidops~5|Nymble~4|Lokix~5|Pawmi~3|Pawmo~5|Pawmot~4|Tandemaus~3|Maushold~3|Fidough~3|Dachsbun~4|Smoliv~5|Dolliv~4|Arboliva~5|Squawkabilly~4|Nacli~5|Naclstack~4|Garganacl~5|Charcadet~4|Armarouge~3|Ceruledge~3|Tadbulb~5|Bellibolt~4|Wattrel~5|Kilowattrel~4|Maschiff~5|Mabosstiff~4|Shroodle~5|Grafaiai~4|Bramblin~5|Brambleghast~4|Toedscool~5|Toedscruel~4|Klawf~5|Capsakid~4|Scovillain~5|Rellor~4|Rabsca~5|Flittle~4|Espathra~5|Tinkatink~4|Tinkatuff~5|Tinkaton~3|Wiglett~3|Wugtrio~4|Bombirdier~3|Finizen~4|Palafin~3|Varoom~4|Revavroom~5|Cyclizar~3|Orthworm~5|Glimmet~4|Glimmora~5|Greavard~4|Houndstone~5|Flamigo~4|Cetoddle~5|Cetitan~3|Veluza~5|Dondozo~4|Tatsugiri~3|Annihilape~3|Clodsire~5|Farigiraf~3|Dudunsparce~5|Kingambit~3|Great Tusk~3|Scream Tail~4|Brute Bonnet~5|Flutter Mane~3|Slither Wing~5|Sandy Shocks~4|Iron Treads~3|Iron Bundle~3|Iron Hands~3|Iron Jugulis~4|Iron Moth~5|Iron Thorns~4|Frigibax~5|Arctibax~4|Baxcalibur~3|Gimmighoul~3|Gholdengo~3|Wo-Chien~3|Chien-Pao~3|Ting-Lu~3|Chi-Yu~3|Roaring Moon~3|Iron Valiant~3|Koraidon~3|Miraidon~3|Walking Wake~3|Iron Leaves~3|Dipplin~4|Poltchageist~5|Sinistcha~3|Okidogi~5|Munkidori~4|Fezandipiti~5|Ogerpon~3|Archaludon~3|Hydrapple~4|Gouging Fire~3|Raging Bolt~3|Iron Boulder~3|Iron Crown~3|Terapagos~3|Pecharunt~3");
+    const next = fresh.map(f => { const o = old.find(e => keysOf(e).indexOf(nk(f.name)) >= 0);
+      if (!o) return f; const al = o.al.slice(); f.al.forEach(a => { if (!al.some(x => nk(x) === nk(a))) al.push(a); }); return { name: f.name, tier: o.tier, al }; });
+    old.forEach(o => { if (!next.some(n => keysOf(n).indexOf(nk(o.name)) >= 0)) { next.push(o); log.push('KEPT old Pokemon answer not in species list: ' + o.name); } });
+    row[2] = join(next);
+  })();
+  /* 2. Movies from game-based franchises */
+  edit('easy', 'Name a movie', { remove: ['Steins;Gate: The Movie — Load Region of Déjà Vu'], add: {
+    1: ["COLORFUL STAGE! The Movie: A Miku Who Can't Sing~Project SEKAI~Project Sekai the Movie~Colorful Stage The Movie"],
+    2: ["BanG Dream! Poppin'Dream!~Poppin Dream", 'Love Live! The School Idol Movie', 'Love Live! Sunshine!! The School Idol Movie: Over the Rainbow~Over the Rainbow'],
+    3: ['Umamusume: Pretty Derby – Beginning of a New Era~Umamusume Pretty Derby', 'Ensemble Stars!! -Road to Show!!-~Ensemble Stars Road to Show', 'BanG Dream! FILM LIVE', 'BanG Dream! FILM LIVE 2nd Stage', 'BanG Dream! Episode of Roselia I: Promise', 'BanG Dream! Episode of Roselia II: Song I am.~Song I am'],
+    4: ['Fate/Grand Order – Divine Realm of the Round Table: Camelot Wandering; Agateram~Camelot Wandering~Camelot Wandering Agateram', 'Fate/Grand Order – Divine Realm of the Round Table: Camelot Paladin; Agateram~Camelot Paladin~Camelot Paladin Agateram', 'Fate/Grand Order: Final Singularity – Grand Temple of Time: Solomon~Final Singularity Grand Temple of Time~Grand Temple of Time Solomon',
+       'Love Live! Nijigasaki High School Idol Club The Movie – Finale – Chapter 1', 'Love Live! Nijigasaki High School Idol Club The Movie – Finale – Chapter 2',
+       'Steins;Gate: The Movie − Load Region of Déjà Vu~Steins;Gate Movie~Steins;Gate The Movie~Fuka Ryoiki no Deja vu~Fuka Ryouiki no Deja vu~Load Region of Deja Vu'] } });
+  edit('easy', 'Name a movie where the main character is a child or teenager', { remove: ['Steins;Gate the Movie', 'Steins;Gate: The Movie — Load Region of Déjà Vu', 'Steins;Gate: The Movie − Load Region of Déjà Vu'] });
+  /* 3. New Easy questions */
+  addQ('easy', 'Name an anime film', 'Anime', {
+    1: ['Spirited Away', 'Your Name~Kimi no Na wa', 'A Silent Voice~Koe no Katachi', 'Demon Slayer: Mugen Train~Mugen Train', 'Princess Mononoke', "Howl's Moving Castle", 'The Boy and the Heron'],
+    2: ['Weathering with You~Tenki no Ko', 'Suzume~Suzume no Tojimari', 'My Neighbor Totoro~Totoro', "Kiki's Delivery Service~Kiki", 'Ponyo', 'Akira', 'The First Slam Dunk~First Slam Dunk', 'The End of Evangelion~End of Evangelion~Evangelion The End of Evangelion'],
+    3: ['Perfect Blue', 'Paprika', 'Ghost in the Shell~Ghost in the Shell 1995', 'Wolf Children~Ookami Kodomo no Ame to Yuki', 'The Girl Who Leapt Through Time~Toki wo Kakeru Shoujo', 'Summer Wars', 'The Garden of Words~Garden of Words~Kotonoha no Niwa', 'The Wind Rises~Kaze Tachinu'],
+    4: ['Steins;Gate: The Movie − Load Region of Déjà Vu~Steins;Gate Movie~Steins;Gate The Movie~Fuka Ryouiki no Deja vu~Load Region of Deja Vu', 'Millennium Actress~Sennen Joyu', 'Tokyo Godfathers', 'Redline', 'The Tale of the Princess Kaguya~Princess Kaguya', 'The Night Is Short, Walk on Girl~Night Is Short Walk on Girl~Yoru wa Mijikashi Arukeyo Otome', 'In This Corner of the World~Kono Sekai no Katasumi ni'],
+    5: ["Angel's Egg~Tenshi no Tamago", 'Jin-Roh: The Wolf Brigade~Jin-Roh~Jin Roh', 'Patlabor 2: The Movie~Patlabor 2', 'Memories', 'Mind Game', 'The Sky Crawlers~Sky Crawlers', 'The Place Promised in Our Early Days~Place Promised in Our Early Days~Kumo no Mukou Yakusoku no Basho', 'The Disappearance of Haruhi Suzumiya~Disappearance of Haruhi Suzumiya~Haruhi Suzumiya no Shoshitsu'] });
+  const colour = (q, t) => addQ('easy', q, 'Movies', t);
+  colour('Name a movie with a blue-associated main character', { 1: ['Sonic the Hedgehog~Sonic Movie', 'The Smurfs~Smurfs', 'Avatar'], 2: ['Blue Beetle', "Blue's Big City Adventure~Blue's Big City Adventure"], 3: ['Megamind'] });
+  colour('Name a movie with a red-associated main character', { 1: ['The Little Mermaid~Little Mermaid', 'The Angry Birds Movie~Angry Birds Movie~Angry Birds', 'Turning Red'], 2: ['Brave', 'Deadpool'], 3: ['One Piece Film: Red~One Piece Red'] });
+  colour('Name a movie with a green-associated main character', { 1: ['Shrek', 'The Grinch~Grinch~How the Grinch Stole Christmas', 'Hulk~The Hulk~The Incredible Hulk'], 2: ['The Mask~Mask', 'Teenage Mutant Ninja Turtles~TMNT'], 3: ['Rango', 'Green Lantern'] });
+  colour('Name a movie with a yellow-associated main character', { 1: ['The SpongeBob SquarePants Movie~SpongeBob Movie~Spongebob SquarePants Movie', 'Minions~The Minions', 'Winnie the Pooh~Pooh'], 2: ['Detective Pikachu~Pokemon Detective Pikachu', 'The Simpsons Movie~Simpsons Movie'], 3: ['Bee Movie'] });
+  colour('Name a movie with a purple-associated main character', { 1: ["Barney's Great Adventure~Barney"], 2: ['Home~Home 2015'], 3: ['Harold and the Purple Crayon'] });
+  colour('Name a movie with a pink-associated main character', { 1: ['Barbie~Barbie The Movie', 'Trolls'], 2: ['Strawberry Shortcake: The Sweet Dreams Movie~Strawberry Shortcake~Sweet Dreams Movie'], 3: ['My Little Pony: The Movie~My Little Pony The Movie 2017~My Little Pony Movie'] });
+  colour('Name a movie with a black-associated main character', { 1: ['Black Panther', 'Batman~The Batman'], 2: ['Black Adam', 'The Crow~Crow'], 3: ['Black Beauty', 'The Black Stallion~Black Stallion'] });
+  colour('Name a movie with a white-associated main character', { 1: ['Snow White~Snow White and the Seven Dwarfs'], 2: ['White Snake~White Snake 2019'], 3: ['The White Haired Witch of Lunar Kingdom~White Haired Witch of Lunar Kingdom~White Haired Witch'] });
+  /* 4. Difficult: fictional elemental power / element / ability type */
+  addQ('difficult', 'Name a fictional elemental power, element, or ability type', 'Fiction', {
+    1: ['Fire', 'Water', 'Earth', 'Air', 'Wind', 'Lightning', 'Ice', 'Light', 'Darkness', 'Psychic', 'Poison', 'Metal'],
+    2: ['Anemo', 'Geo', 'Electro', 'Dendro', 'Hydro', 'Pyro', 'Cryo', 'Fusion', 'Glacio', 'Aero', 'Spectro', 'Havoc', 'Quantum', 'Imaginary', 'Physical'],
+    3: ['Enhancement~Nen Enhancement', 'Emission~Nen Emission', 'Manipulation~Nen Manipulation', 'Transmutation~Nen Transmutation', 'Conjuration~Nen Conjuration', 'Specialization~Nen Specialization', 'Paramecia', 'Zoan', 'Logia',
+       'Fire Release', 'Wind Release', 'Lightning Release', 'Earth Release', 'Water Release', 'Yin Release', 'Yang Release', 'Airbending', 'Waterbending', 'Earthbending', 'Firebending', 'Energybending'],
+    4: ['Metalbending', 'Bloodbending', 'Lavabending', 'Lightningbending', 'Combustionbending', 'Water Breathing', 'Flame Breathing', 'Thunder Breathing', 'Wind Breathing', 'Stone Breathing', 'Mist Breathing', 'Love Breathing', 'Serpent Breathing', 'Sound Breathing', 'Insect Breathing', 'Flower Breathing', 'Beast Breathing', 'Sun Breathing', 'Moon Breathing'],
+    5: ['Yin-Yang Release', 'Ice Release', 'Wood Release', 'Lava Release', 'Magnet Release', 'Boil Release', 'Scorch Release', 'Explosion Release', 'Storm Release', 'Particle Style~Dust Release'] });
+})();
+
 /* ===================== COUNTRY CHALLENGE DATA ===================== */
 const CT_LIST = [["AF","Afghanistan",[],"AS"],["AL","Albania",[],"EU"],["DZ","Algeria",[],"AF"],["AD","Andorra",[],"EU"],["AO","Angola",[],"AF"],["AG","Antigua and Barbuda",["Antigua","Barbuda"],"NA"],["AR","Argentina",[],"SA"],["AM","Armenia",[],"AS"],["AU","Australia",[],"OC"],["AT","Austria",[],"EU"],["AZ","Azerbaijan",[],"AS"],["BS","Bahamas",["The Bahamas"],"NA"],["BH","Bahrain",[],"AS"],["BD","Bangladesh",[],"AS"],["BB","Barbados",[],"NA"],["BY","Belarus",["Byelorussia","White Russia"],"EU"],["BE","Belgium",[],"EU"],["BZ","Belize",[],"NA"],["BJ","Benin",[],"AF"],["BT","Bhutan",[],"AS"],["BO","Bolivia",[],"SA"],["BA","Bosnia and Herzegovina",["Bosnia","Herzegovina","Bosnia Herzegovina"],"EU"],["BW","Botswana",[],"AF"],["BR","Brazil",["Brasil"],"SA"],["BN","Brunei",["Brunei Darussalam"],"AS"],["BG","Bulgaria",[],"EU"],["BF","Burkina Faso",["Burkina"],"AF"],["BI","Burundi",[],"AF"],["CV","Cape Verde",["Cabo Verde"],"AF"],["KH","Cambodia",["Kampuchea"],"AS"],["CM","Cameroon",[],"AF"],["CA","Canada",[],"NA"],["CF","Central African Republic",["CAR"],"AF"],["TD","Chad",[],"AF"],["CL","Chile",[],"SA"],["CN","China",["PRC","Peoples Republic of China"],"AS"],["CO","Colombia",[],"SA"],["KM","Comoros",[],"AF"],["CG","Republic of the Congo",["Congo Brazzaville","Congo-Brazzaville","Congo Republic","Republic of Congo"],"AF"],["CD","Democratic Republic of the Congo",["DRC","DR Congo","DRCongo","Congo Kinshasa","Congo-Kinshasa","Zaire"],"AF"],["CR","Costa Rica",[],"NA"],["CI","Ivory Coast",["Cote d'Ivoire","Cote dIvoire"],"AF"],["HR","Croatia",[],"EU"],["CU","Cuba",[],"NA"],["CY","Cyprus",[],"AS"],["CZ","Czech Republic",["Czechia"],"EU"],["DK","Denmark",[],"EU"],["DJ","Djibouti",[],"AF"],["DM","Dominica",[],"NA"],["DO","Dominican Republic",["Dominican"],"NA"],["EC","Ecuador",[],"SA"],["EG","Egypt",[],"AF"],["SV","El Salvador",[],"NA"],["GQ","Equatorial Guinea",[],"AF"],["ER","Eritrea",[],"AF"],["EE","Estonia",[],"EU"],["SZ","Eswatini",["Swaziland"],"AF"],["ET","Ethiopia",[],"AF"],["FJ","Fiji",[],"OC"],["FI","Finland",[],"EU"],["FR","France",[],"EU"],["GA","Gabon",[],"AF"],["GM","Gambia",["The Gambia"],"AF"],["GE","Georgia",[],"AS"],["DE","Germany",["Deutschland"],"EU"],["GH","Ghana",[],"AF"],["GR","Greece",[],"EU"],["GD","Grenada",[],"NA"],["GT","Guatemala",[],"NA"],["GN","Guinea",[],"AF"],["GW","Guinea-Bissau",["Guinea Bissau"],"AF"],["GY","Guyana",[],"SA"],["HT","Haiti",[],"NA"],["HN","Honduras",[],"NA"],["HU","Hungary",[],"EU"],["IS","Iceland",[],"EU"],["IN","India",[],"AS"],["ID","Indonesia",[],"AS"],["IR","Iran",[],"AS"],["IQ","Iraq",[],"AS"],["IE","Ireland",["Republic of Ireland","Eire"],"EU"],["IL","Israel",[],"AS"],["IT","Italy",[],"EU"],["JM","Jamaica",[],"NA"],["JP","Japan",[],"AS"],["JO","Jordan",[],"AS"],["KZ","Kazakhstan",[],"AS"],["KE","Kenya",[],"AF"],["KI","Kiribati",[],"OC"],["XK","Kosovo",[],"EU"],["KW","Kuwait",[],"AS"],["KG","Kyrgyzstan",["Kirghizia"],"AS"],["LA","Laos",[],"AS"],["LV","Latvia",[],"EU"],["LB","Lebanon",[],"AS"],["LS","Lesotho",[],"AF"],["LR","Liberia",[],"AF"],["LY","Libya",[],"AF"],["LI","Liechtenstein",[],"EU"],["LT","Lithuania",[],"EU"],["LU","Luxembourg",[],"EU"],["MG","Madagascar",[],"AF"],["MW","Malawi",[],"AF"],["MY","Malaysia",[],"AS"],["MV","Maldives",[],"AS"],["ML","Mali",[],"AF"],["MT","Malta",[],"EU"],["MH","Marshall Islands",[],"OC"],["MR","Mauritania",[],"AF"],["MU","Mauritius",[],"AF"],["MX","Mexico",[],"NA"],["FM","Micronesia",[],"OC"],["MD","Moldova",[],"EU"],["MC","Monaco",[],"EU"],["MN","Mongolia",[],"AS"],["ME","Montenegro",[],"EU"],["MA","Morocco",[],"AF"],["MZ","Mozambique",[],"AF"],["MM","Myanmar",["Burma"],"AS"],["NA","Namibia",[],"AF"],["NR","Nauru",[],"OC"],["NP","Nepal",[],"AS"],["NL","Netherlands",["Holland","The Netherlands"],"EU"],["NZ","New Zealand",[],"OC"],["NI","Nicaragua",[],"NA"],["NE","Niger",[],"AF"],["NG","Nigeria",[],"AF"],["KP","North Korea",["DPRK","Korea North","Democratic Peoples Republic of Korea"],"AS"],["MK","North Macedonia",["Macedonia"],"EU"],["NO","Norway",[],"EU"],["OM","Oman",[],"AS"],["PK","Pakistan",[],"AS"],["PW","Palau",[],"OC"],["PS","Palestine",["State of Palestine"],"AS"],["PA","Panama",[],"NA"],["PG","Papua New Guinea",["PNG"],"OC"],["PY","Paraguay",[],"SA"],["PE","Peru",[],"SA"],["PH","Philippines",["The Philippines"],"AS"],["PL","Poland",[],"EU"],["PT","Portugal",[],"EU"],["QA","Qatar",[],"AS"],["RO","Romania",[],"EU"],["RU","Russia",["Russian Federation"],"EU"],["RW","Rwanda",[],"AF"],["KN","Saint Kitts and Nevis",["St Kitts and Nevis","St Kitts","Saint Kitts"],"NA"],["LC","Saint Lucia",["St Lucia"],"NA"],["VC","Saint Vincent and the Grenadines",["St Vincent and the Grenadines","Saint Vincent","St Vincent"],"NA"],["WS","Samoa",[],"OC"],["SM","San Marino",[],"EU"],["ST","Sao Tome and Principe",["Sao Tome"],"AF"],["SA","Saudi Arabia",["KSA"],"AS"],["SN","Senegal",[],"AF"],["RS","Serbia",[],"EU"],["SC","Seychelles",[],"AF"],["SL","Sierra Leone",[],"AF"],["SG","Singapore",[],"AS"],["SK","Slovakia",["Slovak Republic"],"EU"],["SI","Slovenia",[],"EU"],["SB","Solomon Islands",[],"OC"],["SO","Somalia",[],"AF"],["ZA","South Africa",[],"AF"],["KR","South Korea",["Korea South","Republic of Korea","Korea"],"AS"],["SS","South Sudan",[],"AF"],["ES","Spain",[],"EU"],["LK","Sri Lanka",["Ceylon"],"AS"],["SD","Sudan",[],"AF"],["SR","Suriname",[],"SA"],["SE","Sweden",[],"EU"],["CH","Switzerland",[],"EU"],["SY","Syria",[],"AS"],["TW","Taiwan",["Republic of China"],"AS"],["TJ","Tajikistan",[],"AS"],["TZ","Tanzania",[],"AF"],["TH","Thailand",["Siam"],"AS"],["TL","Timor-Leste",["East Timor","Timor Leste"],"AS"],["TG","Togo",[],"AF"],["TO","Tonga",[],"OC"],["TT","Trinidad and Tobago",["Trinidad","Tobago"],"NA"],["TN","Tunisia",[],"AF"],["TR","Turkey",["Turkiye"],"AS"],["TM","Turkmenistan",[],"AS"],["TV","Tuvalu",[],"OC"],["UG","Uganda",[],"AF"],["UA","Ukraine",[],"EU"],["AE","United Arab Emirates",["UAE","Emirates"],"AS"],["GB","United Kingdom",["UK","Great Britain","Britain","England"],"EU"],["US","United States",["USA","US","United States of America","America"],"NA"],["UY","Uruguay",[],"SA"],["UZ","Uzbekistan",[],"AS"],["VU","Vanuatu",[],"OC"],["VA","Vatican City",["Vatican","Holy See"],"EU"],["VE","Venezuela",[],"SA"],["VN","Vietnam",["Viet Nam"],"AS"],["YE","Yemen",[],"AS"],["ZM","Zambia",[],"AF"],["ZW","Zimbabwe",[],"AF"]];
 const CT_CLUES = [["Kiitos","thank you",["FI"],[]],["Köszönöm","thank you",["HU"],[]],["Takk fyrir","thanks",["IS"],[]],["Þetta reddast","it will all work out",["IS"],[]],["Faleminderit","thank you",["AL","XK"],[]],["Ευχαριστώ","thank you",["GR","CY"],[]],["Teşekkür ederim","thank you",["TR","CY"],[]],["Dhanyavaad","thank you",["IN"],[]],["Khop khun","thank you",["TH"],[]],["Sawasdee","hello",["TH"],[]],["Cảm ơn","thank you",["VN"],[]],["Xin chào","hello",["VN"],[]],["Orkun","thank you",["KH"],[]],["Sabaidee","hello",["LA"],[]],["Mingalaba","hello",["MM"],[]],["Sain baina uu","hello",["MN"],[]],["Ayubowan","hello and long life",["LK"],[]],["Kuzuzangpo la","hello",["BT"],[]],["Ameseginalehu","thank you",["ET"],[]],["Yekenyeley","thank you",["ER","ET"],[]],["Sawubona","hello",["ZA"],[]],["Molo","hello",["ZA"],[]],["Mangwanani","good morning",["ZW"],[]],["Grazzi","thank you",["MT"],[]],["Go raibh maith agat","thank you",["IE"],[]],["Diolch","thank you",["GB"],["wales"]],["Eskerrik asko","thank you",["ES"],["basque country"]],["Moltes gràcies","thank you very much",["ES","AD"],["catalonia"]],["Madloba","thank you",["GE"],[]],["Shnorhakalutyun","thank you",["AM"],[]],["Sağ ol","thanks",["AZ"],[]],["Rahmet","thank you",["KZ"],[]],["Yaxshimisiz","how are you",["UZ"],[]],["Khoda hafez","goodbye",["IR","AF","TJ"],[]],["Manana","thank you",["AF"],[]],["Ami tomake bhalobashi","I love you",["BD","IN"],[]],["Terima kasih","thank you",["MY","ID","BN","SG"],[]],["Arigatou gozaimasu","thank you very much",["JP"],[]],["Kamsahamnida","thank you",["KR","KP"],[]],["Toda raba","thank you very much",["IL"],[]],["Ačiū","thank you",["LT"],[]],["Paldies","thank you",["LV"],[]],["Aitäh","thank you",["EE"],[]],["Dziękuję","thank you",["PL"],[]],["Děkuji","thank you",["CZ"],[]],["Ďakujem","thank you",["SK"],[]],["Živjo","hi",["SI"],[]],["Hvala","thank you",["HR","BA","RS","ME"],[]],["Blagodarya","thank you",["BG"],[]],["Ve molam","please",["MK"],[]],["Mulțumesc","thank you",["RO","MD"],[]],["Dyakuyu","thank you",["UA"],[]],["Dziakuj","thank you",["BY"],[]],["Tack","thanks",["SE","FI"],[]],["Tusen takk","a thousand thanks",["NO"],[]],["Rødgrød med fløde","red berry pudding with cream",["DK"],[]],["Merci villmools","thank you very much",["LU"],[]],["Fa'afetai","thank you",["WS"],[]],["Malo e lelei","hello",["TO"],[]],["Bula","hello",["FJ"],[]],["Kia ora","hello",["NZ"],[]],["Tenkyu tru","thank you very much",["PG"],[]],["Tankyu tumas","thank you very much",["VU"],[]],["Mèsi anpil","thank you very much",["HT"],[]],["Mba'éichapa","how are you",["PY","BO"],[]],["Sulpayki","thank you",["PE","BO"],[]],["Kamisaraki","hello",["BO","PE"],[]],["Mahadsanid","thank you",["SO","DJ"],[]],["Muraho","hello",["RW"],[]],["Misaotra","thank you",["MG"],[]],["Dumela","hello",["LS","BW","ZA"],[]],["Zikomo","thank you",["MW","ZM"],[]],["Jërëjëf","thank you",["SN","GM"],[]],["Sannu","hello",["NG","NE"],[]],["E kaaro","good morning",["NG","BJ"],[]],["Medaase","thank you",["GH"],[]],["Shukuriyaa","thank you",["MV"],[]],["Obrigadu","thank you",["TL"],[]],["Singila","thank you",["CF"],[]],["Mbote","hello",["CD","CG"],[]],["Asante sana","thank you very much",["KE","TZ","UG","CD"],[]],["Grazie mille","thanks a lot",["IT","CH","SM","VA"],[]],["Danke schön","thank you very much",["DE","AT","CH","LI","LU","BE"],[]],["Dank u wel","thank you",["NL","BE","SR"],[]],["Obrigado","thank you",["PT","BR","AO","MZ","CV","GW","ST","TL","GQ"],[]],["Che boludo","hey mate",["AR","UY"],[]],["¿Qué onda, güey?","what's up, dude?",["MX"],[]],["G'day mate","hello friend",["AU"],[]],["Wah gwaan","what's going on",["JM"],[]],["Tabarnak","an expletive",["CA"],[]],["Saudade","longing",["BR","PT"],[]],["Grüezi","hello",["CH"],[]],["Ezzayak","how are you",["EG"],[]],["Dankie","thank you",["ZA","NA"],[]],["Maraming salamat po","thank you very much",["PH"],[]],["Nandri","thank you",["IN","LK","SG"],[]],["Xièxie","thank you",["CN","TW","SG"],[]],["Spasibo","thank you",["RU","BY","KZ","KG"],[]],["Kandaisyz","how are you",["KG"],[]],["Yokwe","hello",["MH"],[]],["Alii","hello",["PW"],[]],["Ekamawir omo","welcome",["NR"],[]],["Mauri","hello",["KI"],[]],["Habemus papam","we have a pope",["VA"],[]],["Spas","thank you",["IQ"],[]]];
@@ -3751,6 +3894,7 @@ const CH_TIME = {
 };
 register({
   id: 'challenge', name: 'Challenge', cat: 'challenge', blurb: 'Every game once, in random order. One mistake ends the run.',
+  tag: 'Have you really tried all of the games? Then let\'s test it out.',
   rules: {
     easy: 'All 12 games on Easy, one round each, in random order. Flat 200 per game cleared, or double the original score for Numberlock, Gridlock, Memory, Lights Out and Arcadia. Every game is on the clock. One mistake or timeout ends the run.',
     difficult: 'All 12 games on Difficult, one round each, in random order. Flat 200 per game cleared, or double the original score for Numberlock, Gridlock, Memory, Lights Out and Arcadia. Every game is on the clock. One mistake or timeout ends the run.',
@@ -3859,7 +4003,8 @@ const ARCANIA_LEVEL = {
   'Name a gemstone or mineral': 5.8, 'Name a bone in the human body': 6.0, 'Name a Shakespeare play': 6.0,
   'Name a Greek god, goddess or Titan': 6.2, 'Name a chemical element': 6.2, 'Name a type of cloud': 6.6,
   'Name a Roman emperor': 6.8, 'Name a constellation': 7.0,
-  'Name an anime film': 5.0, 'Name a Japanese dish, snack or drink': 4.4, 'Name a Chinese dish, snack or drink': 4.6, 'Name a French dish, snack or drink': 5.0, 'Name an architectural style': 5.6,
+  'Name an anime film': 5.0,
+  'Name a movie with a blue-associated main character': 1.5, 'Name a movie with a red-associated main character': 1.5, 'Name a movie with a green-associated main character': 1.8, 'Name a movie with a yellow-associated main character': 1.8, 'Name a movie with a purple-associated main character': 2.5, 'Name a movie with a pink-associated main character': 2.2, 'Name a movie with a black-associated main character': 2.0, 'Name a movie with a white-associated main character': 2.8, 'Name a fictional elemental power, element, or ability type': 6.0, 'Name a Japanese dish, snack or drink': 4.4, 'Name a Chinese dish, snack or drink': 4.6, 'Name a French dish, snack or drink': 5.0, 'Name an architectural style': 5.6,
   /* Brutal pool */
   'Name a type of tea': 7.0, 'Name a coffee drink': 7.0, 'Name a cocktail': 7.2, 'Name an English or British monarch': 7.2,
   'Name a spice or herb': 7.3, 'Name an ancient civilization or empire': 7.4, 'Name a volcano': 7.5, 'Name a Beatles song': 7.6,
@@ -3891,9 +4036,11 @@ function arcaniaGlow(level) {
 }
 function arcaniaPool() {
   const out = [];
+  const seenQ = {};
   ['easy', 'difficult', 'brutal'].forEach(d => arcBuild(d).forEach(q => {
+    const prevQ = seenQ[q.q]; if (prevQ) { if (prevQ.answers.length >= q.answers.length) return; out.splice(out.indexOf(prevQ.ref), 1); }   /* the same question text in two pools: Arcania asks it once, with the longer answer list */
     const lv = ARCANIA_LEVEL[q.q] != null ? ARCANIA_LEVEL[q.q] : ARCANIA_FALLBACK[d];
-    out.push(Object.assign({}, q, { pool: d, level: lv }));
+    const ref = Object.assign({}, q, { pool: d, level: lv }); seenQ[q.q] = { answers: q.answers, ref }; out.push(ref);
   }));
   return out;
 }
@@ -4051,6 +4198,688 @@ function arcaniaPanel(d) {
       h('button', { class: 'btn primary', onclick: () => play(d.ctx.game, 'challenge') }, 'Play again'),
       h('button', { class: 'btn ghost', onclick: leaveGame }, 'Menu')));
 }
+
+/* ===================== ARCADIUS (HELLMODE) DATA =====================
+   HELL_CULTURE: [clue, difficulty 1-5, [accepted country codes]].  A clue may belong to several countries; any one of them is accepted.
+   HELL_QUIZ:    [question, difficulty 1-5, 'Answer~alias~alias|Answer|...'].  Arcadia second variant: small answer pools, no rarity tiers. */
+const HELL_CULTURE = [
+  ['Bowing to say hello, goodbye or thank you', 1, ['JP', 'KR']],
+  ['Whisking powdered green tea in a quiet, ritual tea ceremony', 1, ['JP']],
+  ['Sumo wrestlers throw salt into the ring before a bout', 1, ['JP']],
+  ['Admiring cherry blossoms with a picnic under the trees (hanami)', 1, ['JP']],
+  ['Greeting someone with palms pressed together and a slight bow: "Namaste"', 1, ['IN', 'NP']],
+  ['The festival of lights, Diwali, is celebrated with lamps and fireworks', 2, ['IN', 'NP', 'SG', 'MY', 'LK', 'FJ', 'MU', 'TT', 'GY', 'SR']],
+  ['The festival of colours, Holi, where people throw coloured powder', 2, ['IN', 'NP']],
+  ['Cows are considered sacred and are allowed to roam the streets', 2, ['IN', 'NP']],
+  ['Day of the Dead, with sugar skulls, marigolds and family altars', 1, ['MX']],
+  ['Masked wrestlers fly through the ring in lucha libre', 2, ['MX']],
+  ['A giant carnival parade with samba schools in Rio de Janeiro', 1, ['BR']],
+  ['Capoeira, a martial art disguised as a dance with music', 2, ['BR']],
+  ['Sharing yerba mate from a gourd through a metal straw', 2, ['AR', 'UY', 'PY', 'BR']],
+  ['Tango, danced in the streets and cafes of the Rio de la Plata', 2, ['AR', 'UY']],
+  ['Cowboys known as gauchos ride across the pampas', 2, ['AR', 'UY', 'BR', 'CL']],
+  ['Flamenco dancing and guitar, born in Andalusia', 1, ['ES']],
+  ['Running with the bulls through the streets of Pamplona', 1, ['ES']],
+  ['Throwing tomatoes at each other in La Tomatina', 2, ['ES']],
+  ['Bullfighting (the corrida) is a traditional spectacle', 3, ['ES', 'PT', 'MX', 'CO', 'EC', 'PE', 'VE', 'FR']],
+  ['Fado, a mournful style of music sung about longing and loss', 3, ['PT']],
+  ['Gondoliers and masked balls at the Carnival of Venice', 1, ['IT']],
+  ['Locals say a cappuccino after lunch is wrong', 2, ['IT']],
+  ['Beer halls, pretzels and the Oktoberfest festival', 1, ['DE']],
+  ['Yodelling and the long alphorn echo across the mountains', 3, ['CH', 'AT', 'DE']],
+  ['Wearing a kilt and playing the bagpipes at Highland games', 2, ['GB']],
+  ['Burns Night is celebrated with haggis, poetry and whisky', 3, ['GB']],
+  ['Afternoon tea with scones, cream and jam', 1, ['GB']],
+  ['Bonfires and burning an effigy of Guy Fawkes on 5 November', 2, ['GB']],
+  ['Rolling a huge round cheese down a steep hill at Cooper\'s Hill', 4, ['GB']],
+  ['Saint Patrick\'s Day parades with shamrocks and green everywhere', 1, ['IE']],
+  ['Hurling, one of the fastest field sports, with a stick and a small ball', 3, ['IE']],
+  ['Pulling Christmas crackers and wearing the paper crown inside', 3, ['GB', 'IE', 'AU', 'NZ', 'CA', 'ZA']],
+  ['A fika: a break for coffee and a cinnamon bun', 2, ['SE']],
+  ['Hygge, the cosy art of candles, blankets and togetherness', 2, ['DK']],
+  ['Sauna is part of everyday life, with more saunas than cars in some towns', 2, ['FI', 'EE']],
+  ['Everyone has a right to roam freely on nature, even private land (allemansrätten)', 4, ['SE', 'NO', 'FI', 'EE', 'IS']],
+  ['Celebrating Midsummer with flower crowns and a maypole', 3, ['SE', 'FI', 'NO', 'DK', 'EE', 'LV', 'LT']],
+  ['Reindeer herding by the indigenous Sami people', 4, ['NO', 'SE', 'FI', 'RU']],
+  ['Matryoshka, nesting wooden dolls', 1, ['RU']],
+  ['Throat singing (khoomei), where one singer makes two notes at once', 4, ['MN', 'RU']],
+  ['The Naadam festival with wrestling, archery and horse racing', 4, ['MN']],
+  ['Whirling dervishes spin during a Sema ceremony', 3, ['TR']],
+  ['Pierogi, dumplings stuffed with cheese or potato, are comfort food', 3, ['PL', 'UA']],
+  ['Beetroot soup, borscht, is a national dish', 3, ['UA', 'RU', 'PL', 'BY']],
+  ['Making plum brandy (rakija) at home to toast guests', 4, ['RS', 'BG', 'HR', 'BA', 'MK', 'ME']],
+  ['The Persian New Year, Nowruz, marked at the spring equinox with a haft-sin table', 3, ['IR', 'AF', 'TJ', 'UZ', 'KG', 'KZ', 'TM', 'AZ', 'TR']],
+  ['The Songkran water festival at New Year, with water thrown at everyone', 3, ['TH', 'LA', 'KH', 'MM']],
+  ['Greeting with a "wai", palms together and a small bow', 3, ['TH', 'KH', 'LA']],
+  ['Floating decorated baskets on the river during Loy Krathong', 2, ['TH']],
+  ['Pho noodle soup for breakfast and ao dai dresses', 2, ['VN']],
+  ['Sepak takraw, a volleyball-style game played with the feet and a rattan ball', 3, ['MY', 'TH', 'ID', 'PH', 'LA', 'MM', 'VN', 'SG', 'BN', 'KH']],
+  ['Shadow puppet theatre (wayang kulit) and gamelan orchestras', 3, ['ID', 'MY']],
+  ['Kimchi is on the table with nearly every meal', 1, ['KR', 'KP']],
+  ['Dumplings (jiaozi) eaten for luck at New Year, especially in the north', 2, ['CN']],
+  ['Wearing a sari, a long cloth draped over the body', 3, ['IN', 'BD', 'LK', 'NP']],
+  ['Measuring success with Gross National Happiness instead of GDP', 3, ['BT']],
+  ['The haka, a fierce war dance, is performed before rugby matches', 1, ['NZ']],
+  ['Greeting by pressing noses and foreheads together: the hongi', 3, ['NZ']],
+  ['Moko, traditional facial tattoos', 3, ['NZ']],
+  ['Vegemite on toast is a breakfast staple', 2, ['AU']],
+  ['Poutine, fries with gravy and cheese curds', 2, ['CA']],
+  ['Visiting sugar shacks in spring to taste maple syrup on snow', 3, ['CA']],
+  ['The hula, a dance that tells stories with hand movements', 2, ['US']],
+  ['Reggae, Rastafari and the Jonkunnu festival', 2, ['JM']],
+  ['Kente cloth is woven in bright strips for royalty and celebration', 3, ['GH']],
+  ['Maasai warriors jump high in a traditional dance', 3, ['KE', 'TZ']],
+  ['A long coffee ceremony: roasting the beans, burning incense, three rounds of cups', 3, ['ET', 'ER']],
+  ['The philosophy of ubuntu: "I am because we are"', 4, ['ZA', 'ZW']],
+  ['Offerings to Pachamama, Mother Earth, before planting or building', 4, ['PE', 'BO', 'EC', 'AR', 'CL']],
+  ['Midnight sun in summer, and the polar night in winter, shape life in the far north', 4, ['NO', 'SE', 'FI', 'RU', 'CA', 'US']]
+];
+
+const HELL_QUIZ = [
+  ['Name a primary colour of light (RGB)', 1, 'Red~R|Green~G|Blue~B'],
+  ['Name a planet with no moons', 1, 'Mercury|Venus'],
+  ['Name a country that is also a continent', 1, 'Australia'],
+  ['Name a member of the Beatles', 1, 'John Lennon~Lennon~John|Paul McCartney~McCartney~Paul|George Harrison~Harrison~George|Ringo Starr~Starr~Ringo~Richard Starkey'],
+  ['Name a state of matter taught in school (the three classic ones)', 1, 'Solid|Liquid|Gas'],
+  ['Name a Great Lake of North America', 1, 'Superior~Lake Superior|Michigan~Lake Michigan|Huron~Lake Huron|Erie~Lake Erie|Ontario~Lake Ontario'],
+  ['Name a Hogwarts house', 1, 'Gryffindor|Hufflepuff|Ravenclaw|Slytherin'],
+  ['Name a Teenage Mutant Ninja Turtle', 1, 'Leonardo~Leo|Donatello~Donnie~Don|Raphael~Raph|Michelangelo~Mikey~Mike'],
+  ['Name a colour on the Olympic rings (not counting the white background)', 1, 'Blue|Yellow|Black|Green|Red'],
+  ['Name a Spice Girl by name or nickname', 1, 'Posh Spice~Posh~Victoria Beckham~Victoria Adams|Scary Spice~Scary~Mel B~Melanie Brown|Sporty Spice~Sporty~Mel C~Melanie Chisholm|Baby Spice~Baby~Emma Bunton|Ginger Spice~Ginger~Geri Halliwell~Geri Horner~Geri'],
+  ['Name a noble gas', 2, 'Helium|Neon|Argon|Krypton|Xenon|Radon|Oganesson'],
+  ['Name a country that borders Germany', 2, 'France|Belgium|Netherlands~Holland|Luxembourg|Denmark|Poland|Czech Republic~Czechia|Austria|Switzerland'],
+  ['Name a country that is part of Scandinavia in the strict sense', 2, 'Norway|Sweden|Denmark'],
+  ['Name a country that borders Spain', 2, 'Portugal|France|Andorra|Morocco'],
+  ['Name a Shakespearean tragedy', 2, 'Hamlet|Macbeth|Othello|King Lear~Lear|Romeo and Juliet|Julius Caesar|Antony and Cleopatra|Coriolanus|Titus Andronicus|Timon of Athens'],
+  ['Name a primary colour in traditional painting (red, yellow, blue)', 2, 'Red|Yellow|Blue'],
+  ['Name an element in the halogen group', 2, 'Fluorine|Chlorine|Bromine|Iodine|Astatine|Tennessine'],
+  ['Name one of the four heroes of The Three Musketeers', 2, 'Athos|Porthos|Aramis|D\'Artagnan~Dartagnan'],
+  ['Name a country within the United Kingdom', 2, 'England|Scotland|Wales|Northern Ireland'],
+  ['Name an original Avenger from the 2012 film', 2, 'Iron Man~Tony Stark|Captain America~Steve Rogers|Thor|Hulk~Bruce Banner|Black Widow~Natasha Romanoff|Hawkeye~Clint Barton'],
+  ['Name a US state that touches the Pacific Ocean', 2, 'Alaska|Washington|Oregon|California|Hawaii'],
+  ['Name a Baltic state', 3, 'Estonia|Latvia|Lithuania'],
+  ['Name a member of the G7', 3, 'United States~USA~America|United Kingdom~UK~Britain|France|Germany|Italy|Japan|Canada'],
+  ['Name a permanent member of the UN Security Council', 3, 'United States~USA~America|United Kingdom~UK~Britain|France|Russia|China'],
+  ['Name a layer of Earth\'s atmosphere', 3, 'Troposphere|Stratosphere|Mesosphere|Thermosphere|Exosphere'],
+  ['Name a component of human blood', 3, 'Red Blood Cells~Red Blood Cell~Erythrocytes|White Blood Cells~White Blood Cell~Leukocytes|Platelets~Thrombocytes|Plasma'],
+  ['Name a god of the Hindu Trimurti', 3, 'Brahma|Vishnu|Shiva'],
+  ['Name a Brontë sister', 3, 'Charlotte|Emily|Anne'],
+  ['Name a hobbit in the Fellowship of the Ring', 3, 'Frodo~Frodo Baggins|Sam~Samwise~Samwise Gamgee|Merry~Meriadoc~Meriadoc Brandybuck|Pippin~Peregrin~Peregrin Took'],
+  ['Name a moon of Mars', 3, 'Phobos|Deimos'],
+  ['Name an Apollo 11 astronaut', 3, 'Neil Armstrong~Armstrong|Buzz Aldrin~Aldrin|Michael Collins~Collins'],
+  ['Name a country that borders Switzerland', 3, 'Germany|France|Italy|Austria|Liechtenstein'],
+  ['Name a country that borders Mongolia', 3, 'China|Russia'],
+  ['Name a Benelux capital city', 3, 'Brussels|Amsterdam|Luxembourg~Luxembourg City'],
+  ['Name a DNA nucleobase', 3, 'Adenine~A|Thymine~T|Guanine~G|Cytosine~C'],
+  ['Name a wife of Henry VIII', 3, 'Catherine of Aragon~Katherine of Aragon|Anne Boleyn|Jane Seymour|Anne of Cleves|Catherine Howard~Katherine Howard|Catherine Parr~Katherine Parr'],
+  ['Name one of the Four Evangelists of the Gospels', 3, 'Matthew|Mark|Luke|John'],
+  ['Name one of the seven dwarfs in Snow White', 3, 'Doc|Grumpy|Happy|Sleepy|Bashful|Sneezy|Dopey'],
+  ['Name a Galilean moon of Jupiter', 4, 'Io|Europa|Ganymede|Callisto'],
+  ['Name a landlocked country in South America', 4, 'Bolivia|Paraguay'],
+  ['Name a country whose national flag shows a dragon', 4, 'Bhutan|Wales'],
+  ['Name an original member of Mercosur (1991)', 4, 'Argentina|Brazil|Paraguay|Uruguay'],
+  ['Name a Nordic country that is not in the European Union', 4, 'Norway|Iceland'],
+  ['Name a Platonic solid', 4, 'Tetrahedron|Cube~Hexahedron|Octahedron|Dodecahedron|Icosahedron'],
+  ['Name one of the four fundamental forces of physics', 4, 'Gravity~Gravitation|Electromagnetism~Electromagnetic Force|Strong Nuclear Force~Strong Force~Strong Interaction|Weak Nuclear Force~Weak Force~Weak Interaction'],
+  ['Name a chamber of the human heart', 4, 'Left Atrium~Atrium|Right Atrium|Left Ventricle~Ventricle|Right Ventricle'],
+  ['Name one of the Five Pillars of Islam', 4, 'Shahada~Faith|Salah~Prayer|Zakat~Charity|Sawm~Fasting|Hajj~Pilgrimage'],
+  ['Name a flavour of quark', 4, 'Up|Down|Charm|Strange|Top~Truth|Bottom~Beauty'],
+  ['Name a country that lies on the equator', 4, 'Ecuador|Colombia|Brazil|Gabon|Republic of the Congo~Congo-Brazzaville|Democratic Republic of the Congo~DR Congo~DRC|Uganda|Kenya|Somalia|Indonesia|Sao Tome and Principe|Kiribati'],
+  ['Name a Great Lake that lies entirely inside the United States', 5, 'Michigan~Lake Michigan'],
+  ['Name one of the three Fates of Greek myth (the Moirai)', 5, 'Clotho|Lachesis|Atropos']
+];
+
+/* ===================== ARCADIUS (the true endgame) · HELLMODE =====================
+   Seven hybrid games, one random game at a time. All seven are played once (a cycle) before any game repeats, then the cycle
+   restarts in a new random order. Every game that appears again is harder: each game scales its OWN parameters by its level
+   (L = cycles finished). A completed game pays 100 x the multiplier; the multiplier grows 0.1x per completed game.
+   id 'arcadius', single difficulty key 'challenge'. Independent from Arcania and from the original games. Everything is local. */
+
+const HELL_IDS = ['tower', 'eyes', 'death', 'devil', 'butterfly', 'culture', 'quiz'];
+const HELL_BASE = 100;
+const hellMult = done => (10 + done) / 10;                       /* 1.0x, +0.1x per completed game */
+const hellPoints = done => Math.round(HELL_BASE * hellMult(done));
+const hellClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- unlock: Easy Challenge finished, Difficult Challenge finished, Brutal Challenge 10,000+ (all-time). Permanent once done. ---------- */
+const HELL_BRUTAL_NEED = 10000;
+function hellProgress() {
+  const c = (load().stats || {}).challenge || {}, w = d => !!(c[d] && c[d].wins > 0);
+  return { easy: w('easy'), difficult: w('difficult'), brutal: !!(c.brutal && c.brutal.best >= HELL_BRUTAL_NEED), brutalBest: (c.brutal && c.brutal.best) || 0 };
+}
+function hellUnlocked() {
+  const m = load(); m.unlock = m.unlock || {};
+  if (m.unlock.arcadius) return true;
+  const p = hellProgress(), a = m.stats.arcadius && m.stats.arcadius.challenge;
+  if ((p.easy && p.difficult && p.brutal) || (a && a.plays > 0)) { m.unlock.arcadius = true; save(); return true; }
+  return false;
+}
+
+/* ===================== PURE GENERATORS (also used by the tests) ===================== */
+/* --- Devil's Game: every number must be used exactly once. The puzzle is built backwards from a real solution, so it is always solvable. --- */
+function devilGen(n, maxNum, minMD, cap) {
+  cap = cap || 999;
+  for (let tries = 0; tries < 600; tries++) {
+    const nums = Array.from({ length: n }, () => rnd(1, maxNum));
+    let items = nums.slice(), md = 0, steps = [];
+    while (items.length > 1) {
+      const i = rnd(0, items.length - 1); let j = rnd(0, items.length - 2); if (j >= i) j++;
+      const a = items[i], b = items[j], ops = shuffle(['+', '-', '*', '/']); let r = null, op = null, x = a, y = b;
+      for (const o of ops) {
+        if (o === '+') { r = a + b; }
+        else if (o === '*') { r = a * b; if (r > 9999) { r = null; continue; } }
+        else if (o === '-') { if (a === b) continue; x = Math.max(a, b); y = Math.min(a, b); r = x - y; }
+        else { if (b > 1 && a % b === 0) { r = a / b; } else if (a > 1 && b % a === 0) { x = b; y = a; r = b / a; } else continue; }
+        op = o; break;
+      }
+      if (r === null) { op = '+'; r = a + b; x = a; y = b; }
+      if (op === '*' || op === '/') md++;
+      steps.push([x, op, y, r]);
+      items = items.filter((_, k) => k !== i && k !== j); items.push(r);
+    }
+    const target = items[0];
+    if (target >= 10 && target <= cap && md >= minMD && !nums.includes(target)) return { nums, target, steps };
+  }
+  const nums = [2, 3, 4, 5, 6, 7, 8, 9].slice(0, n); return { nums, target: nums.reduce((a, b) => a + b, 0), steps: [] };
+}
+function devilApply(a, op, b) {   /* returns the result or null if the move is not allowed (results stay positive whole numbers) */
+  if (op === '+') return a + b;
+  if (op === '*') return a * b;
+  if (op === '-') return a > b ? a - b : null;
+  if (op === '/') return b > 0 && a % b === 0 ? a / b : null;
+  return null;
+}
+
+/* --- Butterfly Game: rectangles on a board. Each rectangle slides along ONE axis. Rules like "pushing A right moves B up" are drawn at
+   random when the puzzle is built and never change afterwards. A move is atomic: the rectangle and everything it drags must all be able
+   to move, otherwise nothing moves. Because every move can be undone by the opposite move, a puzzle built by walking AWAY from the solved
+   position (breadth-first) is always solvable. --- */
+function bfBuild(P) {
+  const W = P.W, H = P.H;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const blocks = [], occ = new Uint8Array(W * H);
+    const fits = (b, x, y) => { for (let i = 0; i < b.len; i++) { const cx = b.horiz ? x + i : x, cy = b.horiz ? y : y + i; if (cx < 0 || cy < 0 || cx >= W || cy >= H || occ[cy * W + cx]) return false; } return true; };
+    const put = (b, x, y) => { b.x = x; b.y = y; for (let i = 0; i < b.len; i++) occ[(b.horiz ? y : y + i) * W + (b.horiz ? x + i : x)] = 1; blocks.push(b); };
+    const rr = rnd(0, H - 1); let rb = rnd(0, H - 1); if (rb === rr) rb = (rr + 1 + rnd(0, H - 2)) % H;
+    put({ id: 0, name: 'Red', horiz: true, len: 2, red: true }, W - 2, rr);
+    put({ id: 1, name: 'Blue', horiz: true, len: 2, blue: true }, 0, rb);
+    const letters = 'ACDEFGHJKLMNPQSTUVWXYZ';
+    for (let k = 0, guard = 0; k < P.blocks && guard < 400; guard++) {
+      const horiz = Math.random() < 0.5, len = rnd(2, 3), b = { id: blocks.length, name: letters[k], horiz, len };
+      const x = rnd(0, horiz ? W - len : W - 1), y = rnd(0, horiz ? H - 1 : H - len);
+      if (fits(b, x, y)) { put(b, x, y); k++; }
+    }
+    /* relations: [{to, s}] per block. s = +1 means "same direction", -1 means "opposite direction" (along each block's own axis) */
+    const rel = blocks.map(() => []);
+    let total = 0;
+    blocks.forEach(b => {
+      if (Math.random() > P.relP) return;
+      const k = rnd(1, P.maxRel), pool = shuffle(blocks.filter(o => o !== b));
+      for (let i = 0; i < Math.min(k, pool.length); i++) { rel[b.id].push({ to: pool[i].id, s: Math.random() < 0.5 ? 1 : -1 }); total++; }
+    });
+    [0, 1].forEach(id => { if (!rel.some(r => r.some(e => e.to === id))) { const from = blocks[rnd(2, blocks.length - 1)]; if (!rel[from.id].some(e => e.to === id)) { rel[from.id].push({ to: id, s: Math.random() < 0.5 ? 1 : -1 }); total++; } } });
+    if (total < 4) continue;
+    const puz = { W, H, blocks: blocks.map(b => ({ id: b.id, name: b.name, horiz: b.horiz, len: b.len, fixed: b.horiz ? b.y : b.x, red: !!b.red, blue: !!b.blue })), rel };
+    const solved = blocks.map(b => b.horiz ? b.x : b.y);
+    /* breadth-first walk away from the solved position; pick a random state from the deepest layer */
+    const key = s => s.join(','), seen = new Map(); seen.set(key(solved), 0);
+    let layer = [solved], depth = 0, deepest = [solved]; const layers = [[solved]];
+    while (layer.length && seen.size < P.cap) {
+      const next = [];
+      for (const s of layer) for (const mv of bfMoves(puz, s)) { const k = key(mv.state); if (!seen.has(k)) { seen.set(k, depth + 1); next.push(mv.state); } }
+      if (!next.length) break;
+      depth++; deepest = next; layer = next; layers.push(next);
+      if (depth >= P.depth + 4) break;
+    }
+    if (depth >= P.depth || attempt === 39) {
+      /* the true shortest solution can be shorter than the walk (other rectangles may end anywhere), so measure it and keep a hard one */
+      const cands = shuffle(layers.slice(-3).reduce((a, l) => a.concat(l.length > 40 ? shuffle(l.slice()).slice(0, 40) : l), [])).filter(s => !bfWon(puz, s)).slice(0, 8);
+      let bestS = null, bestD = -1;
+      for (const s of cands) { const d = bfSolve(puz, s, 4000); if (d > bestD) { bestD = d; bestS = s; } if (d >= P.minSolve) break; }
+      if (bestS && (bestD >= P.minSolve || attempt === 39)) return { puz, start: bestS, solved, depth, solve: bestD };
+    }
+  }
+  return null;
+}
+function bfMoves(puz, s) {   /* every legal atomic move from state s: [{id, d, state}] */
+  const out = [];
+  puz.blocks.forEach(b => { [1, -1].forEach(d => { const ns = bfStep(puz, s, b.id, d); if (ns) out.push({ id: b.id, d, state: ns }); }); });
+  return out;
+}
+function bfStep(puz, s, id, d) {   /* returns the new state, or null when the move is blocked */
+  const ns = s.slice(); ns[id] += d;
+  const hit = puz.rel[id]; for (let i = 0; i < hit.length; i++) ns[hit[i].to] += d * hit[i].s;
+  const W = puz.W, H = puz.H, occ = new Uint8Array(W * H), bl = puz.blocks;
+  for (let i = 0; i < bl.length; i++) {
+    const b = bl[i], p = ns[i];
+    if (p < 0 || p + b.len > (b.horiz ? W : H)) return null;
+    for (let k = 0; k < b.len; k++) { const c = b.horiz ? b.fixed * W + p + k : (p + k) * W + b.fixed; if (occ[c]) return null; occ[c] = 1; }
+  }
+  return ns;
+}
+const bfWon = (puz, s) => s[0] + puz.blocks[0].len === puz.W && s[1] === 0;
+/* shortest solution length by breadth-first search (tests, capped) */
+function bfSolve(puz, start, cap) {
+  const key = s => s.join(','), seen = new Set([key(start)]); let layer = [start], d = 0;
+  while (layer.length && seen.size < cap) {
+    if (layer.some(s => bfWon(puz, s))) return d;
+    const next = []; for (const s of layer) for (const mv of bfMoves(puz, s)) { const k = key(mv.state); if (!seen.has(k)) { seen.add(k); next.push(mv.state); } }
+    layer = next; d++;
+  }
+  return layer.some(s => bfWon(puz, s)) ? d : -1;
+}
+
+/* --- Eyes: the numbers of odd objects and which characteristic is odd --- */
+function eyesPlan(P) {
+  const total = P.objects, frac = 0.3 + Math.random() * 0.1;
+  let odd = Math.round(total * frac); odd = hellClamp(odd, Math.ceil(total * 0.3), Math.floor(total * 0.4));
+  return { total, odd, kind: pick(P.kinds) };
+}
+
+/* --- Death Sounds: distinct natural notes over two octaves, listed lowest to highest --- */
+const DS_NOTES = (() => { const out = []; [4, 5].forEach(o => ['C', 'D', 'E', 'F', 'G', 'A', 'B'].forEach(n => out.push({ n, o, f: noteFreq(n, o) }))); return out; })();
+function deathPick(count, spread) {
+  for (let t = 0; t < 300; t++) {
+    const idx = shuffle(DS_NOTES.map((_, i) => i)).slice(0, count).sort((a, b) => a - b);
+    if (!spread || idx.every((v, i) => !i || v - idx[i - 1] >= 2)) return idx;
+  }
+  return shuffle(DS_NOTES.map((_, i) => i)).slice(0, count).sort((a, b) => a - b);
+}
+
+/* ===================== THE SEVEN GAMES =====================
+   Each game: { id, name, kind, params(L), objective(P), start(env) }.
+   env: { root, P, L, ic (sub context), startTimer(), penalize(sec), win(msg), lose(msg), say(msg, cls) } */
+const HELL = {};
+let HELL_DBG = null;   /* the active game's answers, for the automated tests only */
+
+/* ---------- 1. TOWER OF WORDS (Wordie + Numberlock + Cipher + Rhyme It) ---------- */
+HELL.tower = {
+  id: 'tower', name: 'Tower of Words', kind: 'Word hybrid',
+  params: L => ({ lines: Math.min(8, 4 + L), time: Math.max(20, 30 - 3 * L), tier: Math.min(3, 1 + Math.floor(L / 2)), maxLen: L < 2 ? 5 : L < 4 ? 6 : 7, pen: Math.min(6, 2 + Math.max(0, L - 3)) }),   /* after 8 lines and 20 s the wrong-line penalty keeps growing */
+  objective: P => 'Find ' + P.lines + ' words that all rhyme, one per line. You only get a few letters. Typing a letter fills every space it belongs to in the line.',
+  start(env) {
+    const P = env.P, rows = [];
+    /* pick a rhyme group with enough usable words, then lines words from it (harder levels lean on rarer words) */
+    const usable = g => g.words.filter(w => /^[a-z]+$/.test(w.n) && w.w.indexOf(' ') < 0 && w.n.length >= 3 && w.n.length <= P.maxLen && w.tier <= P.tier);
+    let pool = null;
+    for (const g of shuffle(RHY.groups.slice())) { const u = usable(g); if (u.length >= P.lines) { pool = u; break; } }
+    if (!pool) pool = RHY.groups.reduce((b, g) => usable(g).length > usable(b).length ? g : b, RHY.groups[0]).words.filter(w => /^[a-z]+$/.test(w.n)).slice(0, P.lines);
+    const words = pool.map(w => ({ w, k: w.tier + Math.random() * 1.2 })).sort((a, b) => b.k - a.k).slice(0, P.lines).map(x => x.w.n.toUpperCase());
+    shuffle(words); env.dbg.words = words;
+    let cur = 0, sel = 0, busy = false;
+    const wrap = h('div', { class: 'tw' }), tower = h('div', { class: 'tw-tower' }), poolEl = h('div', { class: 'tw-pool' });
+    const feed = h('div', { class: 'feed' });
+    env.root.append(h('p', { class: 'hint' }, 'Every word rhymes with the others. Green: right letter, right place. Yellow: in the word, wrong place. A wrong line costs ' + P.pen + ' s.'), wrap);
+    const lines = words.map((w, i) => {
+      const slots = w.split('').map(() => ({ ch: '', st: '', lock: false })), el = h('div', { class: 'tw-row' + (i ? '' : ' act') });
+      const cells = slots.map((_, j) => h('button', { class: 'tw-slot', 'aria-label': 'Line ' + (i + 1) + ' space ' + (j + 1), onclick: () => { if (i === cur && !busy) { sel = j; paint(); } } }));
+      el.append(h('span', { class: 'tw-n' }, i + 1), ...cells); tower.append(el);
+      /* letters on offer: the word's own letters plus 3, 4 or 5 extra ones (length + 3..5 in total) */
+      const uniq = [...new Set(w.split(''))], extra = pick([3, 4, 5]), need = Math.max(3, w.length + extra - uniq.length);
+      const dist = shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(c => uniq.indexOf(c) < 0)).slice(0, need);
+      return { w, slots, el, cells, letters: shuffle(uniq.concat(dist)), done: false };
+    });
+    wrap.append(tower, poolEl, h('div', { class: 'tw-ctl' },
+      h('button', { class: 'btn', onclick: back }, '⌫'), h('button', { class: 'btn primary', onclick: submit }, 'Submit line')), feed);
+    function nextFree(from) { const L = lines[cur]; for (let k = 0; k < L.slots.length; k++) { const j = (from + k) % L.slots.length; if (!L.slots[j].lock && !L.slots[j].ch) return j; } for (let k = 0; k < L.slots.length; k++) { const j = (from + k) % L.slots.length; if (!L.slots[j].lock) return j; } return from; }
+    function paint() {
+      lines.forEach((L, i) => {
+        L.el.classList.toggle('act', i === cur && !L.done); L.el.classList.toggle('ok', L.done);
+        L.cells.forEach((c, j) => { const s = L.slots[j]; c.textContent = s.ch; c.className = 'tw-slot' + (s.st ? ' ' + s.st : '') + (i === cur && !L.done && j === sel ? ' sel' : '') + (s.lock ? ' lock' : ''); });
+      });
+      const L = lines[cur]; if (!L) return;
+      poolEl.replaceChildren(...L.letters.map(c => h('button', { class: 'tw-key', onclick: () => put(c) }, c)));
+    }
+    function put(ch) {
+      if (busy || env.ic.over) return; const L = lines[cur]; if (L.done) return;
+      if (L.slots[sel].lock) sel = nextFree(sel);
+      L.slots[sel].ch = ch; L.slots[sel].st = '';
+      /* Cipher: every other space of this line that really holds this letter gets it too */
+      L.w.split('').forEach((c, j) => { if (j !== sel && c === ch && !L.slots[j].lock) { L.slots[j].ch = ch; L.slots[j].st = ''; } });
+      sel = nextFree((sel + 1) % L.slots.length); feed.textContent = ''; paint(); try { sfx.tap(); } catch (e) { /* ignore */ }
+    }
+    function back() {
+      if (busy || env.ic.over) return; const L = lines[cur];
+      let j = sel; if (!L.slots[j].ch) j = (j + L.slots.length - 1) % L.slots.length;
+      for (let k = 0; k < L.slots.length; k++) { const m = (j + L.slots.length - k) % L.slots.length; if (!L.slots[m].lock) { L.slots[m].ch = ''; L.slots[m].st = ''; sel = m; break; } }
+      paint();
+    }
+    function submit() {
+      if (busy || env.ic.over) return; const L = lines[cur];
+      if (L.slots.some(s => !s.ch)) { feed.textContent = 'Fill every space first.'; feed.className = 'feed bad'; return; }
+      const guess = L.slots.map(s => s.ch).join('');
+      if (guess === L.w) {
+        L.slots.forEach(s => { s.st = 'g'; s.lock = true; }); L.done = true; cur++; sel = 0;
+        feed.textContent = L.w + '. ' + (cur < lines.length ? 'Next line.' : 'Tower complete.'); feed.className = 'feed ok'; sfx.ok();
+        if (cur >= lines.length) { busy = true; paint(); return env.win(); }
+        sel = nextFree(0); paint(); return;
+      }
+      /* Wordie feedback */
+      const left = L.w.split(''); L.slots.forEach((s, j) => { if (s.ch === L.w[j]) { s.st = 'g'; s.lock = true; left[j] = null; } });
+      L.slots.forEach((s, j) => { if (s.st === 'g') return; const k = left.indexOf(s.ch); if (k >= 0) { s.st = 'y'; left[k] = null; } else s.st = 'n'; });
+      env.penalize(P.pen); sfx.bad(); feed.textContent = 'Not that word. -' + P.pen + ' s'; feed.className = 'feed bad';
+      sel = nextFree(0); paint();
+    }
+    env.ic.on(document, 'keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key; if (/^[a-zA-Z]$/.test(k)) { const c = k.toUpperCase(); if (lines[cur] && lines[cur].letters.indexOf(c) >= 0) put(c); }
+      else if (k === 'Backspace') { e.preventDefault(); back(); } else if (k === 'Enter') { e.preventDefault(); submit(); }
+    });
+    paint(); env.startTimer();
+  }
+};
+
+/* ---------- 2. EYES (Colorblind + Perceptle + Odd One Out) ---------- */
+HELL.eyes = {
+  id: 'eyes', name: 'Eyes', kind: 'Perception hybrid',
+  params: L => ({ objects: Math.min(60, 20 + 8 * L), time: Math.max(30, 60 - 6 * L), speed: 34 + 10 * L, turn: L, kinds: L < 1 ? ['color', 'shape'] : L < 3 ? ['color', 'shape', 'size'] : ['color', 'shape', 'size', 'color'], hue: Math.max(24, 120 - 16 * L), grow: Math.max(1.28, 1.7 - 0.07 * L) }),
+  objective: P => 'Objects drift around the box. A minority of them are different. Count exactly how many, and type the number. One miss ends the run.',
+  start(env) {
+    const P = env.P, plan = eyesPlan(P), S = 320; env.dbg.odd = plan.odd; env.dbg.total = plan.total;
+    const box = h('div', { class: 'eyes-box' }), cv = h('canvas', { class: 'eyes-cv', 'aria-label': 'Moving objects. Count the odd ones.' });
+    const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.height = Math.round(S * dpr); box.append(cv);
+    const input = h('input', { class: 'ainput', type: 'number', inputmode: 'numeric', min: '0', placeholder: 'How many are different?', autocomplete: 'off', 'aria-label': 'Number of odd objects' });
+    const go = h('button', { class: 'btn primary', onclick: submit }, 'Submit'), feed = h('div', { class: 'feed' });
+    env.root.append(h('p', { class: 'hint' }, 'About a third of the ' + plan.total + ' objects are odd. Count only the odd ones.'), box, h('div', { class: 'arow' }, input, go), feed);
+    const g = cv.getContext('2d');
+    /* what makes the odd ones odd */
+    const H0 = rnd(0, 359); const L = P.turn;
+    const look = { color: { a: L < 2 ? '#f4f4f4' : 'hsl(' + H0 + ',75%,60%)', b: 'hsl(' + ((H0 + (L < 2 ? rnd(40, 300) : (Math.random() < 0.5 ? 1 : -1) * P.hue) + 360) % 360) + ',80%,58%)', sa: 'c', sb: 'c' },
+      shape: { a: '#7ff0c8', b: '#7ff0c8', sa: pick(['c', 's']), sb: null }, size: { a: '#9fd3ff', b: '#9fd3ff', sa: 'c', sb: 'c' } }[plan.kind];
+    if (plan.kind === 'shape') look.sb = look.sa === 'c' ? pick(['s', 't']) : pick(['c', 't']);
+    const R = Math.max(5.5, 9.5 - plan.total / 14);
+    const objs = Array.from({ length: plan.total }, (_, i) => {
+      const a = Math.random() * 6.283, m = 0.5 + Math.random() * 1.2, odd = i < plan.odd;
+      return { x: R + Math.random() * (S - 2 * R), y: R + Math.random() * (S - 2 * R), a, v: P.speed * m, odd, t: Math.random() * 1.6, r: plan.kind === 'size' && odd ? R * P.grow : R, col: odd ? look.b : look.a, sh: odd ? look.sb : look.sa };
+    });
+    shuffle(objs);
+    function draw(o) {
+      g.fillStyle = o.col; g.beginPath();
+      if (o.sh === 'c') g.arc(o.x, o.y, o.r, 0, 6.283);
+      else if (o.sh === 's') g.rect(o.x - o.r * 0.9, o.y - o.r * 0.9, o.r * 1.8, o.r * 1.8);
+      else { g.moveTo(o.x, o.y - o.r * 1.1); g.lineTo(o.x + o.r * 1.05, o.y + o.r * 0.85); g.lineTo(o.x - o.r * 1.05, o.y + o.r * 0.85); g.closePath(); }
+      g.fill();
+    }
+    let last = performance.now(), rid = 0;
+    function frame(now) {
+      if (env.ic.dead) return; const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, S, S);
+      for (const o of objs) {
+        o.t -= dt; if (o.t <= 0) { o.t = 0.5 + Math.random() * 1.5; if (L > 0) o.a += (Math.random() - 0.5) * (0.8 + 0.35 * L); }
+        o.x += Math.cos(o.a) * o.v * dt; o.y += Math.sin(o.a) * o.v * dt;
+        if (o.x < o.r) { o.x = o.r; o.a = Math.PI - o.a; } else if (o.x > S - o.r) { o.x = S - o.r; o.a = Math.PI - o.a; }
+        if (o.y < o.r) { o.y = o.r; o.a = -o.a; } else if (o.y > S - o.r) { o.y = S - o.r; o.a = -o.a; }
+        draw(o);
+      }
+      rid = requestAnimationFrame(frame);
+    }
+    rid = requestAnimationFrame(frame); env.ic.off.push(() => cancelAnimationFrame(rid));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    function submit() {
+      if (env.ic.over) return; const v = input.value.trim(); if (v === '' || isNaN(+v)) { feed.textContent = 'Type a number.'; feed.className = 'feed bad'; return; }
+      input.disabled = true; go.disabled = true;
+      if (Math.round(+v) === plan.odd) { feed.textContent = 'Exactly ' + plan.odd + '.'; feed.className = 'feed ok'; env.win(); }
+      else { feed.textContent = 'You said ' + Math.round(+v) + '. There were ' + plan.odd + '.'; feed.className = 'feed bad'; env.lose('Miscount: ' + Math.round(+v) + ' instead of ' + plan.odd); }
+    }
+    env.startTimer(); try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+};
+
+/* ---------- 3. DEATH SOUNDS (Sequence + Memory + Tune) ---------- */
+HELL.death = {
+  id: 'death', name: 'Death Sounds', kind: 'Memory and music hybrid',
+  params: L => ({ pads: Math.min(12, 6 + L), time: Math.max(20, 30 - 2 * L), step: Math.max(0.5, 0.85 - 0.05 * L), spread: L < 3 }),
+  objective: P => 'Each of the ' + P.pads + ' pads plays one piano note, once. Then tap the pads from the lowest note to the highest. Sound on. A wrong pad ends the run.',
+  start(env) {
+    const P = env.P, idx = deathPick(P.pads, P.spread), place = shuffle(idx.map((_, i) => i));   /* place[position] = rank (0 = lowest) */
+    const cols = P.pads > 9 ? 4 : 3, grid = h('div', { class: 'ds-grid', style: { '--cols': cols } }), msg = h('div', { class: 'feed' }, 'Listen…');
+    const pads = place.map((rank, pos) => { const b = h('button', { class: 'ds-pad', disabled: true, 'aria-label': 'Pad ' + (pos + 1), onclick: () => tap(pos) }, String(pos + 1)); grid.append(b); return { el: b, rank, note: DS_NOTES[idx[rank]] }; });
+    env.root.append(h('p', { class: 'hint' }, 'No second listen. Lowest first.'), grid, msg);
+    let phase = 'listen', next = 0; env.dbg.seq = pads.map((p, i) => [p.rank, i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    audio();
+    const order = shuffle(pads.map((_, i) => i));
+    order.forEach((pos, i) => env.ic.later(() => { const p = pads[pos]; p.el.classList.add('lit'); piano(p.note.f, 0.8, 0.6); env.ic.later(() => p.el.classList.remove('lit'), Math.min(450, P.step * 1000 - 80)); }, 700 + i * P.step * 1000));
+    env.ic.later(() => { phase = 'play'; pads.forEach(p => { p.el.disabled = false; }); msg.textContent = 'Lowest note first. Go.'; env.startTimer(); }, 700 + order.length * P.step * 1000 + 400);
+    function tap(pos) {
+      if (phase !== 'play' || env.ic.over) return; const p = pads[pos]; if (p.el.classList.contains('done')) return;
+      if (p.rank === next) {
+        p.el.classList.add('done'); p.el.disabled = true; piano(p.note.f, 0.5, 0.5); next++; msg.textContent = next + ' / ' + pads.length;
+        if (next >= pads.length) { phase = 'end'; msg.className = 'feed ok'; msg.textContent = 'Perfect order.'; env.win(); }
+      } else {
+        phase = 'end'; p.el.classList.add('wrong'); msg.className = 'feed bad'; msg.textContent = 'Wrong pad.';
+        pads.forEach(q => { q.el.disabled = true; if (q.rank === next) q.el.classList.add('want'); });
+        env.lose('Wrong pad after ' + next + ' correct');
+      }
+    }
+  }
+};
+
+/* ---------- 4. DEVIL'S GAME (Equation + Patternfall) ---------- */
+HELL.devil = {
+  id: 'devil', name: "Devil's Game", kind: 'Numbers and patterns hybrid',
+  params: L => ({ n: Math.min(8, 4 + L), time: Math.max(30, 60 - 6 * L), maxNum: Math.min(30, 9 + 3 * L), md: Math.min(4, L < 1 ? 1 : 1 + Math.ceil(L / 2)), cap: Math.min(999, 99 + 150 * L) }),
+  objective: P => 'Reach the target. Use all ' + P.n + ' numbers, each exactly once, combining two at a time with + − × ÷.',
+  start(env) {
+    const P = env.P, puz = devilGen(P.n, P.maxNum, P.md, P.cap), OPS = [['+', '+'], ['-', '−'], ['*', '×'], ['/', '÷']];
+    env.dbg.puz = puz;
+    let items = puz.nums.map((v, i) => ({ v, id: i })), a = null, op = null, hist = [], nid = 100;
+    const tgt = h('div', { class: 'dv-target' }, h('small', null, 'TARGET'), h('b', null, String(puz.target)));
+    const tiles = h('div', { class: 'dv-tiles' }), opsEl = h('div', { class: 'dv-ops' }), feed = h('div', { class: 'feed' });
+    OPS.forEach(o => opsEl.append(h('button', { class: 'dv-op', 'data-op': o[0], onclick: () => { if (env.ic.over) return; if (a === null) { say('Pick a number first.', 'bad'); return; } op = o[0]; paint(); } }, o[1])));
+    env.root.append(h('p', { class: 'hint' }, 'Tap a number, an operator, then another number. Whole positive results only.'), tgt, tiles, opsEl,
+      h('div', { class: 'tw-ctl' }, h('button', { class: 'btn', onclick: undo }, 'Undo'), h('button', { class: 'btn', onclick: reset }, 'Reset')), feed);
+    function say(t, c) { feed.textContent = t; feed.className = 'feed ' + (c || ''); }
+    function paint() {
+      tiles.replaceChildren(...items.map(it => h('button', { class: 'dv-tile' + (it.id === a ? ' sel' : ''), onclick: () => pickTile(it) }, String(it.v))));
+      opsEl.querySelectorAll('.dv-op').forEach(b => b.classList.toggle('sel', b.dataset.op === op));
+    }
+    function pickTile(it) {
+      if (env.ic.over) return;
+      if (a === null || op === null) { a = it.id; paint(); return; }
+      if (it.id === a) { a = null; op = null; paint(); return; }
+      const A = items.find(x => x.id === a), r = devilApply(A.v, op, it.v);
+      if (r === null) { sfx.bad(); say(op === '-' ? 'The result has to stay positive. Try it the other way round.' : 'That does not divide evenly.', 'bad'); op = null; paint(); return; }
+      hist.push(items.slice()); items = items.filter(x => x.id !== a && x.id !== it.id); items.push({ v: r, id: nid++ }); a = null; op = null; sfx.tap(); say('', '');
+      paint();
+      if (items.length === 1) { if (items[0].v === puz.target) { say('Target reached.', 'ok'); env.win(); } else say('You ended on ' + items[0].v + '. Undo and try another way.', 'bad'); }
+    }
+    function undo() { if (env.ic.over || !hist.length) return; items = hist.pop(); a = null; op = null; say('', ''); paint(); }
+    function reset() { if (env.ic.over) return; items = puz.nums.map((v, i) => ({ v, id: i })); hist = []; a = null; op = null; say('', ''); paint(); }
+    paint(); env.startTimer();
+  }
+};
+
+/* ---------- 5. BUTTERFLY GAME (Gridlock + Lights Out) ---------- */
+HELL.butterfly = {
+  id: 'butterfly', name: 'Butterfly Game', kind: 'Spatial logic hybrid',
+  params: L => ({ W: 12, H: 6, blocks: Math.min(11, 5 + L), relP: Math.min(0.95, 0.55 + 0.08 * L), maxRel: Math.min(3, 1 + Math.floor(L / 2)), depth: Math.min(14, 8 + L), minSolve: Math.min(9, 4 + L), cap: 6000, time: Math.max(20, 40 - 4 * L) }),
+  objective: P => 'Slide the Red rectangle to the right exit and the Blue one to the left exit. Moving one can drag others along. The links are fixed for this puzzle.',
+  start(env) {
+    const wait = h('p', { class: 'hint' }, 'Building a puzzle that can be solved…'); env.root.append(wait);
+    env.ic.later(() => { wait.remove(); HELL.butterfly.play(env); }, 60);
+  },
+  play(env) {
+    const P = env.P; let built = null;
+    for (let i = 0; i < 6 && !built; i++) built = bfBuild(P);
+    if (!built) { return env.win('Skipped (could not build a puzzle)'); }
+    const puz = built.puz; env.dbg.puz = puz; env.dbg.start = built.start; let state = built.start.slice(), sel = null, moves = 0; const hist = [];
+    const W = puz.W, H = puz.H, board = h('div', { class: 'bf-board', style: { '--w': W, '--h': H } });
+    const exR = h('i', { class: 'bf-exit r' }), exL = h('i', { class: 'bf-exit l' });
+    const rowTop = r => 'calc(' + (r * 100 / H) + '% + 2px)';
+    exR.style.top = rowTop(puz.blocks[0].fixed); exL.style.top = rowTop(puz.blocks[1].fixed); board.append(exR, exL);
+    const palette = ['#7d8da1', '#8f7da1', '#a1957d', '#7da197', '#a17d8b', '#7d93a1', '#91a17d', '#a18a7d', '#7d7da1', '#a17d7d', '#7da17d'];
+    const els = puz.blocks.map(b => {
+      const e = h('div', { class: 'bf-b' + (b.red ? ' red' : b.blue ? ' blue' : ''), style: { background: b.red ? '#ff4d5e' : b.blue ? '#4d8dff' : palette[(b.id - 2) % palette.length] } }, h('span', null, b.red ? 'R' : b.blue ? 'B' : b.name));
+      e.addEventListener('pointerdown', ev => { drag = { id: b.id, x: ev.clientX, y: ev.clientY }; });
+      board.append(e); return e;
+    });
+    let drag = null;
+    env.ic.on(window, 'pointerup', ev => {
+      if (!drag) return; const d = drag; drag = null; const b = puz.blocks[d.id], dx = ev.clientX - d.x, dy = ev.clientY - d.y, along = b.horiz ? dx : dy;
+      if (Math.abs(along) > 14 && Math.abs(along) > Math.abs(b.horiz ? dy : dx)) { sel = d.id; move(d.id, along > 0 ? 1 : -1); } else { sel = sel === d.id ? null : d.id; render(); }
+    });
+    const feed = h('div', { class: 'feed' }), info = h('div', { class: 'bf-info' }), mv = h('b', null, '0');
+    const pad = h('div', { class: 'bf-pad' }, ...[['◀', 'h', -1], ['▶', 'h', 1], ['▲', 'v', -1], ['▼', 'v', 1]].map(a => h('button', { class: 'btn bf-arrow', 'data-k': a[1], onclick: () => { if (sel !== null && !env.ic.over) move(sel, a[2]); } }, a[0])), h('button', { class: 'btn', onclick: undo }, 'Undo'));
+    env.root.append(h('p', { class: 'hint' }, 'Tap a rectangle (or swipe it), then use the arrows. Moves: ', mv), board, info, pad, feed);
+    function render() {
+      puz.blocks.forEach((b, i) => {
+        const e = els[i], p = state[i], x = b.horiz ? p : b.fixed, y = b.horiz ? b.fixed : p;
+        e.style.left = (x * 100 / W) + '%'; e.style.top = (y * 100 / H) + '%'; e.style.width = ((b.horiz ? b.len : 1) * 100 / W) + '%'; e.style.height = ((b.horiz ? 1 : b.len) * 100 / H) + '%';
+        e.classList.toggle('sel', sel === i);
+        e.classList.toggle('linked', sel !== null && sel !== i && puz.rel[sel].some(r => r.to === i));
+      });
+      pad.querySelectorAll('.bf-arrow').forEach(a => { const b = sel === null ? null : puz.blocks[sel]; a.disabled = !b || (a.dataset.k === 'h') !== b.horiz; });
+      if (sel === null) { info.textContent = 'Select a rectangle to see what it drags along.'; }
+      else {
+        const b = puz.blocks[sel], nm = i => puz.blocks[i].name, dirw = (i, v) => puz.blocks[i].horiz ? (v > 0 ? 'right' : 'left') : (v > 0 ? 'down' : 'up');
+        const line = d => { const parts = puz.rel[sel].map(r => nm(r.to) + ' ' + dirw(r.to, d * r.s)); return (d > 0 ? (b.horiz ? 'Right' : 'Down') : (b.horiz ? 'Left' : 'Up')) + ': ' + (parts.length ? parts.join(', ') : 'nothing else moves'); };
+        info.replaceChildren(h('strong', null, nm(sel) + ' · '), line(1), h('br'), line(-1));
+      }
+      mv.textContent = String(moves);
+    }
+    env.dbg.move = (id, d) => move(id, d); env.dbg.sel = id => { sel = id; render(); };
+    function move(id, d) {
+      const ns = bfStep(puz, state, id, d);
+      if (!ns) { sfx.bad(); feed.textContent = 'Blocked. Something in the chain cannot move.'; feed.className = 'feed bad'; els[id].classList.remove('nope'); void els[id].offsetWidth; els[id].classList.add('nope'); return; }
+      hist.push(state); state = ns; moves++; feed.textContent = ''; feed.className = 'feed'; sfx.tap(); render();
+      if (bfWon(puz, state)) { feed.textContent = 'Both rectangles are out.'; feed.className = 'feed ok'; env.win(); }
+    }
+    function undo() { if (env.ic.over || !hist.length) return; state = hist.pop(); moves++; feed.textContent = ''; render(); }
+    render(); env.startTimer();
+  }
+};
+
+/* ---------- 6. COUNTRY CULTURE (Country Challenge) ---------- */
+HELL.culture = {
+  id: 'culture', name: 'Country Culture', kind: 'Country hybrid',
+  params: L => ({ time: Math.max(12, 25 - 2 * L), want: Math.min(5, 1 + 0.8 * L) }),
+  objective: P => 'Read the cultural clue and name ONE country it belongs to. Some clues fit several countries, and any of them counts. One answer only.',
+  start(env, run) {
+    const P = env.P, used = run.usedCulture;
+    let pool = HELL_CULTURE.filter(c => !used.has(c[0])); if (!pool.length) { used.clear(); pool = HELL_CULTURE.slice(); }
+    const w = pool.map(c => Math.exp(-Math.pow((c[1] - P.want) / 1.0, 2)) + 0.02), sum = w.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum, c = pool[pool.length - 1]; for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) { c = pool[i]; break; } }
+    used.add(c[0]); env.dbg.accepted = c[2];
+    const card = h('div', { class: 'qcard' }, h('div', { class: 'qcat' }, 'Culture · ' + (c[2].length > 1 ? 'more than one country may fit' : 'one country fits')), h('div', { class: 'qtext' }, c[0]));
+    const input = h('input', { class: 'ainput', type: 'text', placeholder: 'A country', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'send', 'aria-label': 'Country' });
+    const go = h('button', { class: 'btn primary', onclick: submit }, 'Submit'), feed = h('div', { class: 'feed' });
+    env.root.append(card, h('div', { class: 'arow' }, input, go), feed);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    function submit() {
+      if (env.ic.over) return; const txt = input.value.trim(); if (!txt) return;
+      const g = CT.guess(txt);
+      if (!g) { sfx.bad(); feed.textContent = '"' + txt + '" is not a country I know. Check the spelling (not counted as your answer).'; feed.className = 'feed bad'; return; }
+      input.disabled = true; go.disabled = true;
+      if (g.some(x => c[2].indexOf(x) >= 0)) { feed.textContent = CT.name(g.find(x => c[2].indexOf(x) >= 0)) + ' is right.'; feed.className = 'feed ok'; env.win(); }
+      else { feed.textContent = 'Not ' + CT.name(g[0]) + '.'; feed.className = 'feed bad'; env.lose('Wrong country. It fits: ' + c[2].slice(0, 4).map(CT.name).join(', ')); }
+    }
+    env.startTimer(); try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+};
+
+/* ---------- 7. ARCADIA QUIZ (second variant of Arcadia: specific questions, small answer pools, no rarity) ---------- */
+const HELL_QUIZ_BUILT = (() => HELL_QUIZ.map(q => {
+  const answers = q[2].split('|').map(t => { const p = t.split('~'); return { name: p[0], al: p.slice(1) }; });
+  const keys = []; answers.forEach((a, i) => [a.name].concat(a.al).forEach(n => keys.push({ k: normAns(n), id: i })));
+  return { q: q[0], d: q[1], answers, keys };
+}))();
+HELL.quiz = {
+  id: 'quiz', name: 'Arcadia Quiz', kind: 'Quiz',
+  params: L => ({ questions: Math.min(6, 3 + Math.floor(L / 2)), per: Math.max(6, 12 - L), want: Math.min(5, 1 + 0.7 * L) }),
+  objective: P => 'Answer ' + P.questions + ' specific questions. Each has a small set of correct answers: give any one. A wrong answer costs 4 s.',
+  start(env, run) {
+    const P = env.P; let n = 0, locked = false, q = null; env.P.time = P.questions * P.per;
+    const nEl = h('b', null, '1'), qt = h('div', { class: 'qtext' }), cat = h('div', { class: 'qcat' }), sub = h('div', { class: 'qsub' });
+    const input = h('input', { class: 'ainput', type: 'text', placeholder: 'Your answer', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'send', 'aria-label': 'Your answer' });
+    const go = h('button', { class: 'btn primary', onclick: submit }, 'Submit'), feed = h('div', { class: 'feed' });
+    env.root.append(h('div', { class: 'qcard' }, cat, qt, sub), h('div', { class: 'arow' }, input, go), feed);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    function nextQ() {
+      let pool = HELL_QUIZ_BUILT.filter(x => !run.usedQuiz.has(x.q)); if (!pool.length) { run.usedQuiz.clear(); pool = HELL_QUIZ_BUILT.slice(); }
+      const w = pool.map(x => Math.exp(-Math.pow((x.d - P.want) / 1.0, 2)) + 0.02), sum = w.reduce((a, b) => a + b, 0);
+      let r = Math.random() * sum; q = pool[pool.length - 1]; for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) { q = pool[i]; break; } }
+      run.usedQuiz.add(q.q); env.dbg.q = q; n++; locked = false;
+      cat.textContent = 'Question ' + n + ' of ' + P.questions; qt.textContent = q.q; sub.textContent = 'Small answer pool: any one valid answer.';
+      input.value = ''; input.disabled = false; go.disabled = false; feed.textContent = ''; feed.className = 'feed';
+      try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    function submit() {
+      if (env.ic.over || locked || !q) return; const txt = input.value.trim(); if (!txt) return;
+      const id = matchAnswer(txt, q.keys);
+      if (id === null) { env.penalize(4); sfx.bad(); feed.textContent = '"' + txt + '" is not one of the answers. -4 s'; feed.className = 'feed bad'; input.select(); return; }
+      locked = true; feed.textContent = q.answers[id].name + ' is right.'; feed.className = 'feed ok'; sfx.ok();
+      if (n >= P.questions) { input.disabled = true; go.disabled = true; return env.win(); }
+      env.ic.later(nextQ, 600);
+    }
+    nextQ(); env.startTimer();
+  }
+};
+
+/* ===================== THE ENDGAME ITSELF ===================== */
+register({
+  id: 'arcadius', name: 'ARCADIUS', cat: 'challenge', diffs: ['challenge'], icon: 'arcadius', dname: { challenge: 'HELLMODE' }, unit: 'HPS', hell: true,
+  locked: () => !hellUnlocked(),
+  blurb: 'The true endgame. Seven hybrid games in random order, harder every cycle.',
+  tag: 'Have you really mastered ARCADIUS? Then let\'s see if you really are.',
+  lockNote: () => { const p = hellProgress(), row = (ok, t) => h('li', { class: ok ? 'ok' : '' }, h('span', null, ok ? '✓' : '○'), t);
+    return h('ul', { class: 'hell-req' }, row(p.easy, 'Finish Easy Challenge'), row(p.difficult, 'Finish Difficult Challenge'), row(p.brutal, 'Score ' + HELL_BRUTAL_NEED.toLocaleString() + ' in Brutal Challenge' + (p.brutal ? '' : ' (best ' + p.brutalBest.toLocaleString() + ')'))); },
+  rules: {
+    challenge: 'HELLMODE: seven hybrid games, one at a time, in random order. All seven appear once per cycle, then the cycle reshuffles and every game comes back harder. Each completed game pays 100 x the multiplier, which grows 0.1x per game. A timeout ends the run, and so does a wrong answer in Eyes, Death Sounds and Country Culture. It never ends until you fail.'
+  },
+  start(ctx) {
+    const run = { cycle: 1, k: 0, done: 0, score: 0, order: shuffle(HELL_IDS.slice()), last: null, usedCulture: new Set(), usedQuiz: new Set(), lastGain: 0 };
+    const view = document.getElementById('view-game'); view.classList.add('hellmode'); ctx.off.push(() => view.classList.remove('hellmode'));
+    const cEl = h('b', null, '1'), gEl = h('b', null, '1/7'), mEl = h('b', null, 'x1.0'), sEl = h('b', null, '0'), tEl = h('b', null, '');
+    const hud = h('div', { class: 'qhud hhud' }, h('div', null, h('span', null, 'Cycle'), cEl), h('div', null, h('span', null, 'Game'), gEl), h('div', null, h('span', null, 'Multiplier'), mEl), h('div', null, h('span', null, 'Score'), sEl));
+    const pips = h('div', { class: 'hpips' }, HELL_IDS.map(() => h('i')));
+    const nameEl = h('div', { class: 'hname' }), objEl = h('p', { class: 'hobj' }), bar = barEl(), tl = h('div', { class: 'htime' }, h('span', null, 'TIME'), tEl);
+    const stage = h('div', { class: 'cstage hstage' });
+    ctx.root.append(hud, pips, nameEl, objEl, h('div', { class: 'hbar' }, bar, tl), stage);
+    let inner = null, tm = null, cur = null, P = null, started = false;
+    const hide = v => { bar.parentNode.style.visibility = v ? 'hidden' : 'visible'; };
+    function refresh() {
+      cEl.textContent = run.cycle; gEl.textContent = (run.k + 1) + '/7'; mEl.textContent = 'x' + hellMult(run.done).toFixed(1); sEl.textContent = run.score;
+      [...pips.children].forEach((p, i) => { p.className = i < run.k ? 'done' : i === run.k ? 'now' : ''; });
+    }
+    function splash() {
+      if (ctx.over || ctx.dead) return;
+      const id = run.order[run.k]; cur = HELL[id]; P = cur.params(run.cycle - 1); refresh(); hide(true);
+      nameEl.textContent = ''; objEl.textContent = '';
+      stage.replaceChildren(h('div', { class: 'csplash hsplash' },
+        h('div', { class: 'cnext' }, 'Cycle ' + run.cycle + ' · game ' + (run.k + 1) + ' of 7'), h('h3', null, cur.name), h('div', { class: 'hkind' }, cur.kind + ' · level ' + run.cycle),
+        h('p', null, cur.objective(P)),
+        h('div', { class: 'hstat' }, h('span', null, 'Time ', h('b', null, (id === 'quiz' ? P.questions * P.per : P.time) + ' s')), h('span', null, 'Pays ', h('b', null, '+' + hellPoints(run.done)))),
+        run.lastGain ? h('small', { class: 'hlast' }, 'Last game +' + run.lastGain) : null,
+        h('button', { class: 'btn primary', onclick: begin }, 'Go')));
+    }
+    function begin() {
+      if (ctx.over || ctx.dead) return; audio();
+      const arena = h('div', { class: 'arena harena' }); stage.replaceChildren(arena);
+      nameEl.textContent = cur.name; objEl.textContent = cur.objective(P); started = false; hide(true); tEl.textContent = '';
+      inner = subCtx(ctx, cur, 'challenge', arena, onDone); HELL_DBG = {};
+      const me = inner, env = { root: arena, P: Object.assign({}, P), L: run.cycle - 1, ic: me,
+        dbg: HELL_DBG, startTimer() { if (started || me.over) return; started = true; hide(false); const secs = env.P.time; tm = ctx.timer(secs, bar, () => { if (inner === me && !me.over) me.end({ win: false, title: 'Out of time', delay: 350 }); });
+          const tick = () => { if (ctx.over || ctx.dead || inner !== me || me.over || !tm) return; const l = tm.left(); tEl.textContent = l.toFixed(1); tEl.classList.toggle('low', l < 5); ctx.later(tick, 100); }; tick(); },
+        penalize(s) { if (tm) tm.penalize(s); },
+        win() { if (tm) tm.stop(); me.end({ win: true, delay: 900 }); },
+        lose(msg) { if (tm) tm.stop(); me.end({ win: false, title: msg, delay: 1300 }); } };
+      try { cur.start(env, run); } catch (e) { console.error(e); me.end({ win: true, delay: 100 }); }
+    }
+    function onDone(r) {
+      if (tm) { tm.stop(); tm = null; } const g = cur; if (inner) inner.kill(); inner = null;
+      if (!r.win) return finish(g, r);
+      const gain = hellPoints(run.done); run.score += gain; run.lastGain = gain; run.done++; run.k++; ctx.setScore(run.score); sfx.ok();
+      if (run.k >= HELL_IDS.length) { run.cycle++; run.k = 0; run.order = shuffle(HELL_IDS.slice()); if (run.order[0] === g.id) { const t = run.order[0]; run.order[0] = run.order[run.order.length - 1]; run.order[run.order.length - 1] = t; } }
+      splash();
+    }
+    function finish(g, r) {
+      const cycles = Math.floor(run.done / HELL_IDS.length);
+      ctx.end({ win: run.done >= HELL_IDS.length, score: run.score, title: 'HELLMODE over', scoreLabel: 'HPS · Highest Possible Score',
+        detail: 'Cycle ' + run.cycle + ' · ' + run.done + ' game' + (run.done === 1 ? '' : 's') + ' cleared' + (cycles ? ' (' + cycles + ' full cycle' + (cycles > 1 ? 's' : '') + ')' : '') + ' · multiplier x' + hellMult(run.done).toFixed(1) + '. Ended on ' + g.name + (r && r.title ? ': ' + r.title : '') + '.' });
+    }
+    hide(true); splash();
+  }
+});
 
 'use strict';
 /* The page paints its loading screen first; the app code runs right after (see build.py). */
