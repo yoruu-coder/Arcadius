@@ -561,6 +561,13 @@ button.setrow:active { transform: scale(.985); }
 @media (prefers-reduced-motion: reduce) { .ds-pad, .bf-b { transition: none; } }
 
 .hellmode .rule { display: none; }
+
+.gtitle .restart { width: 32px; height: 32px; font-size: 1.15rem; line-height: 1; padding: 0; border-radius: 50%; }
+
+.hell-req { text-align: left; margin-top: 10px; display: grid; gap: 6px; } .hell-req > small { color: var(--mute); } .hell-req > b { color: #ff8a93; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+.hell-req i { text-align: center; color: var(--mute); font-style: normal; font-weight: 800; letter-spacing: .2em; } .hell-req p { margin: 0; color: var(--mute); font-size: .86rem; }
+.hell-req ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .hell-req details { color: var(--mute); font-size: .85rem; } .hell-req summary { cursor: pointer; color: #ffb3ba; margin: 4px 0; }
+.hell-req details ul { max-height: 34vh; overflow: auto; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -672,7 +679,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.8';
-const APP_BUILD = 29;
+const APP_BUILD = 30;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -880,6 +887,7 @@ function subCtx(parent, g, diff, root, onEnd) {
   return c;
 }
 
+let skipIntro = false;   /* the restart button goes straight back in, without the tip card */
 function play(g, diff) {
   if (g.locked && g.locked()) { openSheet(g); return; }
   stopGame();
@@ -889,7 +897,8 @@ function play(g, diff) {
   const overlay = h('div', { class: 'result', hidden: true });
   const hud = h('header', { class: 'ghud' },
     h('button', { class: 'icon-btn', 'aria-label': 'Back to menu', onclick: leaveGame }, '‹'),
-    h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, dn(g, diff))),
+    h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, dn(g, diff)),
+      h('button', { class: 'icon-btn restart', 'aria-label': 'Restart this game', title: 'Restart', onclick: () => { skipIntro = true; play(g, diff); } }, '↻')),
     h('div', { class: 'gscore' }, h('small', null, 'SCORE'), scoreEl));
   const view = $('#view-game');
   view.replaceChildren(hud, h('p', { class: 'rule' }, g.rules[diff]), arena, overlay);
@@ -933,7 +942,7 @@ function play(g, diff) {
   showView('game');
   try { if (location.hash !== '#play') location.hash = 'play'; } catch (e) { /* ignore */ }
   /* 3 second tip / fun fact card before every game (new game, replay or a different difficulty) */
-  const pick = INTRO_MS > 0 ? pickIntro(g, diff) : null;
+  const pick = INTRO_MS > 0 && !skipIntro ? pickIntro(g, diff) : null; skipIntro = false;
   if (!pick) { g.start(ctx, diff); return; }
   const ruleEl = view.querySelector('.rule');
   const card = h('div', { class: 'intro' },
@@ -1313,16 +1322,22 @@ async function fetchBoard(board) {
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
 const APP_DATE = '2026-12-18';
 const PATCH = {
-  title: 'ARCADIUS: the true endgame',
+  title: 'Easier ARCADIUS, kinder Guess RNG and a restart button',
   items: [
-    'New endgame mode: ARCADIUS (HELLMODE), in dark red under Challenge. It is locked until you finish Easy Challenge, finish Difficult Challenge and score 10,000 in Brutal Challenge.',
-    'Seven hybrid games in random order, each played once per cycle: Tower of Words, Eyes, Death Sounds, Devil\'s Game, Butterfly Game, Country Culture and Arcadia Quiz. Then the cycle reshuffles and every game returns harder. It never ends until you fail.',
-    'Each completed game pays 100 x a multiplier that grows 0.1x per game. ARCADIUS is ranked by HPS and has its own leaderboard tab.',
-    'Challenge and ARCADIUS now carry their own highlighted tagline.',
-    'Version 2.8, build 29.'
+    'ARCADIUS is easier to unlock. Route 1: finish Easy and Difficult Challenge and score 5,000 (was 10,000) in Brutal Challenge. Route 2: complete every other game on every difficulty (except Challenge and Arcania). Either one opens it.',
+    'Games that never end by winning use a points mark instead of a win: Arcadia 1,000 Easy / 750 Difficult / 500 Brutal, Rhyme It 2,000 Brutal, Colorblind 300 / 200 / 100, Odd One Out 1,000 Brutal, Sequence 300 / 200 / 100.',
+    'The ARCADIUS lock screen shows both routes with your progress and the goals that are left.',
+    'Guess RNG Brutal: at 100 pity, drop-outs, recalibrations and other tricks fall to 1%. At 200 pity the number you type is a guaranteed hit with no tricks. A clean hit before 200 resets pity to 0.',
+    'Every game now has a restart button next to its name at the top. It starts a fresh run right away, skipping the tip card and the menu.',
+    'Version 2.8, build 30.'
   ]
 };
 const PATCH_HISTORY = [
+  { build: 29, version: '2.8', date: '2026-12-17', title: 'ARCADIUS: the true endgame', items: [
+    'New endgame mode: ARCADIUS (HELLMODE), in dark red under Challenge. It is locked until you finish Easy Challenge, finish Difficult Challenge and score 10,000 in Brutal Challenge.',
+    'Seven hybrid games in random order, each played once per cycle: Tower of Words, Eyes, Death Sounds, Devil\'s Game, Butterfly Game, Country Culture and Arcadia Quiz. Then the cycle reshuffles and every game returns harder. It never ends until you fail.',
+    'Each completed game pays 100 x a multiplier that grows 0.1x per game. ARCADIUS is ranked by HPS and has its own leaderboard tab.',
+    'Challenge and ARCADIUS now carry their own highlighted tagline.'] },
   { build: 28, version: '2.8', date: '2026-12-17', title: 'Every Pokemon, anime films and colour movies', items: [
     'Name a Pokemon now accepts all 1,025 species, Bulbasaur to Pecharunt. The 142 answers that were already there keep their rarity; the new ones are spread across all five tiers by how well known they are.',
     'Name a movie: new movies from game and music franchises (BanG Dream!, Love Live!, Fate/Grand Order, Umamusume, Project SEKAI and more). Steins;Gate: The Movie is now Very Rare and no longer an answer for "main character is a child or teenager".',
@@ -2878,6 +2893,8 @@ const RNG_RECAL = 0.97;    /* chance a drop that lands exactly on your guess rec
 const RNG_PITY_MAX = 200;
 /* Pity: every roll adds 1. At 100 all catches are halved, at 200 they drop to 10% for one roll, then pity resets to 0. */
 const rngMult = p => p >= RNG_PITY_MAX ? 0.1 : p >= 100 ? 0.5 : 1;
+/* Brutal is kinder: at 100 pity every catch (drop, recalibrate, fake-out) is down to 1%, at 200 the next roll is a guaranteed clean hit, and any clean hit resets pity to 0. */
+const rngMultBrutal = p => p >= 100 ? 0.01 : 1;
 function rngDecide(g, cfg, m) {
   let real = rnd(1, 100), dodged = false, dropTo = 0, recal = 0;
   if (cfg.dodge && Math.abs(real - g) <= cfg.tol && Math.random() < cfg.dodge * m) { dodged = true; do { real = rnd(1, 100); } while (Math.abs(real - g) <= cfg.tol); }
@@ -2893,7 +2910,7 @@ register({
   rules: {
     easy: '5 rolls. Within 10 of the roll is a hit. The reel teases you, and a roll near your guess can DROP by 10. Pity weakens every catch the more you roll.',
     difficult: '5 rolls. Within 3 is a hit. Half of your hits get dodged, and a roll near your guess can DROP by 10. Pity weakens every catch the more you roll.',
-    brutal: '5 rolls. Exact number only. The reel sometimes fakes you out, and a roll near your guess can DROP by 10. Pity weakens every catch the more you roll.'
+    brutal: '5 rolls. Exact number only. The reel sometimes fakes you out, and a roll near your guess can DROP by 10. At 100 pity every catch falls to 1%. At 200 pity your next number is a guaranteed hit. A clean hit resets pity to 0.'
   },
   start(ctx, diff) {
     const cfg = { easy: { tol: 10, dodge: 0, fake: 0.4 }, difficult: { tol: 3, dodge: 0.5, fake: 0.75 }, brutal: { tol: 0, dodge: 0, fake: 0.3 } }[diff];
@@ -2906,9 +2923,9 @@ register({
     const pv = h('b', null, '0'), pm = h('span', { class: 'pm' }, ''), pbar = h('i');
     const pity = h('div', { class: 'pity', id: 'rng-pity' }, h('div', { class: 'prow' }, h('span', null, 'Pity ', pv, '/' + RNG_PITY_MAX), pm), h('div', { class: 'pbar' }, pbar));
     const showPity = () => {
-      const p = load().rngPity | 0, m = rngMult(p);
+      const p = load().rngPity | 0, bru = diff === 'brutal', m = bru ? rngMultBrutal(p) : rngMult(p);
       pv.textContent = p; pbar.style.width = Math.min(100, p / RNG_PITY_MAX * 100) + '%';
-      pm.textContent = 'Catches at ' + Math.round(m * 100) + '%'; pm.className = 'pm' + (m < 1 ? (m < 0.5 ? ' low' : ' half') : '');
+      pm.textContent = bru && p >= RNG_PITY_MAX ? 'Next roll is a guaranteed hit' : 'Catches at ' + Math.round(m * 100) + '%'; pm.className = 'pm' + (m < 1 ? (m < 0.5 ? ' low' : ' half') : '');
     };
     showPity();
     const valid = () => { const n = parseInt(input.value, 10); return n >= 1 && n <= 100; };
@@ -2924,9 +2941,9 @@ register({
       if (!(g >= 1 && g <= 100)) { msg.textContent = 'Enter a whole number from 1 to 100.'; return; }
       busy = true; input.disabled = true; rollBtn.disabled = true; input.blur();
       r++; rEl.textContent = r;
-      const p = load().rngPity | 0, m = rngMult(p);
+      const p = load().rngPity | 0, bru = diff === 'brutal', m = bru ? rngMultBrutal(p) : rngMult(p);
       load().rngPity = p >= RNG_PITY_MAX ? 0 : p + 1; save();   /* the label updates once the roll finishes */
-      spin(g, rngDecide(g, cfg, m));
+      spin(g, bru && p >= RNG_PITY_MAX ? { real: g, dodged: false, dropTo: 0, recal: 0, lure: false } : rngDecide(g, cfg, m));   /* 200 pity on Brutal: your number, no tricks */
     }
     /* The catches: the reel may land on YOUR number and fake a HIT, a near roll may DROP by 10, and a drop that
        lands exactly on your number usually recalibrates away. */
@@ -2972,6 +2989,7 @@ register({
         reel.textContent = final;
         const dist = Math.abs(final - g), hit = dist <= cfg.tol, pts = Math.max(0, 100 - dist) + (hit ? 500 : 0);
         score += pts; ctx.setScore(score); closest = Math.min(closest, dist);
+        if (hit && diff === 'brutal' && !dropTo && !recal) { load().rngPity = 0; save(); }   /* a clean hit resets pity */
         if (hit) { hits++; reel.className = 'reel hit'; tag.textContent = 'HIT'; msg.textContent = (dropTo ? 'It dropped by ' + (real - dropTo) + ' and still hit. ' : 'You actually hit it! ') + '+' + pts; sfx.win(); }
         else { reel.className = 'reel miss'; tag.textContent = 'MISS'; msg.textContent = ((dodged || recal) ? pick(RNG_TAUNTS) + ' ' : '') + (dropTo ? 'It dropped by ' + (real - dropTo) + (recal ? ', landed on your number, then recalibrated. ' : '. ') : '') + 'Off by ' + dist + '. +' + pts; sfx.bad(); }
         showPity();
@@ -4341,17 +4359,39 @@ const hellMult = done => (10 + done) / 10;                       /* 1.0x, +0.1x 
 const hellPoints = done => Math.round(HELL_BASE * hellMult(done));
 const hellClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* ---------- unlock: Easy Challenge finished, Difficult Challenge finished, Brutal Challenge 10,000+ (all-time). Permanent once done. ---------- */
-const HELL_BRUTAL_NEED = 10000;
+/* ---------- unlock. Two ways in, and either one is enough. Permanent once reached.
+   Route 1, the Challenge quest: finish Easy Challenge, finish Difficult Challenge, score 5,000 in Brutal Challenge (all-time best).
+   Route 2, everything else: complete every game on every difficulty except Challenge, Arcania and ARCADIUS. Games that never "finish"
+   (they end on a timeout or a wrong answer) ask for a points mark instead; those marks are listed below. ---------- */
+const HELL_BRUTAL_NEED = 5000;
+const HELL_MARKS = {
+  arcadia: { easy: 1000, difficult: 750, brutal: 500 },
+  rhyme: { brutal: 2000 },
+  colorblind: { easy: 300, difficult: 200, brutal: 100 },
+  oddone: { brutal: 1000 },
+  sequence: { easy: 300, difficult: 200, brutal: 100 }
+};
 function hellProgress() {
   const c = (load().stats || {}).challenge || {}, w = d => !!(c[d] && c[d].wins > 0);
   return { easy: w('easy'), difficult: w('difficult'), brutal: !!(c.brutal && c.brutal.best >= HELL_BRUTAL_NEED), brutalBest: (c.brutal && c.brutal.best) || 0 };
+}
+/* route 2: one goal per game and difficulty. done = completed (a win) or reached the points mark */
+function hellGoals() {
+  const st = load().stats || {}, out = [];
+  GAMES.forEach(g => {
+    if (g.id === 'challenge' || g.id === 'arcania' || g.id === 'arcadius') return;
+    diffsOf(g).forEach(d => {
+      const r = (st[g.id] && st[g.id][d]) || { wins: 0, best: 0 }, need = HELL_MARKS[g.id] && HELL_MARKS[g.id][d];
+      out.push({ game: g.name, diff: d, need: need || 0, done: need ? r.best >= need : r.wins > 0 });
+    });
+  });
+  return out;
 }
 function hellUnlocked() {
   const m = load(); m.unlock = m.unlock || {};
   if (m.unlock.arcadius) return true;
   const p = hellProgress(), a = m.stats.arcadius && m.stats.arcadius.challenge;
-  if ((p.easy && p.difficult && p.brutal) || (a && a.plays > 0)) { m.unlock.arcadius = true; save(); return true; }
+  if ((p.easy && p.difficult && p.brutal) || hellGoals().every(x => x.done) || (a && a.plays > 0)) { m.unlock.arcadius = true; save(); return true; }
   return false;
 }
 
@@ -4821,8 +4861,18 @@ register({
   locked: () => !hellUnlocked(),
   blurb: 'The true endgame. Seven hybrid games in random order, harder every cycle.',
   tag: 'Have you really mastered ARCADIUS? Then let\'s see if you really are.',
-  lockNote: () => { const p = hellProgress(), row = (ok, t) => h('li', { class: ok ? 'ok' : '' }, h('span', null, ok ? '✓' : '○'), t);
-    return h('ul', { class: 'hell-req' }, row(p.easy, 'Finish Easy Challenge'), row(p.difficult, 'Finish Difficult Challenge'), row(p.brutal, 'Score ' + HELL_BRUTAL_NEED.toLocaleString() + ' in Brutal Challenge' + (p.brutal ? '' : ' (best ' + p.brutalBest.toLocaleString() + ')'))); },
+  lockNote: () => {
+    const p = hellProgress(), goals = hellGoals(), left = goals.filter(x => !x.done), row = (ok, s) => h('li', { class: ok ? 'ok' : '' }, h('span', null, ok ? '✓' : '○'), s);
+    return h('div', { class: 'hell-req' },
+      h('small', null, 'Two ways in. Either one unlocks it.'),
+      h('b', null, 'The Challenge quest'),
+      h('ul', null, row(p.easy, 'Finish Easy Challenge'), row(p.difficult, 'Finish Difficult Challenge'), row(p.brutal, 'Score ' + HELL_BRUTAL_NEED.toLocaleString() + ' in Brutal Challenge' + (p.brutal ? '' : ' (best ' + p.brutalBest.toLocaleString() + ')'))),
+      h('i', null, 'OR'),
+      h('b', null, 'Everything else'),
+      h('p', null, 'Complete every game on every difficulty (not Challenge or Arcania). Games that never finish ask for a points mark instead. ' + (goals.length - left.length) + ' of ' + goals.length + ' done.'),
+      h('details', null, h('summary', null, left.length ? left.length + ' still to do' : 'All done'),
+        h('ul', null, left.map(x => row(false, x.game + ' · ' + DNAME[x.diff] + (x.need ? ': ' + x.need.toLocaleString() + ' points' : ': complete it'))))));
+  },
   rules: {
     challenge: 'HELLMODE: seven hybrid games, one at a time, in random order. All seven appear once per cycle, then the cycle reshuffles and every game comes back harder. Each completed game pays 100 x the multiplier, which grows 0.1x per game. A timeout ends the run, and so does a wrong answer in Eyes, Death Sounds and Country Culture. It never ends until you fail.'
   },
