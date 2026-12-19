@@ -568,8 +568,23 @@ button.setrow:active { transform: scale(.985); }
 .hell-req i { text-align: center; color: var(--mute); font-style: normal; font-weight: 800; letter-spacing: .2em; } .hell-req p { margin: 0; color: var(--mute); font-size: .86rem; }
 .hell-req ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .hell-req details { color: var(--mute); font-size: .85rem; } .hell-req summary { cursor: pointer; color: #ffb3ba; margin: 4px 0; }
 .hell-req details ul { max-height: 34vh; overflow: auto; }
+
+/* Home heat: the glow behind the home screen follows the green to red colour */
+#heat { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; background: radial-gradient(900px 460px at 50% -140px, var(--heat-a), transparent 70%), radial-gradient(760px 380px at 50% calc(100% + 140px), var(--heat-b), transparent 70%); }
+html.heat #heat { display: block; }
+html.heat body { background-image: none; }
+
+/* Guess RNG exact hit: a black screen for a second, then the number lights up */
+.rngveil { position: fixed; inset: 0; z-index: 60; background: #000; opacity: 1; transition: opacity .8s ease; pointer-events: none; }
+.rngveil.lift { opacity: 0; }
+.reel.exact { position: relative; z-index: 61; color: #ffe27a; border-color: #ffe27a; box-shadow: 0 0 70px rgba(255, 226, 122, .85), 0 0 24px rgba(255, 226, 122, .9); animation: exactpop .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes exactpop { 0% { transform: scale(.6); opacity: 0; } 55% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+
+#sheet .panel.confirm { max-height: none; text-align: center; padding: 22px 18px 18px; }
+#sheet .panel.confirm h2 { margin: 0 0 6px; } #sheet .panel.confirm p { margin: 0 0 16px; }
+.cbtns { gap: 10px; } .cbtns .btn { flex: 1; }
 </style></head>
-<body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
+<body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="heat"></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
 'use strict';
 /* ARCADIUS core: helpers, storage, audio, shell UI */
@@ -679,7 +694,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.8';
-const APP_BUILD = 31;
+const APP_BUILD = 33;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -823,7 +838,35 @@ let deferredInstall = null;
 function showView(name) {
   ['home', 'game', 'stats', 'board'].forEach(v => { const e = $('#view-' + v); if (e) e.hidden = v !== name; });
   window.scrollTo(0, 0);
+  HEAT.sync();
 }
+
+/* Home page colour: green at the top, turning yellow, orange, then red as you scroll down. Only the home screen uses it; any
+   other screen puts the normal green back. It moves in 48 steps so scrolling stays smooth. */
+const HEAT = (() => {
+  const N = 48, root = document.documentElement, VARS = ['--mint', '--mint2', '--bg', '--bg2', '--bg3', '--line', '--heat-a', '--heat-b'];
+  let step = -2, raf = 0;
+  function paint(s) {
+    if (s === step) return; step = s;
+    if (s < 0) { VARS.forEach(v => root.style.removeProperty(v)); root.classList.remove('heat'); return; }
+    const t = s / N, hue = Math.round(155 - 160 * t), sat = Math.round(28 + 22 * t), st = root.style;
+    st.setProperty('--mint', 'hsl(' + hue + ' 88% 60%)'); st.setProperty('--mint2', 'hsl(' + hue + ' 72% 45%)');
+    st.setProperty('--bg', 'hsl(' + hue + ' ' + (sat + 10) + '% 5%)'); st.setProperty('--bg2', 'hsl(' + hue + ' ' + sat + '% 7%)');
+    st.setProperty('--bg3', 'hsl(' + hue + ' ' + sat + '% 11.5%)'); st.setProperty('--line', 'hsl(' + hue + ' ' + (sat - 2) + '% 16%)');
+    st.setProperty('--heat-a', 'hsl(' + hue + ' 90% 55% / ' + (0.12 + 0.08 * t).toFixed(3) + ')'); st.setProperty('--heat-b', 'hsl(' + hue + ' 90% 55% / ' + (0.05 + 0.15 * t).toFixed(3) + ')');
+    root.classList.add('heat');
+  }
+  function sync() {
+    raf = 0;
+    const home = $('#view-home');
+    if (!home || home.hidden) return paint(-1);
+    const max = root.scrollHeight - window.innerHeight, y = window.pageYOffset || 0;
+    paint(max > 24 ? Math.max(0, Math.min(N, Math.round(y / max * N))) : 0);
+  }
+  const soon = () => { if (!raf) raf = requestAnimationFrame(sync); };
+  if (typeof window !== 'undefined') { window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon, { passive: true }); }
+  return { sync: soon, now: sync, step: () => step };
+})();
 
 function pipsEl(max, n) {
   const el = h('span', { class: 'pips' }, Array.from({ length: max }, () => h('i')));
@@ -842,6 +885,28 @@ function stopGame() {
   cur = null;
 }
 
+/* Back and Restart ask first while a run is going, so a stray tap cannot throw it away. After the result screen they act at once. */
+function askConfirm(title, text, yes, onYes) {
+  const s = $('#sheet');
+  const no = () => { closeSheet(); };
+  s.replaceChildren(
+    h('div', { class: 'backdrop', onclick: no }),
+    h('div', { class: 'panel confirm', role: 'alertdialog', 'aria-label': title },
+      h('h2', null, title), h('p', { class: 'dim' }, text),
+      h('div', { class: 'row center cbtns' },
+        h('button', { class: 'btn', id: 'cf-no', onclick: no }, 'Keep playing'),
+        h('button', { class: 'btn primary', id: 'cf-yes', onclick: () => { closeSheet(); onYes(); } }, yes))));
+  s.hidden = false;
+}
+const runLive = () => !!(cur && !cur.over && !cur.dead);
+function askLeave() {
+  if (!runLive()) return leaveGame();
+  askConfirm('Leave this game?', 'Your current run will not be saved.', 'Leave', leaveGame);
+}
+function askRestart(g, diff) {
+  if (!runLive()) { skipIntro = true; return play(g, diff); }
+  askConfirm('Restart this game?', 'Your current run will not be saved.', 'Restart', () => { skipIntro = true; play(g, diff); });
+}
 function leaveGame() {
   stopGame();
   closeSheet();
@@ -896,9 +961,9 @@ function play(g, diff) {
   const scoreEl = h('b', { class: 'score' }, '0');
   const overlay = h('div', { class: 'result', hidden: true });
   const hud = h('header', { class: 'ghud' },
-    h('button', { class: 'icon-btn', 'aria-label': 'Back to menu', onclick: leaveGame }, '‹'),
+    h('button', { class: 'icon-btn', 'aria-label': 'Back to menu', onclick: askLeave }, '‹'),
     h('div', { class: 'gtitle' }, h('strong', null, g.name), h('span', { class: 'pill d-' + diff }, dn(g, diff)),
-      h('button', { class: 'icon-btn restart', 'aria-label': 'Restart this game', title: 'Restart', onclick: () => { skipIntro = true; play(g, diff); } }, '↻')),
+      h('button', { class: 'icon-btn restart', 'aria-label': 'Restart this game', title: 'Restart', onclick: () => askRestart(g, diff) }, '↻')),
     h('div', { class: 'gscore' }, h('small', null, 'SCORE'), scoreEl));
   const view = $('#view-game');
   view.replaceChildren(hud, h('p', { class: 'rule' }, g.rules[diff]), arena, overlay);
@@ -999,6 +1064,7 @@ function applySearch() {
   document.querySelectorAll('#view-home section.cat').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('.card')].some(c => !c.hidden); });
   const none = $('#nosearch'); if (none) none.hidden = shown > 0;
   const clr = $('#view-home .sclear'); if (clr) clr.hidden = !raw;
+  HEAT.sync();
 }
 function buildHome() {
   const st = load().stats;
@@ -1043,6 +1109,7 @@ function buildHome() {
     h('p', { class: 'nosearch', id: 'nosearch', hidden: true }, 'No games match your search.'),
     h('footer', { class: 'foot' }, 'Games run on this device and work offline. Scores sync when you are signed in and online.', h('br'), 'Arcadius v' + APP_VERSION + ' (build ' + APP_BUILD + ')'));
   if (homeQuery) applySearch();
+  HEAT.sync();
 }
 
 function doInstall() {
@@ -1094,6 +1161,10 @@ function route() {
   if (hash === 'stats') { buildStats(); showView('stats'); return; }
   if (hash === 'board') { buildBoard(); showView('board'); return; }
   if (hash === 'play' && cur) return;
+  if (runLive() && hash !== 'play') {   /* phone back gesture during a run: stay in the game and ask first */
+    try { location.hash = 'play'; } catch (e) { /* ignore */ }
+    askLeave(); return;
+  }
   stopGame(); closeSheet(); buildHome(); showView('home');
 }
 
@@ -1320,15 +1391,23 @@ async function fetchBoard(board) {
 
 /* Patch notes. PATCH = the CURRENT build only (shown on the Patch Notes page). APP_DATE is stamped by build.py.
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
-const APP_DATE = '2026-12-18';
+const APP_DATE = '2026-12-19';
 const PATCH = {
-  title: 'Easier Sequence goals for ARCADIUS',
+  title: 'Guess RNG pity, exact hit surprise and safer buttons',
   items: [
-    'ARCADIUS unlock, everything-else route: the Sequence points marks are lower. Easy 200 (was 300), Difficult 150 (was 200), Brutal 100 (unchanged).',
-    'Version 2.8, build 31.'
+    'Guess RNG pity is the same on every difficulty now. Every roll weakens the catches (drop-outs, recalibrations, fake-outs and dodges) a little: 100% at 0 pity, 1% at 100 pity. At 200 pity your next number is a guaranteed hit.',
+    'Landing your exact number with no drop and no recalibrate resets pity to 0, on Easy, Difficult and Brutal.',
+    'An exact hit gets a surprise: the screen goes black for a second, then the number lights up in gold.',
+    'Back and Restart now ask first while a run is going, so a stray tap or a back swipe cannot throw it away. After the result screen they work at once.',
+    'Version 2.8, build 33.'
   ]
 };
 const PATCH_HISTORY = [
+  { build: 32, version: '2.8', date: '2026-12-19', title: 'Green to red home screen and a Rhyme It fix', items: [
+    'The home screen now changes colour as you scroll: green at the top, then yellow, orange and finally red at the bottom, down to the ARCADIUS card. Games and menus stay green.',
+    'Rhyme It no longer says "That is the same word" for words that only look alike, such as cat and cart. It only says it when you type the exact same word.'] },
+  { build: 31, version: '2.8', date: '2026-12-18', title: 'Easier Sequence goals for ARCADIUS', items: [
+    'ARCADIUS unlock, everything-else route: the Sequence points marks are lower. Easy 200 (was 300), Difficult 150 (was 200), Brutal 100 (unchanged).'] },
   { build: 30, version: '2.8', date: '2026-12-18', title: 'Easier ARCADIUS, kinder Guess RNG and a restart button', items: [
     'ARCADIUS is easier to unlock. Route 1: finish Easy and Difficult Challenge and score 5,000 (was 10,000) in Brutal Challenge. Route 2: complete every other game on every difficulty (except Challenge and Arcania). Either one opens it.',
     'Games that never end by winning use a points mark instead of a win: Arcadia 1,000 Easy / 750 Difficult / 500 Brutal, Rhyme It 2,000 Brutal, Colorblind 300 / 200 / 100, Odd One Out 1,000 Brutal, Sequence 300 / 200 / 100.',
@@ -2893,10 +2972,9 @@ const RNG_TAUNTS = ['The RNG saw your guess and moved.', 'It was right there. Th
 const RNG_DROP = 0.5;      /* chance a roll within 10 of your guess DROPS by 10 (every difficulty) */
 const RNG_RECAL = 0.97;    /* chance a drop that lands exactly on your guess recalibrates away */
 const RNG_PITY_MAX = 200;
-/* Pity: every roll adds 1. At 100 all catches are halved, at 200 they drop to 10% for one roll, then pity resets to 0. */
-const rngMult = p => p >= RNG_PITY_MAX ? 0.1 : p >= 100 ? 0.5 : 1;
-/* Brutal is kinder: at 100 pity every catch (drop, recalibrate, fake-out) is down to 1%, at 200 the next roll is a guaranteed clean hit, and any clean hit resets pity to 0. */
-const rngMultBrutal = p => p >= 100 ? 0.01 : 1;
+/* Pity: every roll adds 1. Every catch (drop, recalibrate, fake-out, dodge) gets weaker 1 pity at a time: 100% at 0 pity, 1% at 100 pity and beyond.
+   At 200 pity your next number is a guaranteed exact hit. Landing your exact number with no drop and no recalibrate resets pity to 0. Same on every difficulty. */
+const rngMult = p => p >= 100 ? 0.01 : 1 - 0.99 * Math.max(0, p) / 100;
 function rngDecide(g, cfg, m) {
   let real = rnd(1, 100), dodged = false, dropTo = 0, recal = 0;
   if (cfg.dodge && Math.abs(real - g) <= cfg.tol && Math.random() < cfg.dodge * m) { dodged = true; do { real = rnd(1, 100); } while (Math.abs(real - g) <= cfg.tol); }
@@ -2910,9 +2988,9 @@ function rngDecide(g, cfg, m) {
 register({
   id: 'guessrng', name: 'Guess RNG', cat: 'math', blurb: 'Guess the roll from 1 to 100. The dice are not on your side.',
   rules: {
-    easy: '5 rolls. Within 10 of the roll is a hit. The reel teases you, and a roll near your guess can DROP by 10. Pity weakens every catch the more you roll.',
-    difficult: '5 rolls. Within 3 is a hit. Half of your hits get dodged, and a roll near your guess can DROP by 10. Pity weakens every catch the more you roll.',
-    brutal: '5 rolls. Exact number only. The reel sometimes fakes you out, and a roll near your guess can DROP by 10. At 100 pity every catch falls to 1%. At 200 pity your next number is a guaranteed hit. A clean hit resets pity to 0.'
+    easy: '5 rolls. Within 10 of the roll is a hit. The reel teases you, and a roll near your guess can DROP by 10. Every roll weakens the catches a little: at 100 pity they are down to 1%, at 200 your next number is a guaranteed hit.',
+    difficult: '5 rolls. Within 3 is a hit. Half of your hits get dodged, and a roll near your guess can DROP by 10. Every roll weakens the catches a little: at 100 pity they are down to 1%, at 200 your next number is a guaranteed hit.',
+    brutal: '5 rolls. Exact number only. The reel sometimes fakes you out, and a roll near your guess can DROP by 10. Every roll weakens the catches a little: at 100 pity they are down to 1%, at 200 your next number is a guaranteed hit. Landing your exact number cleanly resets pity to 0.'
   },
   start(ctx, diff) {
     const cfg = { easy: { tol: 10, dodge: 0, fake: 0.4 }, difficult: { tol: 3, dodge: 0.5, fake: 0.75 }, brutal: { tol: 0, dodge: 0, fake: 0.3 } }[diff];
@@ -2925,9 +3003,9 @@ register({
     const pv = h('b', null, '0'), pm = h('span', { class: 'pm' }, ''), pbar = h('i');
     const pity = h('div', { class: 'pity', id: 'rng-pity' }, h('div', { class: 'prow' }, h('span', null, 'Pity ', pv, '/' + RNG_PITY_MAX), pm), h('div', { class: 'pbar' }, pbar));
     const showPity = () => {
-      const p = load().rngPity | 0, bru = diff === 'brutal', m = bru ? rngMultBrutal(p) : rngMult(p);
+      const p = load().rngPity | 0, m = rngMult(p);
       pv.textContent = p; pbar.style.width = Math.min(100, p / RNG_PITY_MAX * 100) + '%';
-      pm.textContent = bru && p >= RNG_PITY_MAX ? 'Next roll is a guaranteed hit' : 'Catches at ' + Math.round(m * 100) + '%'; pm.className = 'pm' + (m < 1 ? (m < 0.5 ? ' low' : ' half') : '');
+      pm.textContent = p >= RNG_PITY_MAX ? 'Next roll is a guaranteed hit' : 'Catches at ' + Math.max(1, Math.round(m * 100)) + '%'; pm.className = 'pm' + (p >= RNG_PITY_MAX ? '' : m < 0.34 ? ' low' : m < 1 ? ' half' : '');
     };
     showPity();
     const valid = () => { const n = parseInt(input.value, 10); return n >= 1 && n <= 100; };
@@ -2943,9 +3021,9 @@ register({
       if (!(g >= 1 && g <= 100)) { msg.textContent = 'Enter a whole number from 1 to 100.'; return; }
       busy = true; input.disabled = true; rollBtn.disabled = true; input.blur();
       r++; rEl.textContent = r;
-      const p = load().rngPity | 0, bru = diff === 'brutal', m = bru ? rngMultBrutal(p) : rngMult(p);
+      const p = load().rngPity | 0, m = rngMult(p);
       load().rngPity = p >= RNG_PITY_MAX ? 0 : p + 1; save();   /* the label updates once the roll finishes */
-      spin(g, bru && p >= RNG_PITY_MAX ? { real: g, dodged: false, dropTo: 0, recal: 0, lure: false } : rngDecide(g, cfg, m));   /* 200 pity on Brutal: your number, no tricks */
+      spin(g, p >= RNG_PITY_MAX ? { real: g, dodged: false, dropTo: 0, recal: 0, lure: false } : rngDecide(g, cfg, m));   /* 200 pity: your exact number, no tricks */
     }
     /* The catches: the reel may land on YOUR number and fake a HIT, a near roll may DROP by 10, and a drop that
        lands exactly on your number usually recalibrates away. */
@@ -2988,11 +3066,19 @@ register({
         recalibrate(g, real);
       }
       function settle(final) {
+        const exact = final === g;
+        if (!exact) return reveal(final);
+        /* Your exact number: the screen goes black for a second, then the number lights up. */
+        const veil = h('div', { class: 'rngveil' });
+        ctx.root.append(veil); reel.textContent = '?'; tag.textContent = ''; msg.textContent = '';
+        ctx.later(() => { veil.classList.add('lift'); sfx.win(); reveal(final, true); ctx.later(() => veil.remove(), 900); }, 1000);
+      }
+      function reveal(final, surprise) {
         reel.textContent = final;
         const dist = Math.abs(final - g), hit = dist <= cfg.tol, pts = Math.max(0, 100 - dist) + (hit ? 500 : 0);
         score += pts; ctx.setScore(score); closest = Math.min(closest, dist);
-        if (hit && diff === 'brutal' && !dropTo && !recal) { load().rngPity = 0; save(); }   /* a clean hit resets pity */
-        if (hit) { hits++; reel.className = 'reel hit'; tag.textContent = 'HIT'; msg.textContent = (dropTo ? 'It dropped by ' + (real - dropTo) + ' and still hit. ' : 'You actually hit it! ') + '+' + pts; sfx.win(); }
+        if (final === g && !dropTo && !recal) { load().rngPity = 0; save(); }   /* a clean exact hit resets pity, on every difficulty */
+        if (hit) { hits++; reel.className = 'reel hit' + (surprise ? ' exact' : ''); tag.textContent = surprise ? 'EXACT HIT!' : 'HIT'; msg.textContent = surprise ? 'EXACTLY ' + final + '! You called it. +' + pts : (dropTo ? 'It dropped by ' + (real - dropTo) + ' and still hit. ' : 'You actually hit it! ') + '+' + pts; if (!surprise) sfx.win(); }
         else { reel.className = 'reel miss'; tag.textContent = 'MISS'; msg.textContent = ((dodged || recal) ? pick(RNG_TAUNTS) + ' ' : '') + (dropTo ? 'It dropped by ' + (real - dropTo) + (recal ? ', landed on your number, then recalibrated. ' : '. ') : '') + 'Off by ' + dist + '. +' + pts; sfx.bad(); }
         showPity();
         hist.insertBefore(h('div', { class: 'rh' + (hit ? ' hit' : '') }, h('span', null, '#' + r), h('span', null, 'Guess ' + g), h('span', null, 'Roll ' + final + (dropTo ? (recal ? ' (drop+recal)' : ' (dropped)') : '')), h('b', null, '+' + pts)), hist.firstChild);
@@ -3520,6 +3606,91 @@ const RHYME_RAW = [
 ['', 'tough~1 enough~1 rough~1 stuff~1 puff~1 cuff~1 bluff~1 fluff~1 huff~1 scruff~2 muff~2 gruff~1 buff~1 duff~3 snuff~2 handcuff~2 earmuff~3 rebuff~3 scuff~2 ruff~3 foodstuff~3'],
 ];
 
+/* ===================== RHYME ENGINE (phonetic) =====================
+   Validates Rhyme It answers by PRONUNCIATION, never by spelling. Data lives in a separate asset (src/lexicon_data.js,
+   made by tools/make_lexicon.py from the CMU Pronouncing Dictionary) and is loaded with RHYLEX.load(text).
+   Lexicon line format: word|pron;pron   (several pronunciations are separated by ;)
+   A pronunciation is one character per phoneme. Vowels are the capitals A-O and may be followed by a stress digit 1 or 2
+   (no digit = unstressed). Consonants are the lowercase letters a-x.
+   Perfect rhyme = the phonemes from the last stressed vowel (primary or secondary, else the last vowel) to the end match.
+   Any supported pronunciation of the answer may rhyme with any supported pronunciation of the prompt. Fully offline. */
+const RHYLEX = (() => {
+  let raw = '', map = null;
+  const isV = c => c >= 'A' && c <= 'O';
+  function parse() {
+    if (map) return map;
+    map = new Map();
+    for (const line of raw.split('\n')) { const i = line.indexOf('|'); if (i > 0) map.set(line.slice(0, i), line.slice(i + 1)); }
+    raw = '';
+    return map;
+  }
+  /* Rhyme part of one pronunciation: from the LAST stressed vowel (primary or secondary stress) to the end, stress digits
+     dropped. Words with no stress mark fall back to their last vowel. */
+  function key(p) {
+    let st = -1, last = -1;
+    for (let i = 0; i < p.length; i++) {
+      const c = p[i];
+      if (isV(c)) { last = i; const d = p[i + 1]; if (d === '1' || d === '2') st = i; }
+    }
+    const at = st >= 0 ? st : last;
+    return at < 0 ? null : p.slice(at).replace(/[12]/g, '');
+  }
+  /* Harmless clean-up only: case, curly quotes, outer punctuation, spacing. Letters and accents are kept. */
+  function clean(s) {
+    return String(s || '').normalize('NFC').toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, ' ').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').trim();
+  }
+  function forms(s) {
+    const c = clean(s); if (!c) return [];
+    const out = [c];
+    const add = x => { if (x && !out.includes(x)) out.push(x); };
+    add(c.replace(/ /g, '-')); add(c.replace(/[ -]/g, '')); add(c.replace(/-/g, ' '));
+    add(c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+    return out;
+  }
+  function find(s) {
+    const m = parse();
+    for (const f of forms(s)) { const v = m.get(f); if (v) return { word: f, prons: v.split(';') }; }
+    return null;
+  }
+  /* Typo help: only when the word is not recognized, only one unambiguous dictionary word one edit away. */
+  function suggest(s) {
+    const c = clean(s); if (c.length < 4 || /[^a-z']/.test(c)) return null;
+    let best = null;
+    for (const w of parse().keys()) {
+      if (Math.abs(w.length - c.length) > 1 || w[0] !== c[0] && w[w.length - 1] !== c[c.length - 1]) continue;
+      if (editDist(w, c) === 1) { if (best) return null; best = w; }
+    }
+    return best;
+  }
+  function pronsOf(x) { return x.prons; }
+  /* {ok, why, word}: why = 'unknown' | 'same' | 'homophone' | 'norhyme' | 'ok'. */
+  function check(promptWord, answer) {
+    const pr = find(promptWord);
+    if (!pr) return { ok: false, why: 'noprompt' };
+    let ans = find(answer), fixed = false;
+    if (!ans) {
+      const sg = suggest(answer);
+      if (!sg) return { ok: false, why: 'unknown' };
+      ans = find(sg); fixed = true;
+    }
+    if (ans.word === pr.word) return { ok: false, why: 'same', word: ans.word };
+    let sameSound = false;
+    for (const pa of pronsOf(ans)) for (const pp of pronsOf(pr)) {
+      const ka = key(pa);
+      if (ka && ka === key(pp)) { if (pa === pp) sameSound = true; else return { ok: true, why: 'ok', word: ans.word, fixed }; }
+    }
+    return { ok: false, why: sameSound ? 'homophone' : 'norhyme', word: ans.word, fixed };
+  }
+  return {
+    load(t) { raw += (raw ? '\n' : '') + t; map = null; },
+    ready() { return raw.length > 0 || !!map; },
+    has(w) { return !!find(w); },
+    find, check, key, suggest,
+    keysOf(w) { const f = find(w); return f ? [...new Set(f.prons.map(key).filter(Boolean))] : []; },
+    size() { return parse().size; }
+  };
+})();
+
 /* ===================== ARCADIA (main game) ===================== */
 
 /* Flags are stored as gzipped SVG text. Decode once per flag, then reuse the blob URL. */
@@ -3819,7 +3990,7 @@ register({
     const base = diff === 'easy' ? 100 : diff === 'difficult' ? 150 : 250;
     const elig = RHY.groups.filter(g => g.words.some(w => w.tier === tier));
     const bag = makeBag(elig, ctx.mix ? null : 'rh.' + diff, g => g.id);
-    const used = new Set();
+    const used = new Set(), phon = RHYLEX.ready();
     let round = 0, total = 0, done = 0, g = null, prompt = null, tm = null, locked = false;
     const rEl = h('b', null, '1'), tEl = h('b', null, String(secs)), sEl = h('b', null, '0');
     const hud = h('div', { class: 'qhud' }, h('div', null, h('span', null, 'Round'), rEl), h('div', { class: 'tl' }, h('span', null, 'Time'), tEl), h('div', null, h('span', null, 'Total'), sEl));
@@ -3835,7 +4006,7 @@ register({
     function pickPrompt() {
       for (let i = 0; i < elig.length + 2; i++) {
         const gr = bag.next();
-        const opts = gr.words.filter(w => w.tier === tier && !used.has(w.n));
+        const opts = gr.words.filter(w => w.tier === tier && !used.has(w.n) && (!phon || RHYLEX.has(w.w)));
         if (opts.length && gr.words.filter(w => !used.has(w.n)).length > 2) return { gr, w: pick(opts) };
       }
       return null;
@@ -3863,9 +4034,19 @@ register({
       if (ctx.over || locked || !g) return;
       const txt = input.value.trim(); if (!txt) return;
       const t = normAns(txt);
-      if (t === prompt.n || (t.length > 2 && editDist(t, prompt.n) <= 1 && !g.words.some(x => x.n === t))) return bad('That is the same word. Rhyme with it.');
-      const hit = RHY.find(g, txt);
-      if (!hit) return bad('"' + txt + '" is not in my rhyme list. Try another.');
+      if (t === prompt.n) return bad('That is the same word. Rhyme with it.');
+      let hit;
+      if (phon && RHYLEX.has(prompt.w)) {   /* phonetic check: pronunciation decides, spelling does not */
+        const r = RHYLEX.check(prompt.w, txt);
+        if (r.why === 'unknown') return bad('Word not recognized. Try another word.');
+        if (r.why === 'same') return bad('That is the same word. Rhyme with it.');
+        if (r.why === 'homophone') return bad('"' + r.word + '" sounds the same as ' + prompt.w + '. Try a different word.');
+        if (!r.ok) return bad('"' + r.word + '" does not rhyme with ' + prompt.w + '.');
+        hit = { n: normAns(r.word), w: r.word };
+      } else {
+        hit = RHY.find(g, txt);
+        if (!hit) return bad('"' + txt + '" is not in my rhyme list. Try another.');
+      }
       if (hit.n === prompt.n) return bad('That is the same word. Rhyme with it.');
       if (used.has(hit.n)) return bad('"' + hit.w + '" was already used. Try another.');
       locked = true; used.add(hit.n);
