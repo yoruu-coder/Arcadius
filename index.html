@@ -583,6 +583,9 @@ html.heat body { background-image: none; }
 #sheet .panel.confirm { max-height: none; text-align: center; padding: 22px 18px 18px; }
 #sheet .panel.confirm h2 { margin: 0 0 6px; } #sheet .panel.confirm p { margin: 0 0 16px; }
 .cbtns { gap: 10px; } .cbtns .btn { flex: 1; }
+
+.tans.sel { border-color: var(--mint); background: rgba(61, 242, 176, .16); box-shadow: 0 0 0 2px rgba(61, 242, 176, .25); }
+.tsel { margin-top: 12px; } .tsel:disabled { opacity: .45; }
 </style></head>
 <body><div id="boot"><div class="bl">ARCADIUS</div><div class="bb"><i></i></div><div class="bs">by Yoruu</div></div><div id="heat"></div><div id="app"><main id="view-home"></main><main id="view-game" hidden></main><main id="view-stats" hidden></main><main id="view-board" hidden></main></div><div id="sheet" hidden></div><noscript>Arcadius needs JavaScript to run.</noscript>
 <script type="text/plain" id="arcadius-code">
@@ -694,7 +697,7 @@ const nice = n => String(n).replace('#', '♯');
 
 /* ---------- storage ---------- */
 const APP_VERSION = '2.8';
-const APP_BUILD = 33;
+const APP_BUILD = 34;
 const KEY = 'arcadius.v1';
 let mem = null;
 function load() {
@@ -1391,18 +1394,22 @@ async function fetchBoard(board) {
 
 /* Patch notes. PATCH = the CURRENT build only (shown on the Patch Notes page). APP_DATE is stamped by build.py.
    On every new patch: copy the old PATCH into the top of PATCH_HISTORY (with its build, version and date), then write the new PATCH. */
-const APP_DATE = '2026-12-19';
+const APP_DATE = '2026-12-24';
 const PATCH = {
-  title: 'Guess RNG pity, exact hit surprise and safer buttons',
+  title: 'Tune: a pause and a Select button',
   items: [
-    'Guess RNG pity is the same on every difficulty now. Every roll weakens the catches (drop-outs, recalibrations, fake-outs and dodges) a little: 100% at 0 pity, 1% at 100 pity. At 200 pity your next number is a guaranteed hit.',
-    'Landing your exact number with no drop and no recalibrate resets pity to 0, on Easy, Difficult and Brutal.',
-    'An exact hit gets a surprise: the screen goes black for a second, then the number lights up in gold.',
-    'Back and Restart now ask first while a run is going, so a stray tap or a back swipe cannot throw it away. After the result screen they work at once.',
-    'Version 2.8, build 33.'
+    'Tune (all difficulties): after the note plays there is a 3 second pause before you can answer, so the sound fades from memory. The answer timer only starts after the pause. You still hear each note once.',
+    'Tapping a key no longer answers straight away. It plays that note so you can compare it with what you heard, and highlights it. Press Select to lock in your answer. You can change your pick before then.',
+    'Arcadia: the "Name a movie with a blue-associated main character" question has more answers, including Lilo & Stitch, Rio, Monsters, Inc., Finding Dory, The Smurfs 2, The Blue Umbrella and The Blue Elephant.',
+    'Version 2.8, build 34.'
   ]
 };
 const PATCH_HISTORY = [
+  { build: 33, version: '2.8', date: '2026-12-19', title: 'Guess RNG pity, exact hit surprise and safer buttons', items: [
+    'Guess RNG pity is the same on every difficulty now. Every roll weakens the catches (drop-outs, recalibrations, fake-outs and dodges) a little: 100% at 0 pity, 1% at 100 pity. At 200 pity your next number is a guaranteed hit.',
+    'Landing your exact number with no drop and no recalibrate resets pity to 0, on Easy, Difficult and Brutal.',
+    'An exact hit gets a surprise: the screen goes black for a second, then the number lights up in gold.',
+    'Back and Restart now ask first while a run is going, so a stray tap or a back swipe cannot throw it away. After the result screen they work at once.'] },
   { build: 32, version: '2.8', date: '2026-12-19', title: 'Green to red home screen and a Rhyme It fix', items: [
     'The home screen now changes colour as you scroll: green at the top, then yellow, orange and finally red at the bottom, down to the ARCADIUS card. Games and menus stay green.',
     'Rhyme It no longer says "That is the same word" for words that only look alike, such as cat and cart. It only says it when you type the exact same word.'] },
@@ -2921,9 +2928,9 @@ const NATURALS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 register({
   id: 'tune', name: 'Tune', cat: 'mind', blurb: 'Hear one piano note. Name it. No second chances.',
   rules: {
-    easy: '10 rounds, one octave. Practise the keys first. The pool grows from 3 to 7 notes. No timer.',
-    difficult: '10 rounds across 3 octaves. 7 natural notes, then all 12 notes. 15 seconds to answer.',
-    brutal: '10 rounds across 5 octaves, all 12 notes, short notes, 6 seconds to answer, no practice.'
+    easy: '10 rounds, one octave. Practise the keys first. The pool grows from 3 to 7 notes. No timer. After the note there is a 3 second pause. Tap a key to hear it, then press Select to lock it in.',
+    difficult: '10 rounds across 3 octaves. 7 natural notes, then all 12 notes. After the note there is a 3 second pause, then 15 seconds to answer. Tap a key to hear it, then press Select to lock it in.',
+    brutal: '10 rounds across 5 octaves, all 12 notes, short notes, no practice. After the note there is a 3 second pause, then 6 seconds to answer. Tap a key to hear it, then press Select to lock it in.'
   },
   start(ctx, diff) {
     const cfg = { easy: { time: 0, dur: 1.7, practice: NATURALS }, difficult: { time: 15, dur: 1.4, practice: NOTE_NAMES }, brutal: { time: 6, dur: 0.9, practice: null } }[diff];
@@ -2944,23 +2951,29 @@ register({
       const pool = poolFor(r); let note = pick(pool); for (let tries = 0; tries < 8 && pool.length > 1 && (note === lastNote || (r > 1 && note === lastNote2)); tries++) note = pick(pool); lastNote2 = lastNote; lastNote = note; const oct = octFor(); let played = false, answered = false;
       const dots = h('div', { class: 'tdots' }, Array.from({ length: total }, (_, i) => h('i', { class: i < r - 1 ? (dotRes[i] ? 'ok' : 'no') : i === r - 1 ? 'now' : '' })));
       const bar = barEl(), msg = h('div', { class: 'msg big' }, 'Ready? You only get one listen.');
+      let picked = null, pickedEl = null, open = false;
       const playBtn = h('button', { class: 'tplay', onclick: () => {
         if (played) return; played = true; playBtn.disabled = true; playBtn.innerHTML = '<span>Played</span><small>one listen only</small>';
-        piano(noteFreq(note, oct), cfg.dur, 0.6); answers.forEach(b => { b.disabled = false; }); msg.textContent = 'Which note was it?';
-        if (cfg.time) tm = ctx.timer(cfg.time, bar, () => answer(null, null));
+        piano(noteFreq(note, oct), cfg.dur, 0.6);
+        /* 3 second pause so the note fades from memory; the answer timer only starts after it */
+        const wait = n => { if (ctx.over) return; if (n > 0) { msg.textContent = 'Hold on... ' + n; return ctx.later(() => wait(n - 1), 1000); }
+          open = true; answers.forEach(b => { b.disabled = false; }); msg.textContent = 'Tap a key to hear it, then press Select.';
+          if (cfg.time) tm = ctx.timer(cfg.time, bar, () => answer(null, null)); };
+        wait(3);
       } }, h('span', null, 'Play the note'), h('small', null, 'one listen only'));
-      const answers = pool.map(n => h('button', { class: 'tans', disabled: true, 'data-n': n, onclick: e => answer(n, e.currentTarget) }, nice(n)));
+      const answers = pool.map(n => h('button', { class: 'tans', disabled: true, 'data-n': n, onclick: e => { if (!open || answered) return; const el = e.currentTarget; answers.forEach(b => b.classList.remove('sel')); el.classList.add('sel'); picked = n; pickedEl = el; selBtn.disabled = false; piano(noteFreq(n, oct), 0.9, 0.5); } }, nice(n)));
+      const selBtn = h('button', { class: 'btn primary wide tsel', disabled: true, onclick: () => { if (picked) answer(picked, pickedEl); } }, 'Select');
       const nextBtn = h('button', { class: 'btn primary wide', hidden: true, onclick: nextRound }, r === total ? 'See results' : 'Next round');
       function answer(n, el) {
-        if (answered || ctx.over || !played) return; answered = true; if (tm) tm.stop();
-        answers.forEach(b => { b.disabled = true; });
+        if (answered || ctx.over || !played) return; answered = true; if (tm) tm.stop(); selBtn.disabled = true; selBtn.hidden = true;
+        answers.forEach(b => { b.disabled = true; b.classList.remove('sel'); });
         const ok = n === note; dotRes[r - 1] = ok;
         answers.forEach(b => { if (b.dataset.n === note) b.classList.add('good'); });
         if (ok) { correct++; streak++; score += 100 + Math.min(streak - 1, 5) * 10; ctx.setScore(score); sfx.ok(); msg.textContent = 'Correct. It was ' + nice(note) + oct + '.'; }
         else { streak = 0; if (el) el.classList.add('bad'); sfx.bad(); msg.textContent = (n === null ? 'Time is up. ' : 'Not quite. ') + 'It was ' + nice(note) + oct + '.'; }
         if (ctx.mix) ctx.later(nextRound, 1300); else nextBtn.hidden = false;
       }
-      wrap.replaceChildren(h('div', { class: 'row between dim' }, h('span', null, 'Round ', h('b', null, r), '/' + total), h('span', null, correct + ' correct')), dots, cfg.time ? bar : null, playBtn, msg, h('div', { class: 'tans-grid', style: { '--cols': pool.length <= 5 ? pool.length : pool.length <= 7 ? 4 : 4 } }, answers), nextBtn);
+      wrap.replaceChildren(h('div', { class: 'row between dim' }, h('span', null, 'Round ', h('b', null, r), '/' + total), h('span', null, correct + ' correct')), dots, cfg.time ? bar : null, playBtn, msg, h('div', { class: 'tans-grid', style: { '--cols': pool.length <= 5 ? pool.length : pool.length <= 7 ? 4 : 4 } }, answers), selBtn, nextBtn);
     }
     const dotRes = [];
     if (cfg.practice) practice(); else nextRound();
@@ -3419,7 +3432,10 @@ ARC_RAW.brutal.push(['Name a type of gemstone cut', 'Gemology', `Round brilliant
     4: ['Steins;Gate: The Movie − Load Region of Déjà Vu~Steins;Gate Movie~Steins;Gate The Movie~Fuka Ryouiki no Deja vu~Load Region of Deja Vu', 'Millennium Actress~Sennen Joyu', 'Tokyo Godfathers', 'Redline', 'The Tale of the Princess Kaguya~Princess Kaguya', 'The Night Is Short, Walk on Girl~Night Is Short Walk on Girl~Yoru wa Mijikashi Arukeyo Otome', 'In This Corner of the World~Kono Sekai no Katasumi ni'],
     5: ["Angel's Egg~Tenshi no Tamago", 'Jin-Roh: The Wolf Brigade~Jin-Roh~Jin Roh', 'Patlabor 2: The Movie~Patlabor 2', 'Memories', 'Mind Game', 'The Sky Crawlers~Sky Crawlers', 'The Place Promised in Our Early Days~Place Promised in Our Early Days~Kumo no Mukou Yakusoku no Basho', 'The Disappearance of Haruhi Suzumiya~Disappearance of Haruhi Suzumiya~Haruhi Suzumiya no Shoshitsu'] });
   const colour = (q, t) => addQ('easy', q, 'Movies', t);
-  colour('Name a movie with a blue-associated main character', { 1: ['Sonic the Hedgehog~Sonic Movie', 'The Smurfs~Smurfs', 'Avatar'], 2: ['Blue Beetle', "Blue's Big City Adventure~Blue's Big City Adventure"], 3: ['Megamind'] });
+  colour('Name a movie with a blue-associated main character', {
+    1: ['Sonic the Hedgehog~Sonic Movie', 'The Smurfs~Smurfs', 'Avatar', 'Lilo & Stitch~Stitch', 'Rio~Rio 2011', 'Monsters, Inc.~Monsters Inc', 'Finding Dory'],
+    2: ['Blue Beetle', "Blue's Big City Adventure", 'The Adventures of Sharkboy and Lavagirl~Sharkboy and Lavagirl', "The Colorful Stage! The Movie: A Miku Who Can't Sing~Colorful Stage Movie~Hatsune Miku: A Miku Who Can't Sing~Project Sekai Movie"],
+    3: ['Megamind', 'The Smurfs 2', 'The Smurfs: The Lost Village'], 4: ['The Blue Umbrella', 'Blueback'], 5: ['The Blue Elephant'] });
   colour('Name a movie with a red-associated main character', { 1: ['The Little Mermaid~Little Mermaid', 'The Angry Birds Movie~Angry Birds Movie~Angry Birds', 'Turning Red'], 2: ['Brave', 'Deadpool'], 3: ['One Piece Film: Red~One Piece Red'] });
   colour('Name a movie with a green-associated main character', { 1: ['Shrek', 'The Grinch~Grinch~How the Grinch Stole Christmas', 'Hulk~The Hulk~The Incredible Hulk'], 2: ['The Mask~Mask', 'Teenage Mutant Ninja Turtles~TMNT'], 3: ['Rango', 'Green Lantern'] });
   colour('Name a movie with a yellow-associated main character', { 1: ['The SpongeBob SquarePants Movie~SpongeBob Movie~Spongebob SquarePants Movie', 'Minions~The Minions', 'Winnie the Pooh~Pooh'], 2: ['Detective Pikachu~Pokemon Detective Pikachu', 'The Simpsons Movie~Simpsons Movie'], 3: ['Bee Movie'] });
